@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cx6nj80pp2gd5"]
+
+[ext_resource type="Script" uid="uid://co3prb13syo6e" path="res://scrips/dropped_coin.gd" id="1_fty0j"]
+[ext_resource type="Texture2D" uid="uid://d3gm3x8c8pwyq" path="res://sprites/moeda/idle0000.png" id="2_q7bk7"]
+[ext_resource type="Texture2D" uid="uid://c7o00ydfbfsxj" path="res://sprites/moeda/idle0001.png" id="3_t25j1"]
+[ext_resource type="Texture2D" uid="uid://dmomqald47rqq" path="res://sprites/moeda/idle0002.png" id="4_s0xkc"]
+[ext_resource type="Texture2D" uid="uid://c8pansrx52xir" path="res://sprites/moeda/idle0003.png" id="5_tsics"]
+[ext_resource type="AudioStream" uid="uid://dbkhblh73bwgn" path="res://sounds/efx/coin.mp3" id="6_t25j1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tfy3x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_q7bk7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_t25j1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s0xkc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tsics")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3ivdv"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dsyhl"]
+radius = 8.062258
+
+[node name="DroppedCoin" type="CharacterBody2D" unique_id=754407943]
+collision_layer = 32
+script = ExtResource("1_fty0j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=747373251]
+position = Vector2(-4.7683716e-07, 1.1920929e-07)
+scale = Vector2(0.08, 0.08)
+sprite_frames = SubResource("SpriteFrames_tfy3x")
+autoplay = "default"
+frame_progress = 0.12917009
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1056676905]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=959757012]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_3ivdv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1743737231]
+collision_layer = 32
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=940560508]
+shape = SubResource("CircleShape2D_dsyhl")
+debug_color = Color(0.9999998, 0.00560035, 0.082296915, 0.41960785)
+
+[node name="CoinSFX" type="AudioStreamPlayer2D" parent="." unique_id=1240847543]
+stream = ExtResource("6_t25j1")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

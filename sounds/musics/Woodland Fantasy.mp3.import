@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://di7cbt6k4ylyq"
+path="res://.godot/imported/Woodland Fantasy.mp3-df4b7d574e5b7dd9c418bb3e97e0c3d9.mp3str"
+
+[deps]
+
+source_file="res://sounds/musics/Woodland Fantasy.mp3"
+dest_files=["res://.godot/imported/Woodland Fantasy.mp3-df4b7d574e5b7dd9c418bb3e97e0c3d9.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

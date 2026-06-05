@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://chi4ab4g16nqa"]
+
+[ext_resource type="Script" uid="uid://dku3rs2w4no0t" path="res://scrips/pause_menu.gd" id="1_pwku5"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=339607794]
+process_mode = 3
+script = ExtResource("1_pwku5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1499045624]
+offset_left = 111.0
+offset_top = 54.0
+offset_right = 346.0
+offset_bottom = 224.0
+color = Color(0, 0, 0, 0.3882353)
+
+[node name="Voltar" type="Button" parent="ColorRect" unique_id=2042382142]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 13.0
+offset_right = 156.0
+offset_bottom = 44.0
+text = "Resume"
+
+[node name="Lobby" type="Button" parent="ColorRect" unique_id=1126178122]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 84.0
+offset_right = 192.0
+offset_bottom = 115.0
+text = "Voltar ao Lobby"
+
+[node name="Sair" type="Button" parent="ColorRect" unique_id=443208510]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 124.0
+offset_right = 190.0
+offset_bottom = 155.0
+text = "Sair do jogo
+"
+
+[node name="Reininciar" type="Button" parent="ColorRect" unique_id=523316507]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 47.0
+offset_right = 166.0
+offset_bottom = 78.0
+text = "Reininciar"
+
+[connection signal="pressed" from="ColorRect/Voltar" to="." method="_on_voltar_pressed"]
+[connection signal="pressed" from="ColorRect/Lobby" to="." method="_on_lobby_pressed"]
+[connection signal="pressed" from="ColorRect/Sair" to="." method="_on_sair_pressed"]
+[connection signal="pressed" from="ColorRect/Reininciar" to="." method="_on_reininciar_pressed"]

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://tv0qnntcyi5"]
+
+[ext_resource type="Script" uid="uid://b86vuj6h1on5c" path="res://debug/DebugFreecam.gd" id="1_ke77n"]
+[ext_resource type="Texture2D" uid="uid://d3gm3x8c8pwyq" path="res://sprites/moeda/idle0000.png" id="2_ixpsv"]
+[ext_resource type="PackedScene" uid="uid://cxin2fbnfde3c" path="res://scene/coin.tscn" id="2_tcdgu"]
+[ext_resource type="PackedScene" uid="uid://di6juxwd76frs" path="res://entities/inimigos/porco.tscn" id="3_ihuba"]
+[ext_resource type="PackedScene" uid="uid://dl7flf8ntrxps" path="res://entities/abaco.tscn" id="4_s2k84"]
+[ext_resource type="PackedScene" uid="uid://c34dkf4iakjjh" path="res://entities/caracol.tscn" id="5_b0ttg"]
+[ext_resource type="PackedScene" uid="uid://bvcn0kdhpt2kv" path="res://entities/fumiga.tscn" id="6_e1o26"]
+[ext_resource type="PackedScene" uid="uid://ci0a3jmdlqr73" path="res://entities/inimigos/semente.tscn" id="7_innfe"]
+[ext_resource type="PackedScene" uid="uid://ycu1tljennro" path="res://entities/skeleton.tscn" id="8_mojpl"]
+[ext_resource type="PackedScene" uid="uid://cx6nj80pp2gd5" path="res://entities/dropped_coin.tscn" id="9_e1o26"]
+[ext_resource type="Texture2D" uid="uid://c7o00ydfbfsxj" path="res://sprites/moeda/idle0001.png" id="10_b0ttg"]
+[ext_resource type="PackedScene" uid="uid://b464buq038udn" path="res://entities/inimigos/urubu.tscn" id="10_mojpl"]
+[ext_resource type="Texture2D" uid="uid://dmomqald47rqq" path="res://sprites/moeda/idle0002.png" id="11_e1o26"]
+[ext_resource type="PackedScene" uid="uid://c1555gxou1pls" path="res://entities/crystal.tscn" id="11_ydnfn"]
+[ext_resource type="Texture2D" uid="uid://c8pansrx52xir" path="res://sprites/moeda/idle0003.png" id="12_innfe"]
+[ext_resource type="PackedScene" uid="uid://de8vdlfm4s7wd" path="res://entities/personagem_misterioso.tscn" id="12_ydnfn"]
+[ext_resource type="PackedScene" uid="uid://cc5y2clwtmfax" path="res://entities/recursos/ShieldBox.tscn" id="13_m824d"]
+[ext_resource type="PackedScene" uid="uid://bnj1d0vypwt1m" path="res://entities/npc/dromedario.tscn" id="14_f18m7"]
+[ext_resource type="PackedScene" uid="uid://xrvdmcb17sx3" path="res://entities/plataformas/platform_horizontal.tscn" id="15_3u451"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mojpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ixpsv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_b0ttg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_e1o26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_innfe")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="DebugFreecam" type="CharacterBody2D" unique_id=1549182324]
+script = ExtResource("1_ke77n")
+objetos = Array[PackedScene]([ExtResource("2_tcdgu"), ExtResource("3_ihuba"), ExtResource("4_s2k84"), ExtResource("5_b0ttg"), ExtResource("6_e1o26"), ExtResource("7_innfe"), ExtResource("8_mojpl"), ExtResource("9_e1o26"), ExtResource("10_mojpl"), ExtResource("11_ydnfn"), ExtResource("12_ydnfn"), ExtResource("13_m824d"), ExtResource("14_f18m7"), ExtResource("15_3u451")])
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=900429303]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1028779533]
+scale = Vector2(0.08, 0.08)
+sprite_frames = SubResource("SpriteFrames_mojpl")
+autoplay = "default"

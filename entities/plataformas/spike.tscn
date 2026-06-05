@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://lwtgqnhcjd7y"]
+
+[ext_resource type="Script" uid="uid://r37kogty37pl" path="res://scrips/plataformas/spikes/spike.gd" id="1_ncko0"]
+[ext_resource type="Texture2D" uid="uid://drgnur66c8yun" path="res://sprites/plataformas/espinhos/long_metal_spike.png" id="2_1syf4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4hdiw"]
+size = Vector2(8, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ncko0"]
+size = Vector2(6, 7)
+
+[node name="Spike" type="StaticBody2D" unique_id=204994193]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1625376070]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_4hdiw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1727360393]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_1syf4")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1244528894]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_ncko0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1451124211]
+position = Vector2(0, -9.5)
+shape = SubResource("RectangleShape2D_ncko0")
+debug_color = Color(0.7, 0, 0.011666489, 0.41960785)
+
+[connection signal="body_entered" from="HitBox" to="HitBox" method="_on_body_entered"]

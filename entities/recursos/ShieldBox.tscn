@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cc5y2clwtmfax"]
+
+[ext_resource type="Script" uid="uid://brd3epqnjjumu" path="res://scrips/recursos/shield_box.gd" id="1_28kh1"]
+[ext_resource type="Texture2D" uid="uid://d0o2ymqtulfyq" path="res://sprites/recursos/FelisChaus_PaperBox.png" id="2_1bbx7"]
+[ext_resource type="AudioStream" uid="uid://doan30bujw0b5" path="res://sounds/efx/freesound_community-crate-break-1-93926.mp3" id="3_1bbx7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h6058"]
+size = Vector2(20, 19)
+
+[node name="ShieldBox" type="Area2D" unique_id=1321303466]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_28kh1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2002631702]
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("2_1bbx7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=699820733]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_h6058")
+
+[node name="ShieldPickupSFX" type="AudioStreamPlayer2D" parent="." unique_id=1120954653]
+stream = ExtResource("3_1bbx7")
+volume_db = 1.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ci0a3jmdlqr73"]
+
+[ext_resource type="Script" uid="uid://bt5ehuwodlbc6" path="res://entities/inimigos/semente.gd" id="1_yd25u"]
+[ext_resource type="Texture2D" uid="uid://c80ba7ivdqjmf" path="res://sprites/inimigos/semente/quadro0000.png" id="2_yxjvh"]
+[ext_resource type="Texture2D" uid="uid://cpunnkmoclx0f" path="res://sprites/inimigos/semente/quadro0001.png" id="3_tbd4f"]
+[ext_resource type="Texture2D" uid="uid://b72nbsfetge" path="res://sprites/inimigos/semente/quadro0002.png" id="4_nur66"]
+[ext_resource type="Texture2D" uid="uid://b52afqkst8oq4" path="res://sprites/inimigos/semente/quadro0003.png" id="5_3b72o"]
+[ext_resource type="Texture2D" uid="uid://rbmssjwh5bhw" path="res://sprites/inimigos/semente/quadro0004.png" id="6_s8hrr"]
+[ext_resource type="Texture2D" uid="uid://dbimqd1ilh18k" path="res://sprites/inimigos/semente/quadro0005.png" id="7_hkvxc"]
+[ext_resource type="Texture2D" uid="uid://ca1vibfaf360b" path="res://sprites/inimigos/semente/quadro0006.png" id="8_pgl65"]
+[ext_resource type="Texture2D" uid="uid://bwgkbkj7mwvwx" path="res://sprites/inimigos/semente/quadro0007.png" id="9_u6sju"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_trvk8"]
+height = 50.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7oqig"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yxjvh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tbd4f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_nur66")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3b72o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_s8hrr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hkvxc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pgl65")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_u6sju")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Semente" type="CharacterBody2D" unique_id=1061370896]
+scale = Vector2(0.3891418, 0.26700056)
+script = ExtResource("1_yd25u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1250002667]
+position = Vector2(0, 1)
+scale = Vector2(1.2039344, 1)
+shape = SubResource("CapsuleShape2D_trvk8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1615802044]
+scale = Vector2(0.12474876, 0.11507716)
+sprite_frames = SubResource("SpriteFrames_7oqig")
+animation = &"walk"
+
+[node name="GroundDetector" type="RayCast2D" parent="." unique_id=164424460]
+position = Vector2(0, 7.490621)
+target_position = Vector2(-20, 20)

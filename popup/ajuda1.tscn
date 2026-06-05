@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cgyif8ho7bwat"]
+
+[ext_resource type="Script" uid="uid://db357ef06vklx" path="res://scrips/ajuda/ajuda_jardins.gd" id="1_c7net"]
+[ext_resource type="Texture2D" uid="uid://c73fl6p212i3i" path="res://sprites/npcs/pinguim_pitagoras/icone.png" id="2_ygioq"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=959101341]
+process_mode = 3
+script = ExtResource("1_c7net")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=762919698]
+offset_left = 58.0
+offset_top = 39.0
+offset_right = 423.0
+offset_bottom = 236.0
+color = Color(0.2279, 0.46454498, 0.53, 0.8901961)
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=1352963761]
+layout_mode = 0
+offset_left = 245.0
+offset_top = -1.0
+offset_right = 353.0
+offset_bottom = 105.0
+texture = ExtResource("2_ygioq")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=30427743]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 10.0
+offset_right = 253.0
+offset_bottom = 189.0
+text = "Oi viajante, eu sou o 
+Pinguim Pitágoras e irei
+te ajudar!
+Você está nos 
+Jardins Somados!
+Ataque somente inimigos
+de valor igual ou inferior ao seu"
+
+[node name="Okay" type="Button" parent="." unique_id=654257057]
+offset_left = 335.0
+offset_top = 151.0
+offset_right = 383.0
+offset_bottom = 182.0
+text = "Okay"
+
+[connection signal="pressed" from="Okay" to="." method="_on_okay_pressed"]

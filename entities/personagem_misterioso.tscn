@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://de8vdlfm4s7wd"]
+
+[ext_resource type="Texture2D" uid="uid://d1wrwge3i35l8" path="res://entities/motta.jpg" id="1_4enyj"]
+[ext_resource type="Texture2D" uid="uid://crelroqxm15ao" path="res://entities/dani.jpg" id="2_3gh4y"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hsena"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4enyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3gh4y")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="PersonagemMisterioso" type="CharacterBody2D" unique_id=2118317689]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1254967065]
+sprite_frames = SubResource("SpriteFrames_hsena")
+autoplay = "default"
+frame_progress = 0.15520802

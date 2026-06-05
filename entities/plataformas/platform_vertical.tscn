@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bh87rjvlawebf"]
+
+[ext_resource type="Script" uid="uid://bidlegh816sm2" path="res://scrips/plataformas/platform_vertical.gd" id="1_aohpj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aohpj"]
+size = Vector2(61, 15)
+
+[node name="PlatformVertical" type="AnimatableBody2D" unique_id=1376144964]
+script = ExtResource("1_aohpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1655357199]
+position = Vector2(20.5, -2.5)
+shape = SubResource("RectangleShape2D_aohpj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=9433145]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 51.0
+offset_bottom = 5.0

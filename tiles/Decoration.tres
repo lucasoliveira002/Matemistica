@@ -1,0 +1,87 @@
+[gd_resource type="TileSet" format=3 uid="uid://enn21f12mtgb"]
+
+[ext_resource type="Texture2D" uid="uid://ds5ag40npiw3x" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/1 - Grassland/Grassland_entities (16 x 16).png" id="1_cy6ja"]
+[ext_resource type="Texture2D" uid="uid://2qay83sci067" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/5 - Misc. universal tiles/House (112 x 96).png" id="2_mmjfg"]
+[ext_resource type="Texture2D" uid="uid://bkn0cukrhlqv8" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/2 - Autumn Forest/Background parts/5 - Tree_row_BG_2.png" id="3_w7kcx"]
+[ext_resource type="Texture2D" uid="uid://bim4t0bt5gudl" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/2 - Autumn Forest/Autumn_entities (16 x 16).png" id="4_s2nyv"]
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_p1ry8"]
+tile_data = PackedInt32Array(65536, 65536, 1, 5, 1, 0)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xlg7c"]
+texture = ExtResource("1_cy6ja")
+15:2/0 = 0
+16:2/0 = 0
+17:2/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+16:4/0 = 0
+17:4/0 = 0
+18:4/0 = 0
+1:5/0 = 0
+1:5/0/z_index = 2
+3:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+14:5/0 = 0
+16:5/0 = 0
+18:5/0 = 0
+5:1/size_in_atlas = Vector2i(3, 3)
+5:1/0 = 0
+5:1/0/texture_origin = Vector2i(0, 1)
+5:1/0/z_index = 2
+9:1/size_in_atlas = Vector2i(3, 3)
+9:1/0 = 0
+1:1/size_in_atlas = Vector2i(3, 3)
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qpk70"]
+texture = ExtResource("2_mmjfg")
+8:0/size_in_atlas = Vector2i(7, 6)
+8:0/0 = 0
+0:0/size_in_atlas = Vector2i(7, 6)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 8)
+0:0/0/z_index = -1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nuis0"]
+texture = ExtResource("3_w7kcx")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7iujp"]
+texture = ExtResource("4_s2nyv")
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+17:3/0 = 0
+18:3/0 = 0
+14:4/0 = 0
+16:4/0 = 0
+18:4/0 = 0
+1:5/0 = 0
+3:5/0 = 0
+1:1/size_in_atlas = Vector2i(3, 3)
+1:1/0 = 0
+5:1/size_in_atlas = Vector2i(3, 3)
+5:1/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_xlg7c")
+sources/1 = SubResource("TileSetAtlasSource_qpk70")
+sources/2 = SubResource("TileSetAtlasSource_nuis0")
+sources/3 = SubResource("TileSetAtlasSource_7iujp")
+pattern_0 = SubResource("TileMapPattern_p1ry8")

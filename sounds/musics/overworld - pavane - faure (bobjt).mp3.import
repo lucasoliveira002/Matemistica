@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dqbuykolquavo"
+path="res://.godot/imported/overworld - pavane - faure (bobjt).mp3-d78a8456b0df77a5aa8312f0810864da.mp3str"
+
+[deps]
+
+source_file="res://sounds/musics/overworld - pavane - faure (bobjt).mp3"
+dest_files=["res://.godot/imported/overworld - pavane - faure (bobjt).mp3-d78a8456b0df77a5aa8312f0810864da.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

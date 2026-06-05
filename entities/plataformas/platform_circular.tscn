@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cky4sgd8mlxde"]
+
+[ext_resource type="Script" uid="uid://sq5vo555bu2u" path="res://scrips/plataformas/platform_circular.gd" id="1_ghteh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ndfa"]
+size = Vector2(58, 19)
+
+[node name="PlatformCircle" type="CharacterBody2D" unique_id=1243353023]
+script = ExtResource("1_ghteh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=691309832]
+offset_left = -28.0
+offset_top = -11.0
+offset_right = 30.0
+offset_bottom = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=733507344]
+position = Vector2(1, -1.5)
+shape = SubResource("RectangleShape2D_8ndfa")

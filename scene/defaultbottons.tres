@@ -1,0 +1,43 @@
+[gd_resource type="Theme" format=3 uid="uid://s2fn32bri88a"]
+
+[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="1_qfu7a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lx1mx"]
+bg_color = Color(0.80784315, 0.5294118, 0.2627451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8265576, 0, 0.05816371, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bp03b"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8265576, 0, 0.05816371, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_muhtd"]
+bg_color = Color(0.80784315, 0.5294118, 0.2627451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t01uu"]
+bg_color = Color(0.8265576, 0, 0.05816371, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/fonts/font = ExtResource("1_qfu7a")
+Button/styles/focus = SubResource("StyleBoxFlat_lx1mx")
+Button/styles/hover = SubResource("StyleBoxFlat_bp03b")
+Button/styles/normal = SubResource("StyleBoxFlat_muhtd")
+Button/styles/pressed = SubResource("StyleBoxFlat_t01uu")

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cxin2fbnfde3c"]
+
+[ext_resource type="Script" uid="uid://dd0h7fwhrtfgp" path="res://scrips/coin.gd" id="1_bxr33"]
+[ext_resource type="Texture2D" uid="uid://c8pansrx52xir" path="res://sprites/moeda/idle0003.png" id="2_o5s0h"]
+[ext_resource type="Texture2D" uid="uid://d3gm3x8c8pwyq" path="res://sprites/moeda/idle0000.png" id="3_0e5ap"]
+[ext_resource type="Texture2D" uid="uid://c7o00ydfbfsxj" path="res://sprites/moeda/idle0001.png" id="4_djd06"]
+[ext_resource type="Texture2D" uid="uid://dmomqald47rqq" path="res://sprites/moeda/idle0002.png" id="5_06t5v"]
+[ext_resource type="AudioStream" uid="uid://dbkhblh73bwgn" path="res://sounds/efx/coin.mp3" id="6_0e5ap"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mp8be"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0e5ap")
+}],
+"loop": true,
+"name": &"collect",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0e5ap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_djd06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_06t5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_o5s0h")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nbvjs"]
+radius = 7.0
+
+[node name="coin" type="Area2D" unique_id=1764084757]
+collision_layer = 33
+collision_mask = 2
+script = ExtResource("1_bxr33")
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=13190051]
+position = Vector2(7.748604e-07, 1.7881393e-07)
+scale = Vector2(0.08, 0.08)
+sprite_frames = SubResource("SpriteFrames_mp8be")
+animation = &"collect"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1615790184]
+shape = SubResource("CircleShape2D_nbvjs")
+
+[node name="CoinSFX" type="AudioStreamPlayer2D" parent="." unique_id=785390291]
+stream = ExtResource("6_0e5ap")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]

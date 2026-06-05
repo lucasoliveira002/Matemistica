@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bvcn0kdhpt2kv"]
+
+[ext_resource type="Script" uid="uid://cso3f1m4pjbqh" path="res://scrips/fumiga.gd" id="1_pdgb0"]
+[ext_resource type="Texture2D" uid="uid://cpq25420q4s3d" path="res://sprites/inimigos/fumiga/idle/idle0000.png" id="2_x756e"]
+[ext_resource type="Texture2D" uid="uid://b3cceqaqne58g" path="res://sprites/inimigos/fumiga/idle/idle0001.png" id="3_3xpvw"]
+[ext_resource type="Texture2D" uid="uid://h5olqm2soo6c" path="res://sprites/inimigos/fumiga/idle/idle0002.png" id="4_04pbh"]
+[ext_resource type="Texture2D" uid="uid://bes7yu5f53pf2" path="res://sprites/inimigos/fumiga/idle/idle0003.png" id="5_0oxyi"]
+[ext_resource type="Texture2D" uid="uid://bwdb6f3mxnoqo" path="res://sprites/inimigos/fumiga/idle/idle0004.png" id="6_xgsic"]
+[ext_resource type="Texture2D" uid="uid://cwhc3kmdfm830" path="res://sprites/inimigos/fumiga/idle/idle0005.png" id="7_xkkf6"]
+[ext_resource type="Texture2D" uid="uid://l3ksjl3vie8q" path="res://sprites/inimigos/fumiga/idle/idle0006.png" id="8_pbaow"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xviw3"]
+radius = 5.0
+height = 34.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c0l3i"]
+animations = [{
+"frames": [{
+"duration": 1.1,
+"texture": ExtResource("2_x756e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3xpvw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_04pbh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0oxyi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xgsic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_xkkf6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pbaow")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Fumiga" type="CharacterBody2D" unique_id=1984015956]
+script = ExtResource("1_pdgb0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=382589028]
+shape = SubResource("CapsuleShape2D_xviw3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1074351207]
+position = Vector2(-1, 0)
+scale = Vector2(0.04, 0.04)
+sprite_frames = SubResource("SpriteFrames_c0l3i")
+animation = &"idle"
+frame_progress = 0.2957952

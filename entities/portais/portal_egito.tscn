@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dhv6yoncrgg05"]
+
+[ext_resource type="Script" uid="uid://dsbhfc86dydys" path="res://scrips/portais_scripts/portal_jardins.gd" id="1_41r4m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_osais"]
+size = Vector2(35, 30)
+
+[node name="portal" type="Area2D" unique_id=273571062]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_41r4m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=475890192]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_osais")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

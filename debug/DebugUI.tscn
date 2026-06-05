@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ckk5bfls4fjv6"]
+
+[ext_resource type="Script" uid="uid://deshj6ti7ig64" path="res://debug/DebugUI.gd" id="1_37a1v"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=743104781]
+script = ExtResource("1_37a1v")
+
+[node name="Label" type="Label" parent="." unique_id=742855400]
+offset_left = 3.0
+offset_top = 42.0
+offset_right = 43.0
+offset_bottom = 91.0
+text = "X: 0
+Y: 0"

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bnj1d0vypwt1m"]
+
+[ext_resource type="Script" uid="uid://c8ewt5j0lv8be" path="res://scrips/npc/dromedario.gd" id="1_43t01"]
+[ext_resource type="Texture2D" uid="uid://cuyoyyx5b3rgo" path="res://sprites/npcs/dromedario/idle/quadro0000.png" id="2_j6efq"]
+[ext_resource type="Texture2D" uid="uid://cswfharrggeqd" path="res://sprites/npcs/dromedario/idle/quadro0001.png" id="3_4pcsn"]
+[ext_resource type="Texture2D" uid="uid://sy1srt6mnb7y" path="res://sprites/npcs/dromedario/idle/quadro0002.png" id="4_jwh6i"]
+[ext_resource type="Texture2D" uid="uid://cy4sxyhxynbjr" path="res://sprites/npcs/dromedario/idle/quadro0003.png" id="5_emka5"]
+[ext_resource type="Texture2D" uid="uid://npmdppf6mscb" path="res://sprites/npcs/dromedario/mola/quadro0000.png" id="6_w76h6"]
+[ext_resource type="Texture2D" uid="uid://yqw672rygugq" path="res://sprites/npcs/dromedario/mola/quadro0001.png" id="7_qknav"]
+[ext_resource type="AudioStream" uid="uid://c8yq82mu1d47c" path="res://sounds/efx/spring.wav" id="8_j6efq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_43t01"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_j6efq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4pcsn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jwh6i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_emka5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_w76h6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_qknav")
+}],
+"loop": false,
+"name": &"mola",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j6efq"]
+size = Vector2(28, 27.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43t01"]
+size = Vector2(20, 31)
+
+[node name="Dromedario" type="CharacterBody2D" unique_id=1908165874]
+script = ExtResource("1_43t01")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=209486480]
+scale = Vector2(0.05, 0.05)
+sprite_frames = SubResource("SpriteFrames_43t01")
+animation = &"mola"
+autoplay = "idle"
+frame = 1
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=640052886]
+position = Vector2(1, 7.75)
+shape = SubResource("RectangleShape2D_j6efq")
+
+[node name="BounceArea" type="Area2D" parent="." unique_id=1759166668]
+visibility_layer = 2
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BounceArea" unique_id=183207012]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(3, 5.5)
+shape = SubResource("RectangleShape2D_43t01")
+debug_color = Color(0.7, 0, 0.035000134, 0.41960785)
+
+[node name="SpringSFX" type="AudioStreamPlayer2D" parent="." unique_id=1854499086]
+stream = ExtResource("8_j6efq")
+volume_db = -8.0
+
+[connection signal="body_entered" from="BounceArea" to="." method="_on_bounce_area_body_entered"]
