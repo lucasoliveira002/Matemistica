@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bqrs3h8jsat6o"]
+
+[ext_resource type="Texture2D" uid="uid://hx0wl01567lg" path="res://sprites/inimigos/raposa/quadro0000.png" id="1_g4xje"]
+[ext_resource type="Script" uid="uid://dyptnerpe3knf" path="res://scrips/inimigos/raposa/raposa.gd" id="1_g17gu"]
+[ext_resource type="Texture2D" uid="uid://cnw7bmdyqi8u0" path="res://sprites/inimigos/raposa/quadro0001.png" id="2_ovpct"]
+[ext_resource type="PackedScene" uid="uid://dxd6lmu3rlnnk" path="res://entities/inimigos/projetil.tscn" id="2_y44uk"]
+[ext_resource type="Texture2D" uid="uid://clxfswrxjfvw4" path="res://sprites/inimigos/raposa/quadro0002.png" id="3_y44uk"]
+[ext_resource type="Texture2D" uid="uid://c7ao0c3b5lvb4" path="res://sprites/inimigos/raposa/quadro0003.png" id="4_c4k5f"]
+[ext_resource type="Texture2D" uid="uid://b6m0xpcunkgcr" path="res://sprites/inimigos/raposa/quadro0004.png" id="5_rnfxo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ipwc"]
+size = Vector2(16, 11.5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ovpct"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_g4xje")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ovpct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_y44uk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_c4k5f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rnfxo")
+}],
+"loop": true,
+"name": &"shoot",
+"speed": 7.0
+}]
+
+[node name="Raposa" type="CharacterBody2D" unique_id=992142693]
+script = ExtResource("1_g17gu")
+projectile_scene = ExtResource("2_y44uk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1733035084]
+position = Vector2(8, 4.75)
+shape = SubResource("RectangleShape2D_8ipwc")
+
+[node name="Visual" type="Node2D" parent="." unique_id=579344384]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" unique_id=1882649195]
+scale = Vector2(0.04, 0.04)
+sprite_frames = SubResource("SpriteFrames_ovpct")
+animation = &"shoot"
+autoplay = "shoot"
+frame_progress = 0.017726727
+
+[node name="Muzzle" type="Marker2D" parent="Visual" unique_id=30357057]
+position = Vector2(-17, -2)
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=932393774]
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

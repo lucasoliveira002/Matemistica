@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dxd6lmu3rlnnk"]
+
+[ext_resource type="Script" uid="uid://cyhxf8gv4ollj" path="res://scrips/inimigos/raposa/projetil.gd" id="1_4iqf4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7j8bw"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_lu45n"]
+
+[node name="Projetil" type="Area2D" unique_id=456127309]
+script = ExtResource("1_4iqf4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371145822]
+shape = SubResource("CircleShape2D_7j8bw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=747601030]
+position = Vector2(-4.7683716e-07, -0.50000095)
+scale = Vector2(14.000001, 15)
+texture = SubResource("CanvasTexture_lu45n")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

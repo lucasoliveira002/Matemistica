@@ -112,13 +112,33 @@ func apply_movement(delta):
 
 func idle_state():
 	check_jump()
-	if abs(velocity.x) > 0.1: go_to_walk_state()
-	if not is_on_floor() and velocity.y > 0: go_to_fall_state()
+
+	if is_on_edge() and abs(velocity.x) < 5:
+		anim.play("balance")
+		return
+
+	if is_pushing():
+		anim.play("push")
+		return
+
+	if abs(velocity.x) > 0.1:
+		go_to_walk_state()
+
+	if not is_on_floor() and velocity.y > 0:
+		go_to_fall_state()
 
 func walk_state():
 	check_jump()
-	if abs(velocity.x) < 0.1: go_to_idle_state()
-	if not is_on_floor() and velocity.y > 0: go_to_fall_state()
+
+	if is_pushing():
+		anim.play("push")
+		return
+
+	if abs(velocity.x) < 0.1:
+		go_to_idle_state()
+
+	if not is_on_floor() and velocity.y > 0:
+		go_to_fall_state()
 
 func jump_state():
 	if is_on_floor() and velocity.y >= 0:
@@ -365,3 +385,37 @@ func spring_jump(force: float):
 	await get_tree().create_timer(0.2).timeout
 	
 	is_bouncing = false
+
+func is_pushing() -> bool:
+	if not is_on_floor():
+		return false
+	
+	var dir = Input.get_axis("left", "right")
+	
+	if dir == 0:
+		return false
+	
+	# bateu na parede e não anda
+	if is_on_wall() and abs(velocity.x) < 5:
+		return true
+	
+	return false
+
+
+func is_on_edge() -> bool:
+	if not is_on_floor():
+		return false
+
+	var dir = 1 if not anim.flip_h else -1
+
+	var space_state = get_world_2d().direct_space_state
+
+	var from = global_position + Vector2(dir * 6, 5)
+	var to = global_position + Vector2(dir * 6, 20)
+
+	var query = PhysicsRayQueryParameters2D.create(from, to)
+	query.exclude = [self]
+
+	var result = space_state.intersect_ray(query)
+
+	return result.is_empty()

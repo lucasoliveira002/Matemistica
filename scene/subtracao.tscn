@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://ci0a3jmdlqr73" path="res://entities/inimigos/semente.tscn" id="12_1dfgx"]
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="13_qrywr"]
 [ext_resource type="PackedScene" uid="uid://bnj1d0vypwt1m" path="res://entities/npc/dromedario.tscn" id="14_logi7"]
+[ext_resource type="PackedScene" uid="uid://bqrs3h8jsat6o" path="res://entities/inimigos/raposa.tscn" id="16_1bnah"]
 [ext_resource type="PackedScene" uid="uid://lwtgqnhcjd7y" path="res://entities/plataformas/spike.tscn" id="16_jed87"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0tcsy"]
@@ -516,3 +517,6 @@ position = Vector2(218, 25)
 
 [node name="Spike" parent="." unique_id=1817596726 instance=ExtResource("16_jed87")]
 position = Vector2(296, 24)
+
+[node name="Raposa" parent="." unique_id=992142693 instance=ExtResource("16_1bnah")]
+position = Vector2(151, 31)

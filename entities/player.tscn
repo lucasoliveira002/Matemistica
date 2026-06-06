@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://djm5ty575e1qt" path="res://scrips/player.gd" id="1_merdl"]
 [ext_resource type="Texture2D" uid="uid://dgunidjjp23hl" path="res://sprites/Gaivota/dano-atualizado.png" id="2_hj0ki"]
+[ext_resource type="Texture2D" uid="uid://dseftku6a4m8v" path="res://sprites/Gaivota/equilibrando/1.png" id="2_mdqif"]
 [ext_resource type="Texture2D" uid="uid://bykcqa6idn57j" path="res://sprites/Gaivota/jump/salto2.png" id="3_dchgp"]
+[ext_resource type="Texture2D" uid="uid://b6wlwadyburdn" path="res://sprites/Gaivota/equilibrando/3.png" id="3_egchw"]
 [ext_resource type="Texture2D" uid="uid://d0egll0iyt6au" path="res://sprites/Gaivota/morte/morte.png" id="3_fruft"]
 [ext_resource type="Texture2D" uid="uid://ctakcsif3u8mq" path="res://sprites/Gaivota/idle/espera0000.png" id="4_cicqb"]
 [ext_resource type="Texture2D" uid="uid://cy1cp2llyrmgr" path="res://sprites/Gaivota/walk/walk1.png" id="4_dchgp"]
@@ -23,6 +25,8 @@
 [ext_resource type="Texture2D" uid="uid://bxp5jomd7o1h1" path="res://sprites/Gaivota/walk/walk8.png" id="12_cgp7q"]
 [ext_resource type="Texture2D" uid="uid://rg0ytmxc6ldb" path="res://sprites/Gaivota/idle/espera0008.png" id="12_rcwxb"]
 [ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="13_kdgjc"]
+[ext_resource type="Texture2D" uid="uid://drerr8imfypub" path="res://sprites/Gaivota/empurrando/quadro0000.png" id="15_rcwxb"]
+[ext_resource type="Texture2D" uid="uid://b42v0hd0s5nr4" path="res://sprites/Gaivota/empurrando/quadro0001.png" id="16_d2i2q"]
 [ext_resource type="AudioStream" uid="uid://dp0a8qfbmqesw" path="res://sounds/efx/jump.mp3" id="24_fruft"]
 [ext_resource type="AudioStream" uid="uid://cxw681fafmt8a" path="res://sounds/efx/hit1.wav" id="25_slxql"]
 [ext_resource type="AudioStream" uid="uid://jcnbmcen4uil" path="res://sounds/efx/knockback.wav" id="26_evlff"]
@@ -35,6 +39,17 @@ height = 24.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i623q"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mdqif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_egchw")
+}],
+"loop": true,
+"name": &"balance",
+"speed": 3.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_hj0ki")
@@ -152,6 +167,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("15_rcwxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_d2i2q")
+}],
+"loop": false,
+"name": &"push",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("4_dchgp")
 }, {
 "duration": 1.0,
@@ -211,7 +237,7 @@ z_index = 1
 position = Vector2(0, 4.0000005)
 scale = Vector2(0.042000003, 0.040000003)
 sprite_frames = SubResource("SpriteFrames_i623q")
-animation = &"idle"
+animation = &"damage"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=801670810]
 position = Vector2(-12, -4)
