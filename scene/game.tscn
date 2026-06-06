@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://cgyif8ho7bwat" path="res://popup/ajuda1.tscn" id="29_he4o3"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="30_yk3to"]
 [ext_resource type="PackedScene" uid="uid://cc5y2clwtmfax" path="res://entities/recursos/ShieldBox.tscn" id="31_0halo"]
+[ext_resource type="PackedScene" uid="uid://cxfbr3n1ldcy" path="res://entities/player2.tscn" id="32_8p2gu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5g16k"]
 texture = ExtResource("4_sng2h")
@@ -2077,6 +2078,9 @@ script = ExtResource("30_yk3to")
 
 [node name="ShieldBox" parent="." unique_id=1321303466 instance=ExtResource("31_0halo")]
 position = Vector2(147, 70)
+
+[node name="Player2" parent="." unique_id=1888840693 instance=ExtResource("32_8p2gu")]
+position = Vector2(106, 51)
 
 [connection signal="body_entered" from="AnimatableBody2D/ActivationArea" to="AnimatableBody2D" method="_on_activation_area_body_entered"]
 [connection signal="body_exited" from="AnimatableBody2D/ActivationArea" to="AnimatableBody2D" method="_on_activation_area_body_exited"]

@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 enum PlayerState { idle, walk, jump, fall, dead }
 
+@export var player_id := 1
+
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var reload_timer: Timer = $ReloadTimer
 @onready var label_power: Label = $Label 
@@ -41,13 +43,48 @@ var bounce_timer := 0.0
 func _ready() -> void:
 	go_to_idle_state()
 	update_ui()
+
+	if player_id == 1:
+		add_to_group("player1")
+	else:
+		add_to_group("player2")
+
 	add_to_group("player")
 
 	shield.visible = false
 	has_shield = false
 	shield.scale = Vector2(0.06, 0.06)
 
+	if player_id == 2:
+		if GameManager.player2 != null:
+			queue_free()
+			return
+		
+		GameManager.player2 = self
+		
+		get_parent().remove_child(self)
+		get_tree().root.add_child(self)
+		get_tree().node_added.connect(_on_node_added)
+
+func get_axis_input() -> float:
+	if player_id == 1:
+		return Input.get_axis("left", "right")
+	else:
+		return Input.get_axis("left_p2", "right_p2")
+
+func is_jump_pressed() -> bool:
+	if player_id == 1:
+		return Input.is_action_just_pressed("jump")
+	else:
+		return Input.is_action_just_pressed("jump_p2")
+
 func _physics_process(delta: float) -> void:
+	if player_id == 2:
+		var p1 = get_tree().get_first_node_in_group("player1")
+		
+		if p1:
+			if global_position.distance_to(p1.global_position) > 300:
+				global_position = p1.global_position + Vector2(40, 0)
 	if is_bouncing:
 		bounce_timer -= delta
 		
@@ -76,7 +113,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		coyote_timer = COYOTE_TIME
 	
-	if Input.is_action_just_pressed("jump"):
+	if is_jump_pressed():
 		jump_buffer_timer = JUMP_BUFFER_TIME
 
 	if not is_on_floor():
@@ -95,13 +132,14 @@ func _physics_process(delta: float) -> void:
 			
 	apply_movement(delta)
 	move_and_slide()
+	keep_on_screen()
 
 func apply_movement(delta):
 	if status == PlayerState.dead:
 		velocity.x = move_toward(velocity.x, 0, FRICTION * delta)
 		return
 
-	var direction := Input.get_axis("left", "right")
+	var direction := get_axis_input()
 	if direction != 0:
 		var accel = ACCELERATION if is_on_floor() else AIR_RESISTANCE
 		velocity.x = move_toward(velocity.x, direction * SPEED, accel * delta)
@@ -390,7 +428,7 @@ func is_pushing() -> bool:
 	if not is_on_floor():
 		return false
 	
-	var dir = Input.get_axis("left", "right")
+	var dir = get_axis_input()
 	
 	if dir == 0:
 		return false
@@ -419,3 +457,44 @@ func is_on_edge() -> bool:
 	var result = space_state.intersect_ray(query)
 
 	return result.is_empty()
+
+func keep_on_screen():
+	if player_id != 2:
+		return
+	
+	var cam = get_viewport().get_camera_2d()
+	if cam == null:
+		return
+	
+	var screen_size = get_viewport_rect().size
+	var zoom = cam.zoom
+	
+	var world_size = screen_size * zoom
+	
+	var screen_rect = Rect2(
+		cam.global_position - world_size / 2,
+		world_size
+	)
+	
+	if not screen_rect.has_point(global_position):
+		var p1 = get_tree().get_first_node_in_group("player1")
+		
+		if p1:
+			global_position = p1.global_position + Vector2(40, 0)
+
+func _on_node_added(node):
+	if player_id != 2:
+		return
+	
+	if node == get_tree().current_scene:
+		# entra na nova cena
+		get_parent().remove_child(self)
+		node.add_child(self)
+		
+		call_deferred("_reposicionar")
+		
+func _reposicionar():
+	var p1 = get_tree().get_first_node_in_group("player1")
+	
+	if p1:
+		global_position = p1.global_position + Vector2(40, 0)

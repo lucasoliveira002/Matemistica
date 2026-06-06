@@ -32,6 +32,7 @@
 [ext_resource type="AudioStream" uid="uid://jcnbmcen4uil" path="res://sounds/efx/knockback.wav" id="26_evlff"]
 [ext_resource type="Texture2D" uid="uid://de1fefsr0j585" path="res://sprites/recursos/escudo/escudo.png" id="27_7db53"]
 [ext_resource type="AudioStream" uid="uid://dtsj3vfr0dyig" path="res://sounds/efx/freesound_community-shield-guard-6963.mp3" id="27_plaij"]
+[ext_resource type="Script" uid="uid://diub0ijnc33je" path="res://scrips/teleport.gd" id="33_egchw"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u3f3p"]
 radius = 8.0
@@ -220,6 +221,8 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ykqge"]
+
 [node name="Player" type="CharacterBody2D" unique_id=1178900941 groups=["Player"]]
 position = Vector2(-1, 4)
 collision_layer = 2
@@ -289,5 +292,12 @@ scale = Vector2(0.06, 0.06)
 sprite_frames = SubResource("SpriteFrames_plaij")
 animation = &"idle"
 
+[node name="Teleport" type="Area2D" parent="." unique_id=1175941207]
+script = ExtResource("33_egchw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teleport" unique_id=5854993]
+shape = SubResource("CircleShape2D_ykqge")
+
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]
+[connection signal="body_entered" from="Teleport" to="Teleport" method="_on_body_entered"]
