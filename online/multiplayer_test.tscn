@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cdtg8fhctgj6t"]
+
+[ext_resource type="Script" uid="uid://dssxtpftit4tq" path="res://online/multiplayer_test.gd" id="1_y3mcw"]
+[ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="2_7dhid"]
+
+[node name="Multiplayer_Test" type="Node2D" unique_id=777245918]
+script = ExtResource("1_y3mcw")
+player_scene = ExtResource("2_7dhid")
+
+[node name="host" type="Button" parent="." unique_id=37560352]
+offset_top = 210.0
+offset_right = 43.0
+offset_bottom = 241.0
+text = "host
+"
+
+[node name="join" type="Button" parent="." unique_id=373674976]
+offset_left = 53.0
+offset_top = 212.0
+offset_right = 90.0
+offset_bottom = 243.0
+text = "join"
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=775773446]
+_spawnable_scenes = PackedStringArray("uid://i2h0vgwc5xlo")
+spawn_path = NodePath("..")
+
+[connection signal="pressed" from="host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="join" to="." method="_on_join_pressed"]

@@ -47,7 +47,14 @@ func _ready() -> void:
 	has_shield = false
 	shield.scale = Vector2(0.06, 0.06)
 
+func _enter_tree():
+	set_multiplayer_authority(name.to_int())
+
 func _physics_process(delta: float) -> void:
+	if !is_multiplayer_authority():
+		return
+
+	# Bounce
 	if is_bouncing:
 		bounce_timer -= delta
 		
@@ -58,41 +65,57 @@ func _physics_process(delta: float) -> void:
 			is_bouncing = false
 		
 		return
+
+	# Dead
 	if status == PlayerState.dead:
 		velocity += get_gravity() * delta
 		move_and_slide()
 
 		$Camera2D.global_position = death_cam_pos
 		death_triggered = true
-
 		return
+
+	# Timers
 	coyote_timer -= delta
 	jump_buffer_timer -= delta
 	
+	# Debug
 	if Debug.enabled:
 		$Camera2D.enabled = false
 		return
 	
+	# Floor check
 	if is_on_floor():
 		coyote_timer = COYOTE_TIME
 	
+	# Input
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer_timer = JUMP_BUFFER_TIME
 
+	# Gravity / fall
 	if not is_on_floor():
 		if not external_force:
 			velocity += get_gravity() * delta
+		
 		velocity.y = min(velocity.y, TERMINAL_VELOCITY)
+		
 		if velocity.y > 0 and status != PlayerState.fall and status != PlayerState.dead:
 			go_to_fall_state()
 
+	# State machine
 	match status:
-		PlayerState.idle: idle_state()
-		PlayerState.walk: walk_state()
-		PlayerState.jump: jump_state()
-		PlayerState.fall: fall_state() 
-		PlayerState.dead: dead_state() 
-			
+		PlayerState.idle:
+			idle_state()
+		PlayerState.walk:
+			walk_state()
+		PlayerState.jump:
+			jump_state()
+		PlayerState.fall:
+			fall_state() 
+		PlayerState.dead:
+			dead_state()
+
+	# Movement final
 	apply_movement(delta)
 	move_and_slide()
 
