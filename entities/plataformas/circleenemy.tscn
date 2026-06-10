@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d076k6wu3wqai"]
+
+[ext_resource type="Script" uid="uid://b8kscno7h6ygd" path="res://scrips/plataformas/circleenemy.gd" id="1_0byqh"]
+[ext_resource type="PackedScene" uid="uid://cjjxrep83rovc" path="res://entities/plataformas/ray.tscn" id="2_7wt7q"]
+[ext_resource type="Texture2D" uid="uid://dy8awm43dqywl" path="res://sprites/plataformas/circle/circle.png" id="2_83ob8"]
+[ext_resource type="PackedScene" uid="uid://b0sopys52noti" path="res://entities/plataformas/DiameterAttack.tscn" id="3_7wt7q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7wt7q"]
+radius = 51.009804
+
+[node name="CircleEnemy" type="Node2D" unique_id=1881166710]
+script = ExtResource("1_0byqh")
+ray_scene = ExtResource("2_7wt7q")
+diameter_scene = ExtResource("3_7wt7q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2080613292]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_83ob8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1790075895]
+shape = SubResource("CircleShape2D_7wt7q")

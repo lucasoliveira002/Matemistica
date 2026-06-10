@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://bnj1d0vypwt1m" path="res://entities/npc/dromedario.tscn" id="14_logi7"]
 [ext_resource type="PackedScene" uid="uid://bqrs3h8jsat6o" path="res://entities/inimigos/raposa.tscn" id="16_1bnah"]
 [ext_resource type="PackedScene" uid="uid://lwtgqnhcjd7y" path="res://entities/plataformas/spike.tscn" id="16_jed87"]
+[ext_resource type="PackedScene" uid="uid://d076k6wu3wqai" path="res://entities/plataformas/circleenemy.tscn" id="17_1bnah"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0tcsy"]
 texture = ExtResource("1_t8s7i")
@@ -520,3 +521,6 @@ position = Vector2(296, 24)
 
 [node name="Raposa" parent="." unique_id=992142693 instance=ExtResource("16_1bnah")]
 position = Vector2(151, 31)
+
+[node name="CircleEnemy" parent="." unique_id=1881166710 instance=ExtResource("17_1bnah")]
+position = Vector2(277, -79)

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b0sopys52noti"]
+
+[ext_resource type="Script" uid="uid://drnmpefpp7q1k" path="res://scrips/plataformas/diameter_attack.gd" id="1_tlkih"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1e7f6"]
+size = Vector2(2, 38)
+
+[node name="DiameterAttack" type="Area2D" unique_id=999485326]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_tlkih")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1596320520]
+position = Vector2(2.3841858e-07, 0)
+scale = Vector2(0.19999999, 1)
+points = PackedVector2Array(0, 18, 0, -0.21385956, 0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=465650798]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_1e7f6")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
