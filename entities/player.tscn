@@ -244,7 +244,7 @@ position = Vector2(-12, -4)
 limit_left = 0
 limit_top = -502
 limit_right = 100000000
-limit_bottom = 1000
+limit_bottom = 1216
 position_smoothing_enabled = true
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1636368859]
