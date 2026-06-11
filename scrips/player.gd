@@ -12,11 +12,11 @@ enum PlayerState { idle, walk, jump, fall, dead }
 @onready var shield = $Visual/Shield
 @onready var shield_anim = $Visual/Shield
 
-const SPEED = 130.0
+const SPEED = 160.0
 const ACCELERATION = 800.0
 const FRICTION = 1000.0
 const AIR_RESISTANCE = 200.0
-const JUMP_VELOCITY = -320.0
+const JUMP_VELOCITY = -330.0
 const TERMINAL_VELOCITY = 400.0
 
 const COYOTE_TIME = 0.15

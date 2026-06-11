@@ -7,6 +7,8 @@
 [sub_resource type="CanvasTexture" id="CanvasTexture_lu45n"]
 
 [node name="Projetil" type="Area2D" unique_id=456127309]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_4iqf4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371145822]

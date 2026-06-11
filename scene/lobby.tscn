@@ -21,6 +21,8 @@
 [ext_resource type="Texture2D" uid="uid://cycd7vf403m30" path="res://imagens/5.png" id="19_0aarr"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="20_brrn3"]
 [ext_resource type="PackedScene" uid="uid://1eav5qevfr2i" path="res://entities/portais/portal_subtracao.tscn" id="21_7ce23"]
+[ext_resource type="PackedScene" uid="uid://cfucogci1e0h3" path="res://entities/portais/portal_numeros.tscn" id="22_uwhob"]
+[ext_resource type="PackedScene" uid="uid://bbpidfx8ihi8x" path="res://entities/portais/portal_geometria.tscn" id="23_rd1gc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_88vw7"]
 texture = ExtResource("1_hmohn")
@@ -418,3 +420,9 @@ script = ExtResource("20_brrn3")
 
 [node name="portal3" parent="." unique_id=2039142263 instance=ExtResource("21_7ce23")]
 position = Vector2(216, 74)
+
+[node name="portal4" parent="." unique_id=1218815622 instance=ExtResource("22_uwhob")]
+position = Vector2(54, 72)
+
+[node name="portal5" parent="." unique_id=50550462 instance=ExtResource("23_rd1gc")]
+position = Vector2(455, 79)
