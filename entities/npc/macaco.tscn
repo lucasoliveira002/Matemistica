@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cokfio3votsbl"]
+
+[ext_resource type="Script" uid="uid://tyu5p2pjbb5v" path="res://scrips/npc/macaco.gd" id="1_xx624"]
+[ext_resource type="Texture2D" uid="uid://benbokq8tvpof" path="res://sprites/npcs/macacos/normal/idle0000.png" id="2_5q5jc"]
+[ext_resource type="Resource" uid="uid://s8gk2i1iw2sm" path="res://data/perguntas/pergunta0.tres" id="2_favm5"]
+[ext_resource type="Texture2D" uid="uid://cu36lpbos6aut" path="res://sprites/npcs/macacos/normal/idle0001.png" id="3_favm5"]
+[ext_resource type="Texture2D" uid="uid://bqh7swookhbfk" path="res://sprites/npcs/macacos/normal/idle0002.png" id="4_i5wcf"]
+[ext_resource type="Texture2D" uid="uid://cbx5tnyq7cp0s" path="res://sprites/npcs/macacos/normal/idle0003.png" id="5_0ni2e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ubc8y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5q5jc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_favm5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_i5wcf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0ni2e")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5avm7"]
+size = Vector2(14, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rww1h"]
+size = Vector2(28, 17)
+
+[node name="Macaco" type="Node2D" unique_id=1099744148]
+script = ExtResource("1_xx624")
+pergunta_data = ExtResource("2_favm5")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=822317293]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=2134508386]
+scale = Vector2(0.03, 0.03)
+sprite_frames = SubResource("SpriteFrames_ubc8y")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.6009659
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1390079605]
+position = Vector2(-2, 1.5)
+shape = SubResource("RectangleShape2D_5avm7")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2133465200]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2046806449]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(-2, 1.5)
+shape = SubResource("RectangleShape2D_rww1h")
+debug_color = Color(0.94276637, 0.12679413, 0.5129868, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=1182720396]
+visible = false
+offset_left = -19.000002
+offset_top = -17.0
+offset_right = 78.0
+offset_bottom = 6.0
+scale = Vector2(0.4, 0.4)
+text = "Pressione 'E'"

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://d076k6wu3wqai" path="res://entities/plataformas/circleenemy.tscn" id="5_0v0a0"]
 [ext_resource type="PackedScene" uid="uid://c3r5tomurldpv" path="res://entities/level_end.tscn" id="6_nwxwx"]
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="7_kp5ur"]
+[ext_resource type="PackedScene" uid="uid://cxin2fbnfde3c" path="res://scene/coin.tscn" id="8_kp5ur"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q2aov"]
 texture = ExtResource("2_n18p2")
@@ -548,6 +549,7 @@ size = Vector2(29, 395)
 [node name="geometria" type="Node2D" unique_id=1188121630]
 
 [node name="SegaGenesisSonicTheHedgehog2StagesAquaticRuinZoneAct2(dry)" type="Sprite2D" parent="." unique_id=1349509211]
+visible = false
 position = Vector2(5957, 263)
 texture = ExtResource("1_08bg3")
 
@@ -573,5 +575,14 @@ position = Vector2(10725, 345)
 shape = SubResource("RectangleShape2D_treve")
 
 [node name="PauseMenu" parent="." unique_id=339607794 instance=ExtResource("7_kp5ur")]
+
+[node name="coin" parent="." unique_id=1764084757 instance=ExtResource("8_kp5ur")]
+position = Vector2(202, 58)
+
+[node name="coin2" parent="." unique_id=87532084 instance=ExtResource("8_kp5ur")]
+position = Vector2(223, 58)
+
+[node name="coin3" parent="." unique_id=455913423 instance=ExtResource("8_kp5ur")]
+position = Vector2(247, 58)
 
 [editable path="LevelEnd"]

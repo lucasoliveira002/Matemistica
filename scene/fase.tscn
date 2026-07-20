@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://7aujo3hfin3d"]
 
-[ext_resource type="Texture2D" uid="uid://uvk4aaobgumi" path="res://sprites/parallax/ceu.png" id="1_srm1t"]
-[ext_resource type="Texture2D" uid="uid://etpp5cyjkj6f" path="res://sprites/parallax/rise2.png" id="2_i3kgq"]
-[ext_resource type="Texture2D" uid="uid://bw28605m2pxu8" path="res://sprites/parallax/muro.png" id="3_4lytp"]
+[ext_resource type="Texture2D" uid="uid://c36x3u5e6m7jy" path="res://sprites/parallax/ceu.png" id="1_srm1t"]
+[ext_resource type="Texture2D" uid="uid://bhnsilsejlaqj" path="res://sprites/parallax/rise2.png" id="2_i3kgq"]
+[ext_resource type="Texture2D" uid="uid://ct5ys06nlv1h6" path="res://sprites/parallax/muro.png" id="3_4lytp"]
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="4_0kgey"]
 [ext_resource type="Texture2D" uid="uid://cb7arpcw7u2ao" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/3 - Tropics/Terrain (16 x 16).png" id="5_uab5f"]
 

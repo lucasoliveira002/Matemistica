@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://cgyif8ho7bwat" path="res://popup/ajuda1.tscn" id="29_he4o3"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="30_yk3to"]
 [ext_resource type="PackedScene" uid="uid://cc5y2clwtmfax" path="res://entities/recursos/ShieldBox.tscn" id="31_0halo"]
+[ext_resource type="PackedScene" uid="uid://cokfio3votsbl" path="res://entities/npc/macaco.tscn" id="32_8p2gu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5g16k"]
 texture = ExtResource("4_sng2h")
@@ -2051,6 +2052,7 @@ shape = SubResource("RectangleShape2D_yerfe")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1660524081]
 stream = ExtResource("25_355h4")
+volume_db = -5.0
 autoplay = true
 
 [node name="Abaco" parent="." unique_id=1755206022 instance=ExtResource("6_jhlss")]
@@ -2076,7 +2078,10 @@ ajuda"
 script = ExtResource("30_yk3to")
 
 [node name="ShieldBox" parent="." unique_id=1321303466 instance=ExtResource("31_0halo")]
-position = Vector2(147, 70)
+position = Vector2(152, -26)
+
+[node name="Macaco" parent="." unique_id=1099744148 instance=ExtResource("32_8p2gu")]
+position = Vector2(259, 23)
 
 [connection signal="body_entered" from="AnimatableBody2D/ActivationArea" to="AnimatableBody2D" method="_on_activation_area_body_entered"]
 [connection signal="body_exited" from="AnimatableBody2D/ActivationArea" to="AnimatableBody2D" method="_on_activation_area_body_exited"]

@@ -106,6 +106,7 @@ sources/0 = SubResource("TileSetAtlasSource_u0s80")
 [node name="Node2D" type="Node2D" unique_id=1593729447]
 
 [node name="SegaGenesisSonicTheHedgehog2StagesMysticCaveZoneAct2" type="Sprite2D" parent="." unique_id=32259308]
+visible = false
 position = Vector2(4860, -569)
 texture = ExtResource("1_fsdsu")
 

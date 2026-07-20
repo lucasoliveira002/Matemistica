@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cl62rrggtaoor"]
+
+[ext_resource type="Script" uid="uid://bl3f1xbj5l5x0" path="res://scrips/perguntas/pergunta_ui.gd" id="1_nk712"]
+
+[node name="PerguntaUI" type="CanvasLayer" unique_id=1498866055]
+process_mode = 2
+script = ExtResource("1_nk712")
+
+[node name="Panel" type="Panel" parent="." unique_id=2088187515]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 38.0
+offset_top = 40.0
+offset_right = -29.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel" unique_id=1226823237]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="GridContainer" type="GridContainer" parent="Panel" unique_id=1540982669]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 79.0
+offset_right = 118.0
+offset_bottom = 119.0
+columns = 2
+
+[node name="ButtonA" type="Button" parent="Panel/GridContainer" unique_id=1314416052]
+layout_mode = 2
+
+[node name="ButtonB" type="Button" parent="Panel/GridContainer" unique_id=1604689561]
+layout_mode = 2
+
+[node name="ButtonC" type="Button" parent="Panel/GridContainer" unique_id=1275885968]
+layout_mode = 2
+
+[node name="ButtonD" type="Button" parent="Panel/GridContainer" unique_id=1338449067]
+layout_mode = 2
