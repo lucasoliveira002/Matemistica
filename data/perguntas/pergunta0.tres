@@ -4,7 +4,6 @@
 
 [resource]
 script = ExtResource("1_xc5q5")
-pergunta = "Como é o número 3 em romano?"
-alternativas = Array[String](["I", "II", "III", "IV"])
-correta = 2
+pergunta = "Qual poligono possue somente 3 lados?"
+alternativas = Array[String](["Triângulo", "Quadrado", "Retângulo", "Pentagono"])
 metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

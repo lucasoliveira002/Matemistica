@@ -5,9 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="2_ofneh"]
 [ext_resource type="PackedScene" uid="uid://da7cksbfyth6b" path="res://entities/portais/portal.tscn" id="3_kfmeg"]
 [ext_resource type="AudioStream" uid="uid://dr8ji524eie82" path="res://sounds/musics/long_tail_blue.wav" id="4_ofneh"]
-[ext_resource type="Texture2D" uid="uid://dyd5f0w15b6qa" path="res://imagens/numeros.jpg" id="5_kfmeg"]
-[ext_resource type="Texture2D" uid="uid://km44kdjjjxsg" path="res://imagens/adição.jpg" id="6_xdxul"]
-[ext_resource type="Texture2D" uid="uid://dmb11bbyp456c" path="res://imagens/subtracaco.jpg" id="7_aflol"]
+[ext_resource type="Texture2D" uid="uid://k08kpgmmeh2r" path="res://sprites/parallax/numeros/template.png" id="6_uwhob"]
+[ext_resource type="Texture2D" uid="uid://ljk026mwyvy7" path="res://sprites/parallax/completo.png" id="7_uwhob"]
+[ext_resource type="Texture2D" uid="uid://co26t1kly1raj" path="res://sprites/parallax/subtracao/template.png" id="8_uwhob"]
 [ext_resource type="Texture2D" uid="uid://bw2co4bnhu3tp" path="res://imagens/multiplicacao.png" id="8_ydww0"]
 [ext_resource type="Texture2D" uid="uid://jxldmx51ia2w" path="res://imagens/divisao.png" id="9_o3d87"]
 [ext_resource type="Texture2D" uid="uid://cnejuwxx70okm" path="res://imagens/geometria.png" id="10_2d7tp"]
@@ -314,19 +314,19 @@ stream = ExtResource("4_ofneh")
 autoplay = true
 
 [node name="Numeros" type="Sprite2D" parent="." unique_id=1314967969]
-position = Vector2(55.749996, 72.5)
-scale = Vector2(0.053888883, 0.07668233)
-texture = ExtResource("5_kfmeg")
+position = Vector2(56, 72)
+scale = Vector2(0.17361109, 0.23076925)
+texture = ExtResource("6_uwhob")
 
 [node name="Adição" type="Sprite2D" parent="." unique_id=659196159]
-position = Vector2(135.5625, 72.6875)
-scale = Vector2(0.22611105, 0.21611111)
-texture = ExtResource("6_xdxul")
+position = Vector2(137.5, 72)
+scale = Vector2(0.17708336, 0.2307692)
+texture = ExtResource("7_uwhob")
 
 [node name="Images" type="Sprite2D" parent="." unique_id=204805985]
 position = Vector2(216, 72)
 scale = Vector2(0.20425525, 0.23364486)
-texture = ExtResource("7_aflol")
+texture = ExtResource("8_uwhob")
 
 [node name="Multiplicacao" type="Sprite2D" parent="." unique_id=830049769]
 position = Vector2(297.125, 72)

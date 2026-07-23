@@ -1,7 +1,7 @@
 extends AnimatableBody2D
 
 @export var amplitude := 120.0
-@export var speed := 2.0
+@export var speed := 1.0
 
 var start_pos := Vector2.ZERO
 var time := 0.0
