@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="5_fkrol"]
 [ext_resource type="Texture2D" uid="uid://pgrggjus7c1x" path="res://sprites/parallax/numeros/6.png" id="6_kfgky"]
 [ext_resource type="PackedScene" uid="uid://c3r5tomurldpv" path="res://entities/level_end.tscn" id="6_lbm26"]
+[ext_resource type="PackedScene" uid="uid://d1tp8pjcvnx6d" path="res://entities/npc/Dinossauro.tscn" id="7_1ilvr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3f3os"]
 texture = ExtResource("2_lbm26")
@@ -157,6 +158,9 @@ position = Vector2(239, 11)
 texture = ExtResource("6_kfgky")
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Dinossauro" parent="Parallax" unique_id=422878614 instance=ExtResource("7_1ilvr")]
+position = Vector2(252, -4)
 
 [node name="SegaGenesisSonicTheHedgehog2StagesEmeraldHillZoneAct1" type="Sprite2D" parent="." unique_id=1353147789]
 visible = false

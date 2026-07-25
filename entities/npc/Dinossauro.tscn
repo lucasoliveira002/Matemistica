@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://d1tp8pjcvnx6d"]
+
+[ext_resource type="Script" uid="uid://b0h8vqkxrjbkf" path="res://scrips/npc/dinossauro.gd" id="1_6x57d"]
+[ext_resource type="Texture2D" uid="uid://embwskm1akrd" path="res://sprites/parallax/numeros/dinossauro/quadro0000.png" id="2_3agd2"]
+[ext_resource type="Texture2D" uid="uid://dnkbyri0oppgu" path="res://sprites/parallax/numeros/dinossauro/quadro0001.png" id="3_p8obu"]
+[ext_resource type="Texture2D" uid="uid://dm3mwpe2rab4o" path="res://sprites/parallax/numeros/dinossauro/quadro0002.png" id="4_mysiq"]
+[ext_resource type="Texture2D" uid="uid://djqtarg5lxgvj" path="res://sprites/parallax/numeros/dinossauro/quadro0003.png" id="5_ng8fj"]
+[ext_resource type="Texture2D" uid="uid://b411a42tqpla4" path="res://sprites/parallax/numeros/dinossauro/quadro0004.png" id="6_3170d"]
+[ext_resource type="Texture2D" uid="uid://crhaukvs8hmvm" path="res://sprites/parallax/numeros/dinossauro/quadro0005.png" id="7_cb287"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xuxrv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3agd2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p8obu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mysiq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ng8fj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3170d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_cb287")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Dinossauro" type="CharacterBody2D" unique_id=422878614]
+script = ExtResource("1_6x57d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=98605334]
+sprite_frames = SubResource("SpriteFrames_xuxrv")
+autoplay = "default"
+frame = 4
+frame_progress = 0.49242944

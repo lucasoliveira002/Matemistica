@@ -1,10 +1,15 @@
 [gd_scene format=4 uid="uid://ti3jbi4u5tag"]
 
 [ext_resource type="Texture2D" uid="uid://bj3yq17scxk74" path="res://sprites/fases/Sega Genesis - Sonic the Hedgehog 2 - Stages - Aquatic Ruin Zone Act 2 (Dry).png" id="1_08bg3"]
+[ext_resource type="Texture2D" uid="uid://d0u871s6b53sq" path="res://sprites/parallax/grecia/1.png" id="1_pdnhg"]
+[ext_resource type="Texture2D" uid="uid://baqhrecsp0005" path="res://sprites/parallax/grecia/2.png" id="2_f13sa"]
 [ext_resource type="Texture2D" uid="uid://buuqvcims8w6g" path="res://sprites/fases/grecia/classical_ruin_tiles.png" id="2_n18p2"]
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="3_0v0a0"]
+[ext_resource type="Texture2D" uid="uid://k8fyfuicjkh0" path="res://sprites/parallax/grecia/3.png" id="3_2bthu"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="4_n18p2"]
+[ext_resource type="Texture2D" uid="uid://cdeiokfy6l6q0" path="res://sprites/parallax/grecia/4.png" id="4_s1gx7"]
 [ext_resource type="PackedScene" uid="uid://d076k6wu3wqai" path="res://entities/plataformas/circleenemy.tscn" id="5_0v0a0"]
+[ext_resource type="Texture2D" uid="uid://dci3g8nrx3a3a" path="res://sprites/parallax/grecia/5.png" id="5_kv32l"]
 [ext_resource type="PackedScene" uid="uid://c3r5tomurldpv" path="res://entities/level_end.tscn" id="6_nwxwx"]
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="7_kp5ur"]
 [ext_resource type="PackedScene" uid="uid://cxin2fbnfde3c" path="res://scene/coin.tscn" id="8_kp5ur"]
@@ -558,6 +563,72 @@ script = ExtResource("15_6u1ve")
 metadata/_custom_type_script = "uid://dv4u5huu4j1gt"
 
 [node name="geometria" type="Node2D" unique_id=1188121630]
+
+[node name="Parallax" type="Node2D" parent="." unique_id=1057114445]
+position = Vector2(42, 120)
+
+[node name="Parallax2D" type="Parallax2D" parent="Parallax" unique_id=864306866]
+scroll_scale = Vector2(0.05, 1)
+repeat_size = Vector2(576, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D" unique_id=1506850754]
+texture_repeat = 2
+position = Vector2(488.5, -134)
+scale = Vector2(1.8663194, 2.3942308)
+texture = ExtResource("1_pdnhg")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Parallax2D2" type="Parallax2D" parent="Parallax" unique_id=1015936491]
+scroll_scale = Vector2(0.1, 1)
+repeat_size = Vector2(576, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D2" unique_id=2080014244]
+texture_repeat = 2
+position = Vector2(239, 11)
+texture = ExtResource("2_f13sa")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Parallax2D3" type="Parallax2D" parent="Parallax" unique_id=652353567]
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(576, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D3" unique_id=1503465275]
+texture_repeat = 2
+position = Vector2(239, 11)
+texture = ExtResource("3_2bthu")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Parallax2D4" type="Parallax2D" parent="Parallax" unique_id=360085795]
+scroll_scale = Vector2(0.35, 1)
+repeat_size = Vector2(576, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D4" unique_id=405529368]
+texture_repeat = 2
+position = Vector2(239, 11)
+texture = ExtResource("4_s1gx7")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="ColorRect" type="ColorRect" parent="Parallax/Parallax2D4/Sprite2D" unique_id=106798246]
+offset_left = -286.0
+offset_top = 94.0
+offset_right = 290.0
+offset_bottom = 348.0
+color = Color(0.3647059, 0.972549, 0.23137255, 1)
+
+[node name="Parallax2D5" type="Parallax2D" parent="Parallax" unique_id=552806771]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(576, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D5" unique_id=1799159327]
+texture_repeat = 2
+position = Vector2(239, 11)
+texture = ExtResource("5_kv32l")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
 
 [node name="SegaGenesisSonicTheHedgehog2StagesAquaticRuinZoneAct2(dry)" type="Sprite2D" parent="." unique_id=1349509211]
 visible = false
