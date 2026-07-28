@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://byantmne7rsh4"]
+
+[ext_resource type="Script" uid="uid://d3oad5i2ow27t" path="res://scrips/recursos/normalray.gd" id="1_n3ewm"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_5h1y8"]
+b = Vector2(-1, 54)
+
+[node name="Normalray" type="Area2D" unique_id=1041417999]
+collision_mask = 2
+script = ExtResource("1_n3ewm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1533547556]
+shape = SubResource("SegmentShape2D_5h1y8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1584895813]
+offset_left = -2.0
+offset_top = 1.0
+offset_right = 2.0
+offset_bottom = 52.0
+color = Color(1, 0.8000001, 0, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

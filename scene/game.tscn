@@ -14,7 +14,9 @@
 [ext_resource type="Script" uid="uid://okp7io5b7nag" path="res://scrips/plataformaSoma.gd" id="10_ym5sv"]
 [ext_resource type="PackedScene" uid="uid://c3r5tomurldpv" path="res://entities/level_end.tscn" id="10_yq8tf"]
 [ext_resource type="PackedScene" uid="uid://ycu1tljennro" path="res://entities/skeleton.tscn" id="11_ym5sv"]
+[ext_resource type="PackedScene" uid="uid://c34dkf4iakjjh" path="res://entities/inimigos/caracol.tscn" id="12_kv4hp"]
 [ext_resource type="Texture2D" uid="uid://b1gnarnx3k4ay" path="res://sprites/Seasonal Tilesets/Captura de tela 2026-05-03 193351.png" id="12_sng2h"]
+[ext_resource type="PackedScene" uid="uid://bxetdq16ni0wk" path="res://ui/level_intro/levelintro.tscn" id="13_0jy4g"]
 [ext_resource type="PackedScene" uid="uid://cxin2fbnfde3c" path="res://scene/coin.tscn" id="13_5g16k"]
 [ext_resource type="Script" uid="uid://0egtmqxx4sp5" path="res://scrips/hud_manager.gd" id="14_jrd6n"]
 [ext_resource type="Texture2D" uid="uid://d3gm3x8c8pwyq" path="res://sprites/moeda/idle0000.png" id="15_jhlss"]
@@ -1834,6 +1836,18 @@ enemy_power = 2
 [node name="skeleton2" parent="ParallaxBackground" unique_id=1538435857 instance=ExtResource("11_ym5sv")]
 position = Vector2(630, -37)
 enemy_power = 4
+
+[node name="Caracol" parent="ParallaxBackground" unique_id=1769072046 instance=ExtResource("12_kv4hp")]
+position = Vector2(154, 82)
+enemy_power = 1
+
+[node name="Caracol2" parent="ParallaxBackground" unique_id=32325478 instance=ExtResource("12_kv4hp")]
+position = Vector2(473, 18)
+scale = Vector2(0.9985987, 0.99450094)
+
+[node name="LevelIntro" parent="ParallaxBackground" unique_id=1471852049 instance=ExtResource("13_0jy4g")]
+fase_nome = "Jardins Somados"
+fase_tema = "Soma"
 
 [node name="skeleton" parent="." unique_id=1754036476 instance=ExtResource("11_ym5sv")]
 z_index = 4

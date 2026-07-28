@@ -38,7 +38,12 @@ var external_force := false
 var is_bouncing := false
 var bounce_timer := 0.0
 
+var is_small := false
+var original_scale := Vector2.ONE
+var original_zoom: Vector2
+
 func _ready() -> void:
+	original_zoom = $Camera2D.zoom
 	go_to_idle_state()
 	update_ui()
 	add_to_group("player")
@@ -419,3 +424,38 @@ func is_on_edge() -> bool:
 	var result = space_state.intersect_ray(query)
 
 	return result.is_empty()
+
+#encolhimento
+func apply_shrink(scale_factor: float):
+
+	if is_small:
+		return
+
+	is_small = true
+	original_scale = scale
+	scale = Vector2(scale_factor, scale_factor)
+
+	var tween = create_tween()
+	tween.tween_property(
+		$Camera2D,
+		"zoom",
+		original_zoom * 1.7,
+		0.2
+	)
+
+func reset_size():
+
+	if not is_small:
+		return
+
+	is_small = false
+
+	scale = original_scale
+
+	var tween = create_tween()
+	tween.tween_property(
+		$Camera2D,
+		"zoom",
+		original_zoom,
+		0.2
+	)

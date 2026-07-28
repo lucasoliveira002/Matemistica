@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cxin2fbnfde3c" path="res://scene/coin.tscn" id="2_tcdgu"]
 [ext_resource type="PackedScene" uid="uid://di6juxwd76frs" path="res://entities/inimigos/porco.tscn" id="3_ihuba"]
 [ext_resource type="PackedScene" uid="uid://dl7flf8ntrxps" path="res://entities/abaco.tscn" id="4_s2k84"]
-[ext_resource type="PackedScene" uid="uid://c34dkf4iakjjh" path="res://entities/caracol.tscn" id="5_b0ttg"]
+[ext_resource type="PackedScene" uid="uid://c34dkf4iakjjh" path="res://entities/inimigos/caracol.tscn" id="5_b0ttg"]
 [ext_resource type="PackedScene" uid="uid://bvcn0kdhpt2kv" path="res://entities/fumiga.tscn" id="6_e1o26"]
 [ext_resource type="PackedScene" uid="uid://ci0a3jmdlqr73" path="res://entities/inimigos/semente.tscn" id="7_innfe"]
 [ext_resource type="PackedScene" uid="uid://ycu1tljennro" path="res://entities/skeleton.tscn" id="8_mojpl"]

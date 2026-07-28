@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://derx4hwcxgtst" path="res://sprites/parallax/egito/4.png" id="4_jtgoa"]
 [ext_resource type="PackedScene" uid="uid://bnj1d0vypwt1m" path="res://entities/npc/dromedario.tscn" id="6_fdg0f"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="10_baxxi"]
+[ext_resource type="PackedScene" uid="uid://d4n2vq4jgxnhc" path="res://entities/inimigos/mumia.tscn" id="11_58tde"]
+[ext_resource type="PackedScene" uid="uid://bxetdq16ni0wk" path="res://ui/level_intro/levelintro.tscn" id="12_fp34s"]
+[ext_resource type="AudioStream" uid="uid://lwuaxr6kivtv" path="res://sounds/musics/divisao_music.mp3" id="13_jtgoa"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u0s80"]
 texture = ExtResource("1_0qfxq")
@@ -171,6 +174,10 @@ texture = ExtResource("4_jtgoa")
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
 
+[node name="LevelIntro" parent="Parallax" unique_id=1471852049 instance=ExtResource("12_fp34s")]
+fase_nome = "Dividido no Nilo"
+fase_tema = "Divisão"
+
 [node name="SegaGenesisSonicTheHedgehog2StagesMysticCaveZoneAct2" type="Sprite2D" parent="." unique_id=32259308]
 visible = false
 position = Vector2(4860, -569)
@@ -191,3 +198,12 @@ visible = false
 
 [node name="Dromedario" parent="." unique_id=1908165874 instance=ExtResource("6_fdg0f")]
 position = Vector2(1501, 299)
+
+[node name="Mumia" parent="." unique_id=1471308321 instance=ExtResource("11_58tde")]
+position = Vector2(288, 174)
+enemy_power = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1973958848]
+stream = ExtResource("13_jtgoa")
+volume_db = -10.642
+autoplay = true

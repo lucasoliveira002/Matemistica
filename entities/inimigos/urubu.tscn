@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://b464buq038udn"]
 
+[ext_resource type="Script" uid="uid://djrvm4uwl2pol" path="res://scrips/inimigos/urubu.gd" id="1_f6061"]
 [ext_resource type="Texture2D" uid="uid://isekkoc5elx4" path="res://sprites/inimigos/urubu/quadro0000.png" id="1_rnfos"]
 [ext_resource type="Texture2D" uid="uid://dh78vjfnrukks" path="res://sprites/inimigos/urubu/quadro0001.png" id="2_vlp6i"]
 [ext_resource type="Texture2D" uid="uid://hu4jghdn2dgs" path="res://sprites/inimigos/urubu/quadro0002.png" id="3_f6061"]
 [ext_resource type="Texture2D" uid="uid://dp5caabug4m2b" path="res://sprites/inimigos/urubu/quadro0003.png" id="4_ap4ap"]
+[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="6_ap4ap"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnfos"]
 size = Vector2(86.74563, 82.88485)
@@ -28,8 +30,12 @@ animations = [{
 "speed": 9.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uuay2"]
+size = Vector2(96.59825, 94.45026)
+
 [node name="Urubu" type="CharacterBody2D" unique_id=1408019021]
 scale = Vector2(0.2898603, 0.2752772)
+script = ExtResource("1_f6061")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=131537277]
 position = Vector2(-2.551342, 7.313368)
@@ -41,3 +47,21 @@ sprite_frames = SubResource("SpriteFrames_s2puj")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.69935703
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=526507109]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=445590718]
+position = Vector2(-3.4499395, 3.6327007)
+shape = SubResource("RectangleShape2D_uuay2")
+debug_color = Color(0.9675476, 0, 0.47658724, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=542030699]
+offset_left = -20.699627
+offset_top = -72.65404
+offset_right = 19.300373
+offset_bottom = -49.654037
+theme_override_fonts/font = ExtResource("6_ap4ap")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://clxfswrxjfvw4" path="res://sprites/inimigos/raposa/quadro0002.png" id="3_y44uk"]
 [ext_resource type="Texture2D" uid="uid://c7ao0c3b5lvb4" path="res://sprites/inimigos/raposa/quadro0003.png" id="4_c4k5f"]
 [ext_resource type="Texture2D" uid="uid://b6m0xpcunkgcr" path="res://sprites/inimigos/raposa/quadro0004.png" id="5_rnfxo"]
+[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="8_c4k5f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ipwc"]
 size = Vector2(16, 11.5)
@@ -34,6 +35,10 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rnfxo"]
+radius = 8.0
+height = 18.0
+
 [node name="Raposa" type="CharacterBody2D" unique_id=992142693]
 script = ExtResource("1_g17gu")
 projectile_scene = ExtResource("2_y44uk")
@@ -55,5 +60,23 @@ frame_progress = 0.017726727
 position = Vector2(-17, -2)
 
 [node name="ShootTimer" type="Timer" parent="." unique_id=932393774]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1659105260]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=954034640]
+position = Vector2(8, 3)
+shape = SubResource("CapsuleShape2D_rnfxo")
+debug_color = Color(0.9675476, 0, 0.47658724, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=1991503093]
+offset_left = -11.0
+offset_top = -30.0
+offset_right = 29.0
+offset_bottom = -7.0
+theme_override_fonts/font = ExtResource("8_c4k5f")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

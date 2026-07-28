@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://o2s1tqn5j8ol"]
+
+[ext_resource type="Script" uid="uid://fotlgxhkoq0y" path="res://scrips/recursos/shrinkray.gd" id="1_tb2uf"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_pxp36"]
+b = Vector2(-1, 54)
+
+[node name="ShrinRay" type="Area2D" unique_id=554249002]
+collision_mask = 2
+script = ExtResource("1_tb2uf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=635566215]
+shape = SubResource("SegmentShape2D_pxp36")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=792599935]
+offset_left = -2.0
+offset_top = 1.0
+offset_right = 2.0
+offset_bottom = 52.0
+color = Color(1, 0, 0.8666668, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

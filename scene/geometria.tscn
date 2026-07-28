@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://lwtgqnhcjd7y" path="res://entities/plataformas/spike.tscn" id="13_jmme6"]
 [ext_resource type="PackedScene" uid="uid://cokfio3votsbl" path="res://entities/npc/macaco.tscn" id="14_kqoi2"]
 [ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="15_6u1ve"]
+[ext_resource type="PackedScene" uid="uid://clb3o3a7ma8sy" path="res://entities/inimigos/geometra.tscn" id="21_f13sa"]
+[ext_resource type="PackedScene" uid="uid://bxetdq16ni0wk" path="res://ui/level_intro/levelintro.tscn" id="22_2bthu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q2aov"]
 texture = ExtResource("2_n18p2")
@@ -630,6 +632,10 @@ texture = ExtResource("5_kv32l")
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
 
+[node name="LevelIntro" parent="Parallax" unique_id=1471852049 instance=ExtResource("22_2bthu")]
+fase_nome = "Geometrigrego"
+fase_tema = "Geometria"
+
 [node name="SegaGenesisSonicTheHedgehog2StagesAquaticRuinZoneAct2(dry)" type="Sprite2D" parent="." unique_id=1349509211]
 visible = false
 position = Vector2(5957, 263)
@@ -706,5 +712,11 @@ position = Vector2(1723, 518)
 [node name="Macaco2" parent="." unique_id=794534997 instance=ExtResource("14_kqoi2")]
 position = Vector2(2076, 70)
 pergunta_data = SubResource("Resource_i4noe")
+
+[node name="Geometra" parent="." unique_id=846541833 instance=ExtResource("21_f13sa")]
+position = Vector2(355, 100)
+
+[node name="Geometra2" parent="." unique_id=1368394941 instance=ExtResource("21_f13sa")]
+position = Vector2(749, 135)
 
 [editable path="LevelEnd"]

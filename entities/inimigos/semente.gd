@@ -5,21 +5,31 @@ const TEMPO_ANDANDO = 3.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ground: RayCast2D = $GroundDetector
+@onready var hitbox: Area2D = $Hitbox
+@onready var label_power: Label = $Label
+
+@export var enemy_power: int = 2
 
 var direction := -1
 var estado := "andando"
+var is_dead := false
 
 func _ready() -> void:
 	anim.play("walk")
+	label_power.text = str(enemy_power)
+	add_to_group("inimigo") # 🔥 ESSENCIAL
 	ciclo_movimento()
 
 func _physics_process(delta: float) -> void:
-	# Gravidade
+	if is_dead:
+		velocity += get_gravity() * delta
+		move_and_slide()
+		return
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
 	if estado == "andando":
-		# 🔥 Se não tem chão na frente → vira
 		if not ground.is_colliding():
 			virar()
 		
@@ -32,18 +42,39 @@ func _physics_process(delta: float) -> void:
 
 func ciclo_movimento() -> void:
 	while true:
-		# 🟢 ANDA
+		if is_dead:
+			return
+			
 		estado = "andando"
 		anim.play("walk")
 		await get_tree().create_timer(TEMPO_ANDANDO).timeout
-		
-		# 🔄 VIRA
-		virar()
 
+		virar()
 
 func virar():
 	direction *= -1
 	anim.flip_h = direction > 0
-	
-	# 🔥 ESSENCIAL: inverter o RayCast
 	ground.target_position.x *= -1
+
+
+# 💀 MORTE COMPATÍVEL COM PLAYER
+func go_to_dead_state():
+	if is_dead:
+		return
+	
+	is_dead = true
+
+	# desativa colisão IGUAL ao outro inimigo
+	hitbox.set_deferred("monitoring", false)
+	hitbox.set_deferred("monitorable", false)
+	set_collision_layer(0)
+	set_collision_mask(0)
+
+	label_power.visible = false
+
+	# efeito
+	var explosion = preload("res://entities/recursos/explosion.tscn").instantiate()
+	get_tree().current_scene.add_child(explosion)
+	explosion.global_position = global_position
+
+	queue_free()

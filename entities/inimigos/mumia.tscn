@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://d4n2vq4jgxnhc"]
+
+[ext_resource type="Texture2D" uid="uid://cypcuecvtkglo" path="res://sprites/inimigos/mumia/agachada.png" id="1_27vnp"]
+[ext_resource type="Script" uid="uid://wja8jx4m51uo" path="res://scrips/inimigos/mumia.gd" id="1_jb5bu"]
+[ext_resource type="Texture2D" uid="uid://w61p3vx6gbbo" path="res://sprites/inimigos/mumia/reta.png" id="2_jb5bu"]
+[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="3_hfwf8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_61qc7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_27vnp")
+}],
+"loop": true,
+"name": &"crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jb5bu")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3w8t0"]
+radius = 3.8558438
+height = 10.382319
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uup6n"]
+radius = 4.0
+height = 16.0
+
+[node name="Mumia" type="CharacterBody2D" unique_id=1471308321]
+script = ExtResource("1_jb5bu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=405674457]
+scale = Vector2(0.041961405, 0.044785276)
+sprite_frames = SubResource("SpriteFrames_61qc7")
+animation = &"crouch"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2076762056]
+position = Vector2(-1, 3)
+scale = Vector2(1.4510065, 2.013018)
+shape = SubResource("CapsuleShape2D_3w8t0")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1648833289]
+scale = Vector2(1.3987136, 1.4928426)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1027459089]
+position = Vector2(-1, 2)
+shape = SubResource("CapsuleShape2D_uup6n")
+debug_color = Color(0.9675476, 0, 0.47658724, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=1125191662]
+offset_left = -20.0
+offset_top = -37.0
+offset_right = 20.0
+offset_bottom = -14.0
+theme_override_fonts/font = ExtResource("3_hfwf8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GroundDetector" type="RayCast2D" parent="." unique_id=1551043817]
+position = Vector2(1, -3)
+target_position = Vector2(-39, 21)
+
+[node name="WallDetector" type="RayCast2D" parent="." unique_id=302559270]
+position = Vector2(1, -3)
+target_position = Vector2(-40, 0)

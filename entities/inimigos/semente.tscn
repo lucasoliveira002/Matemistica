@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dbimqd1ilh18k" path="res://sprites/inimigos/semente/quadro0005.png" id="7_hkvxc"]
 [ext_resource type="Texture2D" uid="uid://ca1vibfaf360b" path="res://sprites/inimigos/semente/quadro0006.png" id="8_pgl65"]
 [ext_resource type="Texture2D" uid="uid://bwgkbkj7mwvwx" path="res://sprites/inimigos/semente/quadro0007.png" id="9_u6sju"]
+[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="10_yxjvh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_trvk8"]
 height = 50.0
@@ -45,6 +46,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yxjvh"]
+radius = 13.348787
+height = 57.42497
+
 [node name="Semente" type="CharacterBody2D" unique_id=1061370896]
 scale = Vector2(0.3891418, 0.26700056)
 script = ExtResource("1_yd25u")
@@ -62,3 +67,21 @@ animation = &"walk"
 [node name="GroundDetector" type="RayCast2D" parent="." unique_id=164424460]
 position = Vector2(0, 7.490621)
 target_position = Vector2(-20, 20)
+
+[node name="Label" type="Label" parent="." unique_id=1564980287]
+offset_left = -20.55806
+offset_top = -48.689037
+offset_right = 19.44194
+offset_bottom = -25.689037
+theme_override_fonts/font = ExtResource("10_yxjvh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=283125832]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=20094340]
+position = Vector2(-0.5, 1.25)
+shape = SubResource("CapsuleShape2D_yxjvh")
+debug_color = Color(0.9675476, 0, 0.47658724, 0.41960785)

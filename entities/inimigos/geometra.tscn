@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://clb3o3a7ma8sy"]
+
+[ext_resource type="Script" uid="uid://cusb7mw8ili5w" path="res://scrips/inimigos/geometra.gd" id="1_e0enl"]
+[ext_resource type="Texture2D" uid="uid://bp858a3t7sa28" path="res://sprites/inimigos/geometra/walk/quadro0000.png" id="1_sbxw5"]
+[ext_resource type="Texture2D" uid="uid://7xgu8g7lcma0" path="res://sprites/inimigos/geometra/walk/quadro0001.png" id="2_e0enl"]
+[ext_resource type="Texture2D" uid="uid://b52vcs6f2xmvn" path="res://sprites/inimigos/geometra/walk/quadro0002.png" id="3_lt1dd"]
+[ext_resource type="Texture2D" uid="uid://c50xl6ygnkrpa" path="res://sprites/inimigos/geometra/walk/quadro0003.png" id="4_rtjre"]
+[ext_resource type="Texture2D" uid="uid://dmirubmk0n0jj" path="res://sprites/inimigos/geometra/walk/quadro0004.png" id="5_m7rqa"]
+[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="6_gc85p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7y6a"]
+size = Vector2(10, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rh01x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sbxw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e0enl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lt1dd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rtjre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_m7rqa")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fddvs"]
+radius = 8.0
+height = 28.0
+
+[node name="Geometra" type="CharacterBody2D" unique_id=846541833]
+script = ExtResource("1_e0enl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=478406735]
+position = Vector2(0, -0.5)
+scale = Vector2(1.2348307, 1.2928221)
+shape = SubResource("RectangleShape2D_y7y6a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=570633805]
+position = Vector2(-1.9999998, -2)
+scale = Vector2(0.04321907, 0.043955944)
+sprite_frames = SubResource("SpriteFrames_rh01x")
+animation = &"walk"
+frame_progress = 0.80615973
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=298691498]
+scale = Vector2(1.2348307, 1.2928221)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=570825243]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_fddvs")
+debug_color = Color(0.9675476, 0, 0.47658724, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=756167669]
+offset_left = -20.0
+offset_top = -37.0
+offset_right = 20.0
+offset_bottom = -14.0
+theme_override_fonts/font = ExtResource("6_gc85p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GroundDetector" type="RayCast2D" parent="." unique_id=2005520614]
+position = Vector2(1, -3)
+target_position = Vector2(-12, 17)

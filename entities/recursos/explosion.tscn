@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d2gpcd3crp6l7"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_p70bg"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 275.72
+initial_velocity_max = 275.72
+gravity = Vector3(0, 100, 0)
+
+[node name="Explosion" type="Node2D" unique_id=1825078300]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1817439483]
+emitting = false
+amount = 40
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_p70bg")

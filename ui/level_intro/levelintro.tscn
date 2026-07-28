@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bxetdq16ni0wk"]
+
+[ext_resource type="Script" uid="uid://dm7hrtxr4xqd5" path="res://scrips/ui/levelintro.gd" id="1_qisvu"]
+
+[node name="LevelIntro" type="CanvasLayer" unique_id=1471852049]
+script = ExtResource("1_qisvu")
+
+[node name="Control" type="Control" parent="." unique_id=1388607213]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRectTop" type="ColorRect" parent="Control" unique_id=845028913]
+layout_mode = 0
+offset_right = 483.0
+offset_bottom = 176.0
+color = Color(0.4745098, 0.9254902, 0.9764706, 1)
+
+[node name="ColorRectBottom" type="ColorRect" parent="Control" unique_id=2104106454]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 173.0
+offset_right = 481.0
+offset_bottom = 270.0
+color = Color(0.77254903, 0.75686276, 0, 1)
+
+[node name="ColorRectMiddle" type="ColorRect" parent="Control" unique_id=2147218418]
+layout_mode = 0
+offset_right = 122.0
+offset_bottom = 270.0
+color = Color(0.96862745, 0.16862746, 0.18039216, 1)
+
+[node name="TitleLabel" type="Label" parent="Control" unique_id=2145428945]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 42.0
+offset_right = 198.0
+offset_bottom = 84.0
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 30
+text = "Teste"
+
+[node name="ThemeLabel" type="Label" parent="Control" unique_id=539238501]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 109.0
+offset_right = 219.0
+offset_bottom = 137.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Subteste"
