@@ -13,10 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://dsl1us6doyvhr" path="res://sprites/fases/subtracao/3 Objects/Stones/4.png" id="8_owgfv"]
 [ext_resource type="PackedScene" uid="uid://ci0a3jmdlqr73" path="res://entities/inimigos/semente.tscn" id="12_1dfgx"]
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="13_qrywr"]
-[ext_resource type="PackedScene" uid="uid://bnj1d0vypwt1m" path="res://entities/npc/dromedario.tscn" id="14_logi7"]
 [ext_resource type="PackedScene" uid="uid://bqrs3h8jsat6o" path="res://entities/inimigos/raposa.tscn" id="16_1bnah"]
 [ext_resource type="PackedScene" uid="uid://lwtgqnhcjd7y" path="res://entities/plataformas/spike.tscn" id="16_jed87"]
-[ext_resource type="PackedScene" uid="uid://d076k6wu3wqai" path="res://entities/plataformas/circleenemy.tscn" id="17_1bnah"]
 [ext_resource type="Texture2D" uid="uid://bo7gnst5gvrjb" path="res://sprites/parallax/subtracao/1.png" id="18_hgjhr"]
 [ext_resource type="Texture2D" uid="uid://16k0hvkp7poo" path="res://sprites/parallax/subtracao/2.png" id="19_iafos"]
 [ext_resource type="Texture2D" uid="uid://ypt75a3tlamp" path="res://sprites/parallax/subtracao/3.png" id="20_fmx2d"]
@@ -25,6 +23,8 @@
 [ext_resource type="Texture2D" uid="uid://dsx36ihs3jen3" path="res://sprites/parallax/subtracao/6.png" id="23_qtoif"]
 [ext_resource type="Texture2D" uid="uid://cv8rhlxjmldxe" path="res://sprites/parallax/subtracao/7.png" id="24_1pvn5"]
 [ext_resource type="PackedScene" uid="uid://di6juxwd76frs" path="res://entities/inimigos/porco.tscn" id="25_iafos"]
+[ext_resource type="PackedScene" uid="uid://cxin2fbnfde3c" path="res://scene/coin.tscn" id="25_qtoif"]
+[ext_resource type="PackedScene" uid="uid://cc5y2clwtmfax" path="res://entities/recursos/ShieldBox.tscn" id="26_1pvn5"]
 [ext_resource type="PackedScene" uid="uid://b464buq038udn" path="res://entities/inimigos/urubu.tscn" id="26_fmx2d"]
 [ext_resource type="PackedScene" uid="uid://bxetdq16ni0wk" path="res://ui/level_intro/levelintro.tscn" id="27_gxlq7"]
 [ext_resource type="AudioStream" uid="uid://303062nvmfn3" path="res://sounds/musics/subtracao_music.mp3" id="28_vnccr"]
@@ -589,6 +589,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
 
 [node name="LevelIntro" parent="Parallax" unique_id=1471852049 instance=ExtResource("27_gxlq7")]
+visible = false
 fase_nome = "Abóboras da Diminuição"
 fase_tema = "Subtração"
 
@@ -597,8 +598,99 @@ tile_map_data = PackedByteArray("AAAAAAMAAAABAAAAAAABAAMAAAACAAAAAAACAAMAAAADAAA
 tile_set = SubResource("TileSet_con13")
 
 [node name="decoração" type="TileMapLayer" parent="." unique_id=1126450688]
-tile_map_data = PackedByteArray("AADIAPr/BwAAAAAAAADIAPv/BwAAAAEAAADIAPz/BwAAAAIAAADJAPr/BwABAAAAAADJAPv/BwABAAEAAADJAPz/BwABAAIAAAC4APj/CAAAAAAAAAC4APn/CAAAAAEAAAC4APr/CAAAAAIAAAC5APj/CAABAAAAAAC5APn/CAABAAEAAAC5APr/CAABAAIAAAC6APj/CAACAAAAAAC6APn/CAACAAEAAAC6APr/CAACAAIAAADOAPz/CQAAAAAAAADPAPz/CQABAAAAAADQAPz/CQACAAAAAACgAPf/CQAAAAAAAAChAPf/CQABAAAAAACiAPf/CQACAAAAAACqAPH/DAAAAAAAAACqAPL/DAAAAAEAAACqAPP/DAAAAAIAAACqAPT/DAAAAAMAAACrAPH/DAABAAAAAACrAPL/DAABAAEAAACrAPP/DAABAAIAAACrAPT/DAABAAMAAACrAPf/DAABAAYAAACrAPj/DAABAAcAAACsAPH/DAACAAAAAACsAPL/DAACAAEAAACsAPP/DAACAAIAAACsAPT/DAACAAMAAACsAPX/DAACAAQAAACsAPb/DAACAAUAAACsAPf/DAACAAYAAACsAPj/DAACAAcAAACtAPH/DAADAAAAAACtAPL/DAADAAEAAACtAPP/DAADAAIAAACtAPT/DAADAAMAAACtAPX/DAADAAQAAACtAPb/DAADAAUAAACtAPf/DAADAAYAAACtAPj/DAADAAcAAACuAPH/DAAEAAAAAACuAPL/DAAEAAEAAACuAPP/DAAEAAIAAACuAPT/DAAEAAMAAACuAPX/DAAEAAQAAACuAPb/DAAEAAUAAACuAPf/DAAEAAYAAACuAPj/DAAEAAcAAACvAPH/DAAFAAAAAACvAPL/DAAFAAEAAACvAPP/DAAFAAIAAACvAPT/DAAFAAMAAACvAPX/DAAFAAQAAACvAPb/DAAFAAUAAACvAPf/DAAFAAYAAACvAPj/DAAFAAcAAAAIAPv/DAAAAAAAAAAIAPz/DAAAAAEAAAAIAP3/DAAAAAIAAAAIAP7/DAAAAAMAAAAJAPv/DAABAAAAAAAJAPz/DAABAAEAAAAJAP3/DAABAAIAAAAJAP7/DAABAAMAAAAJAAEADAABAAYAAAAJAAIADAABAAcAAAAKAPv/DAACAAAAAAAKAPz/DAACAAEAAAAKAP3/DAACAAIAAAAKAP7/DAACAAMAAAAKAP//DAACAAQAAAAKAAAADAACAAUAAAAKAAEADAACAAYAAAAKAAIADAACAAcAAAALAPv/DAADAAAAAAALAPz/DAADAAEAAAALAP3/DAADAAIAAAALAP7/DAADAAMAAAALAP//DAADAAQAAAALAAAADAADAAUAAAALAAEADAADAAYAAAALAAIADAADAAcAAAAMAPv/DAAEAAAAAAAMAPz/DAAEAAEAAAAMAP3/DAAEAAIAAAAMAP7/DAAEAAMAAAAMAP//DAAEAAQAAAAMAAAADAAEAAUAAAAMAAEADAAEAAYAAAAMAAIADAAEAAcAAAANAPv/DAAFAAAAAAANAPz/DAAFAAEAAAANAP3/DAAFAAIAAAANAP7/DAAFAAMAAAANAP//DAAFAAQAAAANAAAADAAFAAUAAAANAAEADAAFAAYAAAANAAIADAAFAAcAAAATAPv/DQAAAAIAAAATAPz/DQAAAAMAAAATAP3/DQAAAAQAAAATAP7/DQAAAAUAAAATAP//DQAAAAYAAAATAAAADQAAAAcAAAATAAEADQAAAAgAAAAUAPr/DQABAAEAAAAUAPv/DQABAAIAAAAUAPz/DQABAAMAAAAUAP3/DQABAAQAAAAUAP7/DQABAAUAAAAUAP//DQABAAYAAAAUAAAADQABAAcAAAAUAAEADQABAAgAAAAVAPn/DQACAAAAAAAVAPr/DQACAAEAAAAVAPv/DQACAAIAAAAVAPz/DQACAAMAAAAVAP3/DQACAAQAAAAVAP7/DQACAAUAAAAVAP//DQACAAYAAAAVAAAADQACAAcAAAAVAAEADQACAAgAAAAWAPn/DQADAAAAAAAWAPr/DQADAAEAAAAWAPv/DQADAAIAAAAWAPz/DQADAAMAAAAWAP3/DQADAAQAAAAWAP7/DQADAAUAAAAWAP//DQADAAYAAAAWAAAADQADAAcAAAAWAAEADQADAAgAAAAXAPn/DQAEAAAAAAAXAPr/DQAEAAEAAAAXAPv/DQAEAAIAAAAXAPz/DQAEAAMAAAAXAP3/DQAEAAQAAAAXAP7/DQAEAAUAAAAXAP//DQAEAAYAAAAXAAAADQAEAAcAAAAXAAEADQAEAAgAAAAYAPz/DQAFAAMAAAAYAP3/DQAFAAQAAAAYAP7/DQAFAAUAAAAYAAAADQAFAAcAAAAYAAEADQAFAAgAAAAZAPz/DQAGAAMAAAAZAP3/DQAGAAQAAAAgAPT/DQAAAAIAAAAgAPX/DQAAAAMAAAAgAPb/DQAAAAQAAAAgAPf/DQAAAAUAAAAgAPj/DQAAAAYAAAAgAPn/DQAAAAcAAAAgAPr/DQAAAAgAAAAhAPP/DQABAAEAAAAhAPT/DQABAAIAAAAhAPX/DQABAAMAAAAhAPb/DQABAAQAAAAhAPf/DQABAAUAAAAhAPj/DQABAAYAAAAhAPn/DQABAAcAAAAhAPr/DQABAAgAAAAiAPL/DQACAAAAAAAiAPP/DQACAAEAAAAiAPT/DQACAAIAAAAiAPX/DQACAAMAAAAiAPb/DQACAAQAAAAiAPf/DQACAAUAAAAiAPj/DQACAAYAAAAiAPn/DQACAAcAAAAiAPr/DQACAAgAAAAjAPL/DQADAAAAAAAjAPP/DQADAAEAAAAjAPT/DQADAAIAAAAjAPX/DQADAAMAAAAjAPb/DQADAAQAAAAjAPf/DQADAAUAAAAjAPj/DQADAAYAAAAjAPn/DQADAAcAAAAjAPr/DQADAAgAAAAkAPL/DQAEAAAAAAAkAPP/DQAEAAEAAAAkAPT/DQAEAAIAAAAkAPX/DQAEAAMAAAAkAPb/DQAEAAQAAAAkAPf/DQAEAAUAAAAkAPj/DQAEAAYAAAAkAPn/DQAEAAcAAAAkAPr/DQAEAAgAAAAlAPX/DQAFAAMAAAAlAPb/DQAFAAQAAAAlAPf/DQAFAAUAAAAlAPn/DQAFAAcAAAAlAPr/DQAFAAgAAAAmAPX/DQAGAAMAAAAmAPb/DQAGAAQAAAA=")
+tile_map_data = PackedByteArray("AADIAPr/BwAAAAAAAADIAPv/BwAAAAEAAADIAPz/BwAAAAIAAADJAPr/BwABAAAAAADJAPv/BwABAAEAAADJAPz/BwABAAIAAAC4APj/CAAAAAAAAAC4APn/CAAAAAEAAAC4APr/CAAAAAIAAAC5APj/CAABAAAAAAC5APn/CAABAAEAAAC5APr/CAABAAIAAAC6APj/CAACAAAAAAC6APn/CAACAAEAAAC6APr/CAACAAIAAADOAPz/CQAAAAAAAADPAPz/CQABAAAAAADQAPz/CQACAAAAAACgAPf/CQAAAAAAAAChAPf/CQABAAAAAACiAPf/CQACAAAAAACqAPH/DAAAAAAAAACqAPL/DAAAAAEAAACqAPP/DAAAAAIAAACqAPT/DAAAAAMAAACrAPH/DAABAAAAAACrAPL/DAABAAEAAACrAPP/DAABAAIAAACrAPT/DAABAAMAAACrAPf/DAABAAYAAACrAPj/DAABAAcAAACsAPH/DAACAAAAAACsAPL/DAACAAEAAACsAPP/DAACAAIAAACsAPT/DAACAAMAAACsAPX/DAACAAQAAACsAPb/DAACAAUAAACsAPf/DAACAAYAAACsAPj/DAACAAcAAACtAPH/DAADAAAAAACtAPL/DAADAAEAAACtAPP/DAADAAIAAACtAPT/DAADAAMAAACtAPX/DAADAAQAAACtAPb/DAADAAUAAACtAPf/DAADAAYAAACtAPj/DAADAAcAAACuAPH/DAAEAAAAAACuAPL/DAAEAAEAAACuAPP/DAAEAAIAAACuAPT/DAAEAAMAAACuAPX/DAAEAAQAAACuAPb/DAAEAAUAAACuAPf/DAAEAAYAAACuAPj/DAAEAAcAAACvAPH/DAAFAAAAAACvAPL/DAAFAAEAAACvAPP/DAAFAAIAAACvAPT/DAAFAAMAAACvAPX/DAAFAAQAAACvAPb/DAAFAAUAAACvAPf/DAAFAAYAAACvAPj/DAAFAAcAAAAIAPv/DAAAAAAAAAAIAPz/DAAAAAEAAAAIAP3/DAAAAAIAAAAIAP7/DAAAAAMAAAAJAPv/DAABAAAAAAAJAPz/DAABAAEAAAAJAP3/DAABAAIAAAAJAP7/DAABAAMAAAAJAAEADAABAAYAAAAJAAIADAABAAcAAAAKAPv/DAACAAAAAAAKAPz/DAACAAEAAAAKAP3/DAACAAIAAAAKAP7/DAACAAMAAAAKAP//DAACAAQAAAAKAAAADAACAAUAAAAKAAEADAACAAYAAAAKAAIADAACAAcAAAALAPv/DAADAAAAAAALAPz/DAADAAEAAAALAP3/DAADAAIAAAALAP7/DAADAAMAAAALAP//DAADAAQAAAALAAAADAADAAUAAAALAAEADAADAAYAAAALAAIADAADAAcAAAAMAPv/DAAEAAAAAAAMAPz/DAAEAAEAAAAMAP3/DAAEAAIAAAAMAP7/DAAEAAMAAAAMAP//DAAEAAQAAAAMAAAADAAEAAUAAAAMAAEADAAEAAYAAAAMAAIADAAEAAcAAAANAPv/DAAFAAAAAAANAPz/DAAFAAEAAAANAP3/DAAFAAIAAAANAP7/DAAFAAMAAAANAP//DAAFAAQAAAANAAAADAAFAAUAAAANAAEADAAFAAYAAAANAAIADAAFAAcAAAATAPv/DQAAAAIAAAATAPz/DQAAAAMAAAATAP3/DQAAAAQAAAATAP7/DQAAAAUAAAATAP//DQAAAAYAAAATAAAADQAAAAcAAAAUAPr/DQABAAEAAAAUAPv/DQABAAIAAAAUAPz/DQABAAMAAAAUAP3/DQABAAQAAAAUAP7/DQABAAUAAAAUAP//DQABAAYAAAAUAAEADQABAAgAAAAVAPn/DQACAAAAAAAVAPr/DQACAAEAAAAVAPv/DQACAAIAAAAVAPz/DQACAAMAAAAVAP3/DQACAAQAAAAVAP7/DQACAAUAAAAVAP//DQACAAYAAAAVAAAADQACAAcAAAAVAAEADQACAAgAAAAWAPn/DQADAAAAAAAWAPr/DQADAAEAAAAWAPv/DQADAAIAAAAWAPz/DQADAAMAAAAWAP3/DQADAAQAAAAWAP7/DQADAAUAAAAWAP//DQADAAYAAAAWAAAADQADAAcAAAAWAAEADQADAAgAAAAXAPn/DQAEAAAAAAAXAPr/DQAEAAEAAAAXAPv/DQAEAAIAAAAXAPz/DQAEAAMAAAAXAP3/DQAEAAQAAAAXAP7/DQAEAAUAAAAXAP//DQAEAAYAAAAXAAAADQAEAAcAAAAXAAEADQAEAAgAAAAYAPz/DQAFAAMAAAAYAP3/DQAFAAQAAAAYAP7/DQAFAAUAAAAYAAAADQAFAAcAAAAYAAEADQAFAAgAAAAZAPz/DQAGAAMAAAAZAP3/DQAGAAQAAAAgAPT/DQAAAAIAAAAgAPX/DQAAAAMAAAAgAPb/DQAAAAQAAAAgAPf/DQAAAAUAAAAgAPj/DQAAAAYAAAAgAPn/DQAAAAcAAAAgAPr/DQAAAAgAAAAhAPP/DQABAAEAAAAhAPT/DQABAAIAAAAhAPX/DQABAAMAAAAhAPb/DQABAAQAAAAhAPf/DQABAAUAAAAhAPj/DQABAAYAAAAhAPn/DQABAAcAAAAhAPr/DQABAAgAAAAiAPL/DQACAAAAAAAiAPP/DQACAAEAAAAiAPT/DQACAAIAAAAiAPX/DQACAAMAAAAiAPb/DQACAAQAAAAiAPf/DQACAAUAAAAiAPj/DQACAAYAAAAiAPn/DQACAAcAAAAiAPr/DQACAAgAAAAjAPL/DQADAAAAAAAjAPP/DQADAAEAAAAjAPT/DQADAAIAAAAjAPX/DQADAAMAAAAjAPb/DQADAAQAAAAjAPf/DQADAAUAAAAjAPj/DQADAAYAAAAjAPn/DQADAAcAAAAjAPr/DQADAAgAAAAkAPL/DQAEAAAAAAAkAPP/DQAEAAEAAAAkAPT/DQAEAAIAAAAkAPX/DQAEAAMAAAAkAPb/DQAEAAQAAAAkAPf/DQAEAAUAAAAkAPj/DQAEAAYAAAAkAPn/DQAEAAcAAAAkAPr/DQAEAAgAAAAlAPX/DQAFAAMAAAAlAPb/DQAFAAQAAAAlAPf/DQAFAAUAAAAlAPn/DQAFAAcAAAAlAPr/DQAFAAgAAAAmAPX/DQAGAAMAAAAmAPb/DQAGAAQAAAA=")
 tile_set = SubResource("TileSet_gxlq7")
+
+[node name="Inimigos" type="Node2D" parent="." unique_id=1470599924]
+
+[node name="Raposa" parent="Inimigos" unique_id=992142693 instance=ExtResource("16_1bnah")]
+position = Vector2(616, -205)
+enemy_power = 1
+
+[node name="Porco" parent="Inimigos" unique_id=214846289 instance=ExtResource("25_iafos")]
+position = Vector2(646, -93)
+enemy_power = -2
+
+[node name="Urubu" parent="Inimigos" unique_id=1408019021 instance=ExtResource("26_fmx2d")]
+position = Vector2(1044, -102)
+
+[node name="Urubu2" parent="Inimigos" unique_id=125446963 instance=ExtResource("26_fmx2d")]
+position = Vector2(1104, -116)
+
+[node name="Semente" parent="Inimigos" unique_id=1061370896 instance=ExtResource("12_1dfgx")]
+position = Vector2(517.00006, -45)
+enemy_power = 1
+
+[node name="Semente2" parent="Inimigos" unique_id=1220398310 instance=ExtResource("12_1dfgx")]
+position = Vector2(626.00006, 4)
+enemy_power = 3
+
+[node name="Itens" type="Node2D" parent="." unique_id=703428336]
+
+[node name="ShrinRay" parent="Itens" unique_id=554249002 instance=ExtResource("29_qtoif")]
+position = Vector2(1243, -67)
+
+[node name="Normalray" parent="Itens" unique_id=1041417999 instance=ExtResource("30_1pvn5")]
+position = Vector2(2441, -165)
+
+[node name="Spike" parent="Itens" unique_id=1817596726 instance=ExtResource("16_jed87")]
+position = Vector2(312, 23)
+
+[node name="Coletaveis" type="Node2D" parent="." unique_id=1085934340]
+
+[node name="coin" parent="Coletaveis" unique_id=1764084757 instance=ExtResource("25_qtoif")]
+position = Vector2(349, 13)
+
+[node name="coin2" parent="Coletaveis" unique_id=982479034 instance=ExtResource("25_qtoif")]
+position = Vector2(376, 13)
+
+[node name="coin3" parent="Coletaveis" unique_id=1561446868 instance=ExtResource("25_qtoif")]
+position = Vector2(670, -199)
+
+[node name="coin4" parent="Coletaveis" unique_id=138029284 instance=ExtResource("25_qtoif")]
+position = Vector2(697, -199)
+
+[node name="coin5" parent="Coletaveis" unique_id=1213554287 instance=ExtResource("25_qtoif")]
+position = Vector2(896, -146)
+
+[node name="coin6" parent="Coletaveis" unique_id=1509508697 instance=ExtResource("25_qtoif")]
+position = Vector2(873, -146)
+
+[node name="coin7" parent="Coletaveis" unique_id=1535651321 instance=ExtResource("25_qtoif")]
+position = Vector2(849, -146)
+
+[node name="coin8" parent="Coletaveis" unique_id=380223311 instance=ExtResource("25_qtoif")]
+position = Vector2(709, -15)
+
+[node name="coin9" parent="Coletaveis" unique_id=1042657459 instance=ExtResource("25_qtoif")]
+position = Vector2(742, -16)
+
+[node name="coin10" parent="Coletaveis" unique_id=2121415096 instance=ExtResource("25_qtoif")]
+position = Vector2(771, -15)
+
+[node name="coin11" parent="Coletaveis" unique_id=1226810716 instance=ExtResource("25_qtoif")]
+position = Vector2(798, -13)
+
+[node name="coin12" parent="Coletaveis" unique_id=229791083 instance=ExtResource("25_qtoif")]
+position = Vector2(1038, -199)
+
+[node name="coin13" parent="Coletaveis" unique_id=809436099 instance=ExtResource("25_qtoif")]
+position = Vector2(1099, -226)
+
+[node name="ShieldBox" parent="Coletaveis" unique_id=1321303466 instance=ExtResource("26_1pvn5")]
+position = Vector2(1621, -341)
+
+[node name="coin14" parent="Coletaveis" unique_id=1297606594 instance=ExtResource("25_qtoif")]
+position = Vector2(1369, -270)
+
+[node name="coin15" parent="Coletaveis" unique_id=660356539 instance=ExtResource("25_qtoif")]
+position = Vector2(1558, -314)
+
+[node name="coin16" parent="Coletaveis" unique_id=1055998169 instance=ExtResource("25_qtoif")]
+position = Vector2(1525, -253)
+
+[node name="coin17" parent="Coletaveis" unique_id=629450274 instance=ExtResource("25_qtoif")]
+position = Vector2(1549, -253)
 
 [node name="Player" parent="." unique_id=1178900941 instance=ExtResource("2_hpnsy")]
 position = Vector2(96, 15)
@@ -606,45 +698,9 @@ position = Vector2(96, 15)
 [node name="Debug" type="Node2D" parent="." unique_id=267442758]
 script = ExtResource("3_hpnsy")
 
-[node name="Semente" parent="." unique_id=1061370896 instance=ExtResource("12_1dfgx")]
-position = Vector2(517.00006, -45)
-enemy_power = 1
-
-[node name="Semente2" parent="." unique_id=1220398310 instance=ExtResource("12_1dfgx")]
-position = Vector2(626.00006, 4)
-enemy_power = 3
-
 [node name="PauseMenu" parent="." unique_id=339607794 instance=ExtResource("13_qrywr")]
-
-[node name="Dromedario" parent="." unique_id=1908165874 instance=ExtResource("14_logi7")]
-position = Vector2(218, 25)
-
-[node name="Spike" parent="." unique_id=1817596726 instance=ExtResource("16_jed87")]
-position = Vector2(296, 24)
-
-[node name="Raposa" parent="." unique_id=992142693 instance=ExtResource("16_1bnah")]
-position = Vector2(616, -205)
-enemy_power = 1
-
-[node name="CircleEnemy" parent="." unique_id=1881166710 instance=ExtResource("17_1bnah")]
-position = Vector2(410, -115)
-
-[node name="Porco" parent="." unique_id=214846289 instance=ExtResource("25_iafos")]
-position = Vector2(646, -93)
-
-[node name="Urubu" parent="." unique_id=1408019021 instance=ExtResource("26_fmx2d")]
-position = Vector2(1044, -102)
-
-[node name="Urubu2" parent="." unique_id=125446963 instance=ExtResource("26_fmx2d")]
-position = Vector2(1104, -116)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1481342658]
 stream = ExtResource("28_vnccr")
 volume_db = -7.0
 autoplay = true
-
-[node name="ShrinRay" parent="." unique_id=554249002 instance=ExtResource("29_qtoif")]
-position = Vector2(1243, -67)
-
-[node name="Normalray" parent="." unique_id=1041417999 instance=ExtResource("30_1pvn5")]
-position = Vector2(1552, -67)

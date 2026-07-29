@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d1f5jqnjwbwmf"]
+
+[ext_resource type="Script" uid="uid://cg67c5xx6aqgb" path="res://scrips/portais_scripts/portal_negativo.gd" id="1_cfutk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rux3c"]
+
+[node name="PortalNegativo" type="Area2D" unique_id=421034901]
+collision_mask = 2
+script = ExtResource("1_cfutk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=765030811]
+shape = SubResource("RectangleShape2D_rux3c")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://cr1b6iux0y738"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_l03ha"]
+
+[resource]
+script = ExtResource("1_l03ha")
+pergunta = "Como é o número 2 em romano?"
+alternativas = Array[String](["I", "II", "III", "IV"])
+correta = 1
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

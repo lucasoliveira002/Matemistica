@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://d11w8wafhrx0b"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_3vjft"]
+
+[resource]
+script = ExtResource("1_3vjft")
+pergunta = "Qual número está faltando?
+1 - 2 - 3 -  - 5"
+alternativas = Array[String](["6", "5", "4", "0"])
+correta = 2
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

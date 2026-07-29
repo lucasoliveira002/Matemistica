@@ -19,7 +19,9 @@
 [ext_resource type="Texture2D" uid="uid://cycd7vf403m30" path="res://imagens/5.png" id="19_0aarr"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="20_brrn3"]
 [ext_resource type="PackedScene" uid="uid://1eav5qevfr2i" path="res://entities/portais/portal_subtracao.tscn" id="21_7ce23"]
+[ext_resource type="PackedScene" uid="uid://d1f5jqnjwbwmf" path="res://entities/portais/portal_negativo.tscn" id="22_rd1gc"]
 [ext_resource type="PackedScene" uid="uid://cfucogci1e0h3" path="res://entities/portais/portal_numeros.tscn" id="22_uwhob"]
+[ext_resource type="Texture2D" uid="uid://bo7acf548m6wv" path="res://sprites/1 - Penguin/Jump (16 x 16).png" id="23_ks2u5"]
 [ext_resource type="PackedScene" uid="uid://bbpidfx8ihi8x" path="res://entities/portais/portal_geometria.tscn" id="23_rd1gc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_88vw7"]
@@ -414,3 +416,11 @@ position = Vector2(54, 72)
 
 [node name="portal5" parent="." unique_id=50550462 instance=ExtResource("23_rd1gc")]
 position = Vector2(375, 76)
+
+[node name="PortalNegativo" parent="." unique_id=421034901 instance=ExtResource("22_rd1gc")]
+position = Vector2(951, -44)
+
+[node name="Jump(16X16)" type="Sprite2D" parent="." unique_id=1154883057]
+position = Vector2(955, -45)
+scale = Vector2(2.3125, 2.5)
+texture = ExtResource("23_ks2u5")

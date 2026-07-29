@@ -22,6 +22,10 @@
 [ext_resource type="PackedScene" uid="uid://cokfio3votsbl" path="res://entities/npc/macaco.tscn" id="16_5ot52"]
 [ext_resource type="PackedScene" uid="uid://lwtgqnhcjd7y" path="res://entities/plataformas/spike.tscn" id="17_ptl3b"]
 [ext_resource type="PackedScene" uid="uid://bqrs3h8jsat6o" path="res://entities/inimigos/raposa.tscn" id="18_f7sp1"]
+[ext_resource type="PackedScene" uid="uid://b8yjfriq2i570" path="res://entities/itens_coletaveis/esfera.tscn" id="19_6drj1"]
+[ext_resource type="PackedScene" uid="uid://sawy8mrpptk2" path="res://entities/itens_coletaveis/osso.tscn" id="20_heosu"]
+[ext_resource type="PackedScene" uid="uid://c2tlf54rgjmjr" path="res://entities/itens_coletaveis/cesto.tscn" id="21_5ktv6"]
+[ext_resource type="PackedScene" uid="uid://mhwdtoy8bgr0" path="res://entities/itens_coletaveis/balanca.tscn" id="22_jfxr3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mojpl"]
 animations = [{
@@ -45,7 +49,7 @@ animations = [{
 
 [node name="DebugFreecam" type="CharacterBody2D" unique_id=1549182324]
 script = ExtResource("1_ke77n")
-objetos = Array[PackedScene]([ExtResource("2_tcdgu"), ExtResource("3_ihuba"), ExtResource("4_s2k84"), ExtResource("5_b0ttg"), ExtResource("6_e1o26"), ExtResource("7_innfe"), ExtResource("8_mojpl"), ExtResource("9_e1o26"), ExtResource("10_mojpl"), ExtResource("11_ydnfn"), ExtResource("12_ydnfn"), ExtResource("13_m824d"), ExtResource("14_f18m7"), ExtResource("15_3u451"), ExtResource("16_5ot52"), ExtResource("17_ptl3b"), ExtResource("18_f7sp1")])
+objetos = Array[PackedScene]([ExtResource("2_tcdgu"), ExtResource("3_ihuba"), ExtResource("4_s2k84"), ExtResource("5_b0ttg"), ExtResource("6_e1o26"), ExtResource("7_innfe"), ExtResource("8_mojpl"), ExtResource("9_e1o26"), ExtResource("10_mojpl"), ExtResource("11_ydnfn"), ExtResource("12_ydnfn"), ExtResource("13_m824d"), ExtResource("14_f18m7"), ExtResource("15_3u451"), ExtResource("16_5ot52"), ExtResource("17_ptl3b"), ExtResource("18_f7sp1"), ExtResource("19_6drj1"), ExtResource("20_heosu"), ExtResource("21_5ktv6"), ExtResource("22_jfxr3")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=900429303]
 

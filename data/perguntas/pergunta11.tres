@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://dmqpctm4q3bpd"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_ddnjx"]
+
+[resource]
+script = ExtResource("1_ddnjx")
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"
