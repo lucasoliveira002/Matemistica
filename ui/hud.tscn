@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://bx4mmc6n3moy3"]
+
+[ext_resource type="Script" uid="uid://0egtmqxx4sp5" path="res://scrips/hud_manager.gd" id="1_1v5rv"]
+[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="2_q43x7"]
+[ext_resource type="Texture2D" uid="uid://d3gm3x8c8pwyq" path="res://sprites/moeda/idle0000.png" id="3_srpbi"]
+[ext_resource type="Texture2D" uid="uid://c7o00ydfbfsxj" path="res://sprites/moeda/idle0001.png" id="4_spcu4"]
+[ext_resource type="Texture2D" uid="uid://dmomqald47rqq" path="res://sprites/moeda/idle0002.png" id="5_ff8ar"]
+[ext_resource type="Texture2D" uid="uid://c8pansrx52xir" path="res://sprites/moeda/idle0003.png" id="6_m0eg6"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_b00kl"]
+frames = 4
+speed_scale = 8.0
+frame_0/texture = ExtResource("3_srpbi")
+frame_1/texture = ExtResource("4_spcu4")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("5_ff8ar")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("6_m0eg6")
+frame_3/duration = 1.0
+
+[node name="Hud" type="CanvasLayer" unique_id=1357757668]
+
+[node name="control" type="Control" parent="." unique_id=1782758835]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+script = ExtResource("1_1v5rv")
+
+[node name="containererer" type="MarginContainer" parent="control" unique_id=295462057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = 3.0
+offset_right = -6.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="coinscontainer" type="HBoxContainer" parent="control/containererer" unique_id=1087396611]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="coin_label" type="Label" parent="control/containererer/coinscontainer" unique_id=1933859334]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_q43x7")
+theme_override_font_sizes/font_size = 14
+text = "Moedas :"
+vertical_alignment = 1
+
+[node name="coin" type="TextureRect" parent="control/containererer/coinscontainer" unique_id=1520870048]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = SubResource("AnimatedTexture_b00kl")
+expand_mode = 2
+
+[node name="coin_couter" type="Label" parent="control/containererer/coinscontainer" unique_id=815962264]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_q43x7")
+theme_override_font_sizes/font_size = 14
+text = "0000"
+
+[node name="scorecontainer" type="HBoxContainer" parent="control/containererer" unique_id=1444396147]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="score_label" type="Label" parent="control/containererer/scorecontainer" unique_id=883713482]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_q43x7")
+theme_override_font_sizes/font_size = 14
+text = "score :"
+vertical_alignment = 1
+
+[node name="score_couter2" type="Label" parent="control/containererer/scorecontainer" unique_id=743704261]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_q43x7")
+theme_override_font_sizes/font_size = 14
+text = "0000"
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="control" unique_id=894394845]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 24.0
+offset_right = 41.0
+offset_bottom = 64.0
+
+[node name="timecontainer" type="HBoxContainer" parent="control/MarginContainer" unique_id=1558118857]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="time_label" type="Label" parent="control/MarginContainer/timecontainer" unique_id=919610308]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_q43x7")
+theme_override_font_sizes/font_size = 14
+text = "Tempo :"
+vertical_alignment = 1
+
+[node name="time_counter" type="Label" parent="control/MarginContainer/timecontainer" unique_id=1648993505]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_q43x7")
+theme_override_font_sizes/font_size = 14
+text = "0000"

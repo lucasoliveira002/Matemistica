@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cerv2ljokqfpt"]
+
+[ext_resource type="Script" uid="uid://cxkitvk15150t" path="res://scrips/ui/trocar_fase.gd" id="1_5asxf"]
+[ext_resource type="Script" uid="uid://bq32swl18ld0e" path="res://scrips/crystal.gd" id="1_lpkt1"]
+[ext_resource type="Texture2D" uid="uid://b6hbjvwb3f1bc" path="res://sprites/itens/mate-crystals/numeros.png" id="2_5asxf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6n50c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5asxf")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5igj5"]
+size = Vector2(20, 43)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xdtwr"]
+size = Vector2(9, 784)
+
+[node name="CristalNumeros" type="Node2D" unique_id=649260216]
+script = ExtResource("1_5asxf")
+
+[node name="Crystal" type="Area2D" parent="." unique_id=580121046 node_paths=PackedStringArray("barrier_left", "barrier_right")]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_lpkt1")
+barrier_left = NodePath("../BarrierLetf")
+barrier_right = NodePath("../BarrierRight")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Crystal" unique_id=1526968783]
+position = Vector2(-9.536743e-07, -1.0000019)
+scale = Vector2(0.12951809, 0.12599996)
+sprite_frames = SubResource("SpriteFrames_6n50c")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crystal" unique_id=216013647]
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_5igj5")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="Crystal" unique_id=50766757]
+
+[node name="BarrierLetf" type="StaticBody2D" parent="." unique_id=944882939]
+position = Vector2(-59, -1)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarrierLetf" unique_id=12205244]
+position = Vector2(-11.5, 31)
+shape = SubResource("RectangleShape2D_xdtwr")
+debug_color = Color(0, 0.6440118, 0.29513118, 0.41960785)
+
+[node name="BarrierRight" type="StaticBody2D" parent="." unique_id=69568967]
+position = Vector2(62, -1)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarrierRight" unique_id=2111663008]
+position = Vector2(-3, 31)
+shape = SubResource("RectangleShape2D_xdtwr")
+debug_color = Color(0, 0.6440118, 0.29513118, 0.41960785)
+
+[connection signal="body_entered" from="Crystal" to="Crystal" method="_on_body_entered"]
+[connection signal="screen_entered" from="Crystal/VisibleOnScreenNotifier2D" to="Crystal" method="_on_visible_on_screen_notifier_2d_screen_entered"]

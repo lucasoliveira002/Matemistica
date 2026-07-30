@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bq32swl18ld0e" path="res://scrips/crystal.gd" id="1_ggdra"]
 [ext_resource type="Texture2D" uid="uid://bubccquyglcm" path="res://sprites/itens/mate-crystals/soma.png" id="2_ggdra"]
+[ext_resource type="Texture2D" uid="uid://b7ubltmu73ks4" path="res://sprites/4 - Orange/Jumping (32 x 32).png" id="3_o1p3t"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_t41wx"]
 animations = [{
@@ -15,9 +16,12 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pjjek"]
-size = Vector2(20, 42)
+size = Vector2(20, 43)
 
-[node name="Area2D" type="Area2D" unique_id=1412760289]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ggdra"]
+size = Vector2(26, 784)
+
+[node name="Crystal" type="Area2D" unique_id=1412760289]
 collision_layer = 32
 collision_mask = 2
 script = ExtResource("1_ggdra")
@@ -31,7 +35,25 @@ autoplay = "idle"
 frame_progress = 0.3141118
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=46427986]
-position = Vector2(0, -6)
+position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_pjjek")
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1716689672]
+
+[node name="Barrier" type="StaticBody2D" parent="." unique_id=136330024]
+position = Vector2(-37, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barrier" unique_id=538049639]
+position = Vector2(-3, 31)
+shape = SubResource("RectangleShape2D_ggdra")
+debug_color = Color(0, 0.6440118, 0.29513118, 0.41960785)
+
+[node name="Jumping(32X32)" type="Sprite2D" parent="Barrier" unique_id=1767300455]
+position = Vector2(3, -19.000008)
+scale = Vector2(1.9375, 34.75)
+texture = ExtResource("3_o1p3t")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]

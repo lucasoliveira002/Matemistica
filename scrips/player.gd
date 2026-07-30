@@ -42,7 +42,11 @@ var is_small := false
 var original_scale := Vector2.ONE
 var original_zoom: Vector2
 
+var final_da_fase := false
+
 func _ready() -> void:
+	Globals.score_at_start = Globals.score
+	
 	original_zoom = $Camera2D.zoom
 	go_to_idle_state()
 	update_ui()
@@ -73,6 +77,14 @@ func _physics_process(delta: float) -> void:
 		return
 	coyote_timer -= delta
 	jump_buffer_timer -= delta
+	
+	if final_da_fase:
+		velocity.x = SPEED
+		velocity.y += get_gravity().y * delta
+		
+		anim.play("walk")
+		move_and_slide()
+		return
 	
 	if Debug.enabled:
 		$Camera2D.enabled = false
@@ -184,6 +196,8 @@ func go_to_fall_state():
 func go_to_dead_state():
 	if status == PlayerState.dead:
 		return
+		
+	Globals.score = Globals.score_at_start
 
 	status = PlayerState.dead
 	anim.play("dead")
@@ -459,3 +473,9 @@ func reset_size():
 		original_zoom,
 		0.2
 	)
+	
+func iniciar_final_de_fase():
+
+	final_da_fase = true
+	velocity.x = SPEED
+	anim.play("walk")

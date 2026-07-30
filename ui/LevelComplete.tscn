@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://ddjpkvu5y31mi"]
+
+[ext_resource type="Script" uid="uid://cohb8j78o7gr3" path="res://scrips/ui/level_complete.gd" id="1_hmnp1"]
+
+[node name="LevelComplete" type="CanvasLayer" unique_id=1821118862]
+script = ExtResource("1_hmnp1")
+
+[node name="Control" type="Control" parent="." unique_id=950548447]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Control" unique_id=1034951231]
+layout_mode = 0
+offset_left = 151.5
+offset_top = 83.0
+offset_right = 328.5
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.83143944, 0.6966001, 3.85046e-07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "Charpi Passou de Nível"
+
+[node name="CoinsBonus" type="Label" parent="Control" unique_id=295027654]
+layout_mode = 0
+offset_left = 151.5
+offset_top = 110.0
+offset_right = 328.5
+offset_bottom = 133.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "Moedas Bonus: 0"
+
+[node name="TimeBonus" type="Label" parent="Control" unique_id=341156432]
+layout_mode = 0
+offset_left = 151.5
+offset_top = 137.0
+offset_right = 328.5
+offset_bottom = 160.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "Tempo Bonus: 0"
+
+[node name="TotalScore" type="Label" parent="Control" unique_id=1283498698]
+layout_mode = 0
+offset_left = 151.5
+offset_top = 164.0
+offset_right = 328.5
+offset_bottom = 187.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "Total: 0"

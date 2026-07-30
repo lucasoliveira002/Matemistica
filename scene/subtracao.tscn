@@ -1,9 +1,12 @@
 [gd_scene format=4 uid="uid://q45xeruwgb3i"]
 
+[ext_resource type="Script" uid="uid://b62sbijprpf0n" path="res://scrips/levels/subtracao.gd" id="1_34lcg"]
 [ext_resource type="Texture2D" uid="uid://bfsiyq1fte2r8" path="res://sprites/fases/subtracao/1 Tiles/Tileset.png" id="1_ebdg3"]
 [ext_resource type="Texture2D" uid="uid://d0s23o7gan04" path="res://sprites/fases/subtracao/3 Objects/Stones/5.png" id="1_t8s7i"]
 [ext_resource type="Texture2D" uid="uid://c8kpjn3q5n3sy" path="res://sprites/fases/subtracao/3 Objects/Trees/1.png" id="2_1dfgx"]
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="2_hpnsy"]
+[ext_resource type="PackedScene" uid="uid://bx4mmc6n3moy3" path="res://ui/hud.tscn" id="2_k86o3"]
+[ext_resource type="PackedScene" uid="uid://dcuna5xm0bv2i" path="res://scene/egito.tscn" id="2_pjyeo"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="3_hpnsy"]
 [ext_resource type="Texture2D" uid="uid://dj8uc4lg5qdle" path="res://sprites/fases/subtracao/3 Objects/Trees/2.png" id="3_qrywr"]
 [ext_resource type="Texture2D" uid="uid://brer5gpr7g10c" path="res://sprites/fases/subtracao/3 Objects/Trees/3.png" id="4_logi7"]
@@ -27,9 +30,10 @@
 [ext_resource type="PackedScene" uid="uid://cc5y2clwtmfax" path="res://entities/recursos/ShieldBox.tscn" id="26_1pvn5"]
 [ext_resource type="PackedScene" uid="uid://b464buq038udn" path="res://entities/inimigos/urubu.tscn" id="26_fmx2d"]
 [ext_resource type="PackedScene" uid="uid://bxetdq16ni0wk" path="res://ui/level_intro/levelintro.tscn" id="27_gxlq7"]
-[ext_resource type="AudioStream" uid="uid://303062nvmfn3" path="res://sounds/musics/subtracao_music.mp3" id="28_vnccr"]
 [ext_resource type="PackedScene" uid="uid://o2s1tqn5j8ol" path="res://entities/recursos/shrinkray.tscn" id="29_qtoif"]
 [ext_resource type="PackedScene" uid="uid://byantmne7rsh4" path="res://entities/recursos/normalray.tscn" id="30_1pvn5"]
+[ext_resource type="AudioStream" uid="uid://dyvdisi4rjfml" path="res://sounds/musics/subtracao_music2.mp3" id="32_k86o3"]
+[ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="34_jwldu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u8hka"]
 texture = ExtResource("1_ebdg3")
@@ -506,6 +510,10 @@ sources/12 = SubResource("TileSetAtlasSource_44xk0")
 sources/13 = SubResource("TileSetAtlasSource_un2gm")
 
 [node name="Subtracao" type="Node2D" unique_id=1966334828]
+script = ExtResource("1_34lcg")
+proxima_fase = ExtResource("2_pjyeo")
+
+[node name="Hud" parent="." unique_id=1357757668 instance=ExtResource("2_k86o3")]
 
 [node name="Parallax" type="Node2D" parent="." unique_id=1100865641]
 position = Vector2(49, -57)
@@ -701,6 +709,9 @@ script = ExtResource("3_hpnsy")
 [node name="PauseMenu" parent="." unique_id=339607794 instance=ExtResource("13_qrywr")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1481342658]
-stream = ExtResource("28_vnccr")
+stream = ExtResource("32_k86o3")
 volume_db = -7.0
 autoplay = true
+
+[node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("34_jwldu")]
+position = Vector2(3266, -70)

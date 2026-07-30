@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://vdnyxity1v21"]
 
 [ext_resource type="Texture2D" uid="uid://dhlmfqiu2ex2s" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/4 - Winter World/Background parts/3 - Big_mountain_BG.png" id="1_ckpjl"]
+[ext_resource type="Script" uid="uid://ca153tvm6i1kt" path="res://scrips/levels/negativos.gd" id="1_cy1gi"]
 [ext_resource type="Texture2D" uid="uid://blbxrbaddcd41" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/4 - Winter World/Background parts/2 - Smaller_mountains.png" id="2_8l2ja"]
 [ext_resource type="Texture2D" uid="uid://brna3fpy21hwx" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/4 - Winter World/Background parts/1 - Snowy_foreground_area.png" id="3_jp7ec"]
 [ext_resource type="PackedScene" uid="uid://bxetdq16ni0wk" path="res://ui/level_intro/levelintro.tscn" id="4_ddrhg"]
@@ -74,7 +75,8 @@ texture = ExtResource("5_hqbbo")
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_jp7ec")
 
-[node name="Negatvos" type="Node2D" unique_id=1915617164]
+[node name="Negativos" type="Node2D" unique_id=1915617164]
+script = ExtResource("1_cy1gi")
 
 [node name="Parallax" type="Node2D" parent="." unique_id=415340200]
 position = Vector2(40, 94)

@@ -3,13 +3,30 @@ extends Control
 @onready var coin_couter: Label = $containererer/coinscontainer/coin_couter
 @onready var coin_label: Label = $containererer/coinscontainer/coin_label
 @onready var score_couter_2: Label = $containererer/scorecontainer/score_couter2
+@onready var time_label: Label = $MarginContainer/timecontainer/time_label
+@onready var time_counter: Label = $MarginContainer/timecontainer/time_counter
 
 var blink_timer := 0.0
 var red_state := false
 
+var time := 0.0
+var time_blink_timer := 0.0
+var time_red := false
+
+
 func _process(delta: float) -> void:
-	coin_couter.text = str(Globals.coins)
+
+	update_hud_visibility()
+
 	score_couter_2.text = str("%06d" % Globals.score)
+
+	if not Globals.in_level:
+		return
+
+	coin_couter.text = str(Globals.coins)
+
+	time += delta
+	update_time()
 
 	if Globals.coins <= 0:
 		blink_timer += delta
@@ -24,7 +41,48 @@ func _process(delta: float) -> void:
 			
 			blink_timer = 0.0
 	else:
-		# volta ao normal
 		coin_couter.modulate = Color(1, 1, 1)
 		coin_label.modulate = Color(1, 1, 1)
 		blink_timer = 0.0
+
+func update_hud_visibility():
+	if Globals.in_level:
+		coin_couter.visible = true
+		coin_label.visible = true
+		time_label.visible = true
+		time_counter.visible = true
+	else:
+		coin_couter.visible = false
+		coin_label.visible = false
+		time_label.visible = false
+		time_counter.visible = false
+
+func update_time():
+
+	var minutes = int(time) / 60
+	var seconds = int(time) % 60
+
+	time_counter.text = "%02d:%02d" % [minutes, seconds]
+
+
+	if time >= 590:
+		time_blink_timer += get_process_delta_time()
+
+		if time_blink_timer >= 0.2:
+			time_red = !time_red
+			time_label.modulate = Color(1, 0.2, 0.2) if time_red else Color(1, 1, 1)
+			time_blink_timer = 0.0
+	else:
+		time_label.modulate = Color(1, 1, 1)
+
+
+	if Globals.in_level and time >= 600:
+		kill_player()
+
+
+func kill_player():
+
+	var player = get_tree().get_first_node_in_group("player")
+
+	if player and player.has_method("go_to_dead_state"):
+		player.go_to_dead_state()

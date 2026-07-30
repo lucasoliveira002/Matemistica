@@ -3,7 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://p1aj2b4dq5nn" path="res://sprites/fases/divisao/Egypt Tomb.png" id="1_0qfxq"]
 [ext_resource type="Texture2D" uid="uid://c6rw3gl8idns0" path="res://sprites/parallax/egito/1.png" id="1_baxxi"]
 [ext_resource type="Texture2D" uid="uid://5hvo5jc5menl" path="res://sprites/fases/jardins_somados/Sega Genesis - Sonic the Hedgehog 2 - Stages - Mystic Cave Zone Act 2.png" id="1_fsdsu"]
+[ext_resource type="Script" uid="uid://clym5jg07g2y8" path="res://scrips/levels/egito.gd" id="1_uhhj2"]
 [ext_resource type="Texture2D" uid="uid://ce4mmpl7a5wx2" path="res://sprites/parallax/egito/2.png" id="2_58tde"]
+[ext_resource type="PackedScene" uid="uid://bx4mmc6n3moy3" path="res://ui/hud.tscn" id="2_bc0q2"]
+[ext_resource type="PackedScene" uid="uid://ti3jbi4u5tag" path="res://scene/geometria.tscn" id="2_k4hxe"]
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="2_u0s80"]
 [ext_resource type="Texture2D" uid="uid://bxcf2qovdrj7v" path="res://sprites/parallax/egito/3.png" id="3_fp34s"]
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="3_u0s80"]
@@ -14,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://bxetdq16ni0wk" path="res://ui/level_intro/levelintro.tscn" id="12_fp34s"]
 [ext_resource type="AudioStream" uid="uid://lwuaxr6kivtv" path="res://sounds/musics/divisao_music.mp3" id="13_jtgoa"]
 [ext_resource type="PackedScene" uid="uid://brp0an4l64hoy" path="res://entities/inimigos/panela.tscn" id="14_y1j25"]
+[ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="18_d1kke"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u0s80"]
 texture = ExtResource("1_0qfxq")
@@ -112,6 +116,10 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_u0s80")
 
 [node name="Node2D" type="Node2D" unique_id=1593729447]
+script = ExtResource("1_uhhj2")
+proxima_fase = ExtResource("2_k4hxe")
+
+[node name="Hud" parent="." unique_id=1357757668 instance=ExtResource("2_bc0q2")]
 
 [node name="Parallax" type="Node2D" parent="." unique_id=778010937]
 position = Vector2(40, 94)
@@ -176,6 +184,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
 
 [node name="LevelIntro" parent="Parallax" unique_id=1471852049 instance=ExtResource("12_fp34s")]
+visible = false
 fase_nome = "Dividido no Nilo"
 fase_tema = "Divisão"
 
@@ -211,3 +220,6 @@ autoplay = true
 
 [node name="Panela" parent="." unique_id=1138442257 instance=ExtResource("14_y1j25")]
 position = Vector2(1675, 164)
+
+[node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("18_d1kke")]
+position = Vector2(2341, 170)
