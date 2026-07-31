@@ -5,6 +5,9 @@ extends CanvasLayer
 @onready var time_label = $Control/TimeBonus
 @onready var total_label = $Control/TotalScore
 
+@onready var count_sfx: AudioStreamPlayer = $CountSFX
+@onready var final_sfx: AudioStreamPlayer = $FinalSFX
+
 var pos_title
 var pos_coins
 var pos_time
@@ -16,6 +19,7 @@ func _ready():
 	pos_coins = coins_label.position
 	pos_time = time_label.position
 	pos_total = total_label.position
+
 
 func mostrar_resultado():
 	visible = true
@@ -49,9 +53,9 @@ func mostrar_resultado():
 
 	await tween.finished
 
-	await animar_numero(coins_label,"Moedas Bonus: ",bonus_moedas,1.0).finished
-	await animar_numero(time_label,"Tempo Bonus: ",bonus_tempo,1.0).finished
-	await animar_numero(total_label,"Total: ",total,1.5).finished
+	await animar_numero(coins_label,"Moedas Bonus: ",bonus_moedas,1.0)
+	await animar_numero(time_label,"Tempo Bonus: ",bonus_tempo,1.0)
+	await animar_numero(total_label,"Total: ",total,1.5)
 
 	Globals.score += total
 
@@ -61,24 +65,36 @@ func mostrar_resultado():
 
 	var fase = get_tree().get_first_node_in_group("level")
 
-	print(fase)
-	print(fase != null and fase.has_method("ir_para_proxima_fase"))
-
 	if fase and fase.has_method("ir_para_proxima_fase"):
 		fase.ir_para_proxima_fase()
 	else:
 		print("Fase não encontrada ou sem método!")
 
 
-
-
+#FUNÇÃO COM SOM
 func animar_numero(label: Label, texto: String, valor_final: int, duracao: float):
+
+	var ultimo_valor := 0
+
 	var tween = create_tween()
+
 	tween.tween_method(
 		func(valor):
-			label.text = texto + str(int(valor)),
+			var v = int(valor)
+			label.text = texto + str(v)
+
+			if v - ultimo_valor >= max(1, valor_final / 30):
+				ultimo_valor = v
+
+				if count_sfx:
+					count_sfx.pitch_scale = 1.0
+					count_sfx.play(),
 		0,
 		valor_final,
 		duracao
 	)
-	return tween
+
+	await tween.finished
+
+	if final_sfx:
+		final_sfx.play()

@@ -4,7 +4,9 @@
 
 [resource]
 script = ExtResource("1_0coyo")
-pergunta = "Eu sou muito ruim em contas, estava andando e peguei 3 pedras e depois mais 2. Com quantas eu estou?"
+pergunta = "Eu sou muito ruim em contas, estava 
+andando e peguei 3 pedras e depois 
+mais 2. Com  quantas eu estou?"
 alternativas = Array[String](["2", "6", "5", "3"])
 correta = 2
 metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

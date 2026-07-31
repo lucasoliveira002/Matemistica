@@ -2,6 +2,27 @@
 
 [ext_resource type="Script" uid="uid://bl3f1xbj5l5x0" path="res://scrips/perguntas/pergunta_ui.gd" id="1_nk712"]
 [ext_resource type="FontFile" uid="uid://jpvifbte7fgk" path="res://fonts/Alegreya-VariableFont_wght.ttf" id="2_35uf4"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="3_7kkv7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7kkv7"]
+content_margin_right = 80.0
+bg_color = Color(0.41305882, 0.20437661, 0.050843902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.33194003, 0.10919999, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ux700"]
+bg_color = Color(0.32, 0.15573333, 0.0384, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3kji1"]
+bg_color = Color(0.49, 0.23846668, 0.058800004, 1)
 
 [node name="PerguntaUI" type="CanvasLayer" unique_id=1498866055]
 process_mode = 2
@@ -11,36 +32,68 @@ script = ExtResource("1_nk712")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 38.0
+offset_left = 29.0
 offset_top = 40.0
 offset_right = -29.0
 offset_bottom = -36.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ColorRect" type="ColorRect" parent="Panel" unique_id=786862995]
+layout_mode = 0
+offset_right = 421.0
+offset_bottom = 193.0
+color = Color(0.6509804, 0.30588236, 0.050980393, 1)
+
 [node name="Label" type="Label" parent="Panel" unique_id=1226823237]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 298.0
+offset_bottom = 182.0
 theme_override_fonts/font = ExtResource("2_35uf4")
-text = "kj"
+text = "TESTE TESTE TESTE TESTE TESTE TESTE
+TESTE TESTE TESTE TESTE TESTE TESTE
+TESTE TESTE TESTE TESTE TESTE TESTE"
 
 [node name="GridContainer" type="GridContainer" parent="Panel" unique_id=1540982669]
-layout_mode = 0
-offset_left = 78.0
-offset_top = 79.0
-offset_right = 118.0
-offset_bottom = 119.0
-columns = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08800001
+anchor_right = 0.08800001
+offset_left = 272.864
+offset_top = 49.0
+offset_right = 368.864
+offset_bottom = 157.0
 
 [node name="ButtonA" type="Button" parent="Panel/GridContainer" unique_id=1314416052]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7kkv7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7kkv7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ux700")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3kji1")
+text = "A"
 
 [node name="ButtonB" type="Button" parent="Panel/GridContainer" unique_id=1604689561]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7kkv7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7kkv7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ux700")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3kji1")
+text = "B"
 
 [node name="ButtonC" type="Button" parent="Panel/GridContainer" unique_id=1275885968]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7kkv7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7kkv7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ux700")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3kji1")
+text = "C"
 
 [node name="ButtonD" type="Button" parent="Panel/GridContainer" unique_id=1338449067]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7kkv7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7kkv7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ux700")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3kji1")
+text = "D"

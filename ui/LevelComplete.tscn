@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://ddjpkvu5y31mi"]
 
 [ext_resource type="Script" uid="uid://cohb8j78o7gr3" path="res://scrips/ui/level_complete.gd" id="1_hmnp1"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="2_r12v2"]
+[ext_resource type="AudioStream" uid="uid://juhjtwwmtqcl" path="res://sounds/efx/beep.mp3" id="3_cp7qb"]
+[ext_resource type="AudioStream" uid="uid://co0do31lm52je" path="res://sounds/efx/cash.mp3" id="4_wruvj"]
 
 [node name="LevelComplete" type="CanvasLayer" unique_id=1821118862]
 script = ExtResource("1_hmnp1")
@@ -22,6 +25,7 @@ offset_bottom = 106.0
 theme_override_colors/font_color = Color(0.83143944, 0.6966001, 3.85046e-07, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_r12v2")
 text = "Charpi Passou de Nível"
 
 [node name="CoinsBonus" type="Label" parent="Control" unique_id=295027654]
@@ -32,6 +36,7 @@ offset_right = 328.5
 offset_bottom = 133.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_r12v2")
 text = "Moedas Bonus: 0"
 
 [node name="TimeBonus" type="Label" parent="Control" unique_id=341156432]
@@ -42,6 +47,7 @@ offset_right = 328.5
 offset_bottom = 160.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_r12v2")
 text = "Tempo Bonus: 0"
 
 [node name="TotalScore" type="Label" parent="Control" unique_id=1283498698]
@@ -52,4 +58,12 @@ offset_right = 328.5
 offset_bottom = 187.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_r12v2")
 text = "Total: 0"
+
+[node name="CountSFX" type="AudioStreamPlayer" parent="." unique_id=192163780]
+stream = ExtResource("3_cp7qb")
+volume_db = -15.0
+
+[node name="FinalSFX" type="AudioStreamPlayer" parent="." unique_id=1277198391]
+stream = ExtResource("4_wruvj")
