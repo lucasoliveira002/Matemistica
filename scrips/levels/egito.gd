@@ -1,12 +1,16 @@
 extends Node2D
 
+const NOME_FASE := "divisao"
+
 @export var proxima_fase: PackedScene
 
-func _ready():
+func _ready() -> void:
 	Globals.iniciar_fase()
 	Globals.in_level = true
 	Globals.coins = 0
 	add_to_group("level")
+	
+	Globals.desbloquear_fase(NOME_FASE)
 
 	print("FASE ATUAL:", scene_file_path)
 	print("PROXIMA FASE:", proxima_fase)

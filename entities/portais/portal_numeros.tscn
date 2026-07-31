@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://cfucogci1e0h3"]
 
 [ext_resource type="Script" uid="uid://brdgjte8y5383" path="res://scrips/portais_scripts/portal_numeros.gd" id="1_xei2h"]
+[ext_resource type="Texture2D" uid="uid://k08kpgmmeh2r" path="res://sprites/parallax/numeros/template.png" id="2_xieso"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="3_xieso"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_osais"]
 size = Vector2(35, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6gs4h"]
+size = Vector2(58, 49)
 
 [node name="portal" type="Area2D" unique_id=273571062]
 collision_layer = 2
@@ -14,4 +19,28 @@ script = ExtResource("1_xei2h")
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_osais")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2130050333]
+scale = Vector2(0.2, 0.277)
+texture = ExtResource("2_xieso")
+
+[node name="Label" type="Label" parent="." unique_id=1921177387]
+offset_left = -28.0
+offset_top = -43.0
+offset_right = 28.0
+offset_bottom = -20.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_xieso")
+theme_override_font_sizes/font_size = 11
+text = "Números"
+
+[node name="AreaDeteccao" type="Area2D" parent="." unique_id=307044610]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccao" unique_id=919741171]
+position = Vector2(0, 43.5)
+shape = SubResource("RectangleShape2D_6gs4h")
+debug_color = Color(0.67430115, 0.5073863, 0, 0.41960785)
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="AreaDeteccao" to="." method="_on_area_deteccao_body_entered"]

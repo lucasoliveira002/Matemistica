@@ -11,3 +11,7 @@ func load_next_scene():
 	get_tree().change_scene_to_file("res://scene/negatvos.tscn")
 	print("etrou")
 	
+
+
+func _on_area_deteccao_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.

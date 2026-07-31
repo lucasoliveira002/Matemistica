@@ -1,6 +1,6 @@
 extends Node2D
 
-const TITLE_CARD = preload("res://entities/TitleCard.tscn")
+const NOME_FASE := "soma"
 
 @export var proxima_fase: PackedScene
 
@@ -9,11 +9,8 @@ func _ready() -> void:
 	Globals.in_level = true
 	Globals.coins = 0
 	add_to_group("level")
-
-	var intro = TITLE_CARD.instantiate()
-	add_child(intro)
-
-	intro.iniciar_entrada("Jardins Somados", "ACT 1")
+	
+	Globals.desbloquear_fase(NOME_FASE)
 
 	print("FASE ATUAL:", scene_file_path)
 	print("PROXIMA FASE:", proxima_fase)

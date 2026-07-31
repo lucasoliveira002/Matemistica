@@ -1,18 +1,104 @@
 extends CanvasLayer
 
+@onready var linha = $Linha
+@onready var box = $Box
+@onready var menu = $Menu
+
+var linha_pos_final: Vector2
+var box_pos_final: Vector2
+var menu_pos_final: Vector2
+
+var distancia = 1000
+
+
 func _ready() -> void:
 	visible = false
 	get_tree().paused = false
+	
+	# Guarda posições finais
+	linha_pos_final = linha.position
+	box_pos_final = box.position
+	menu_pos_final = menu.position
+	
+	# Coloca elementos fora da tela
+	linha.position.x -= distancia
+	box.position.x += distancia
+	menu.position.x += distancia
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		if get_tree().paused:
-			visible = false
-			get_tree().paused = false
+			fechar_pause()
 		else:
-			visible = true
-			get_tree().paused = true
+			abrir_pause()
+
+
+func abrir_pause():
+	visible = true
+	get_tree().paused = true
+	
+	var tween = create_tween()
+	tween.set_parallel(true)
+	
+	# Linha vem da esquerda
+	tween.tween_property(
+		linha,
+		"position",
+		linha_pos_final,
+		0.2
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	
+	# Box vem da direita
+	tween.tween_property(
+		box,
+		"position",
+		box_pos_final,
+		0.2
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	
+	# Botões acompanham o Box
+	tween.tween_property(
+		menu,
+		"position",
+		menu_pos_final,
+		0.2
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func fechar_pause():
+	
+	var tween = create_tween()
+	tween.set_parallel(true)
+	
+	# Linha volta para esquerda
+	tween.tween_property(
+		linha,
+		"position",
+		linha_pos_final - Vector2(distancia,0),
+		0.2
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	
+	# Box volta para direita
+	tween.tween_property(
+		box,
+		"position",
+		box_pos_final + Vector2(distancia,0),
+		0.2
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	
+	# Menu acompanha
+	tween.tween_property(
+		menu,
+		"position",
+		menu_pos_final + Vector2(distancia,0),
+		0.2
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	
+	await tween.finished
+	
+	visible = false
+	get_tree().paused = false
 
 
 func _on_voltar_pressed() -> void:

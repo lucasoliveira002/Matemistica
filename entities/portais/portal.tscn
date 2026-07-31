@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://da7cksbfyth6b"]
 
 [ext_resource type="Script" uid="uid://dakfsqe1i6hf4" path="res://scrips/portais_scripts/portal_egito.gd" id="1_cu6pv"]
+[ext_resource type="Texture2D" uid="uid://cynoy2l5j2vxb" path="res://sprites/parallax/egito/template.png" id="2_itmye"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="3_itmye"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_osais"]
 size = Vector2(35, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1assg"]
+size = Vector2(58, 49)
 
 [node name="portal" type="Area2D" unique_id=273571062]
 collision_layer = 2
@@ -14,4 +19,28 @@ script = ExtResource("1_cu6pv")
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_osais")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1613065500]
+scale = Vector2(0.2, 0.277)
+texture = ExtResource("2_itmye")
+
+[node name="Label" type="Label" parent="." unique_id=1089311367]
+offset_left = -24.0
+offset_top = -43.0
+offset_right = 26.0
+offset_bottom = -20.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_itmye")
+theme_override_font_sizes/font_size = 11
+text = "Divisão"
+
+[node name="AreaDeteccao" type="Area2D" parent="." unique_id=729415676]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccao" unique_id=1568177748]
+position = Vector2(0, 43.5)
+shape = SubResource("RectangleShape2D_1assg")
+debug_color = Color(0.67430115, 0.5073863, 0, 0.41960785)
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="AreaDeteccao" to="." method="_on_area_deteccao_body_entered"]

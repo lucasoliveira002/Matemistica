@@ -197,7 +197,7 @@ func go_to_dead_state():
 	if status == PlayerState.dead:
 		return
 		
-	Globals.score = Globals.score_at_start
+	Globals.morrer_na_fase()
 
 	status = PlayerState.dead
 	anim.play("dead")

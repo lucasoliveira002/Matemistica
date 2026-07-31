@@ -9,7 +9,6 @@ extends Control
 var blink_timer := 0.0
 var red_state := false
 
-var time := 0.0
 var time_blink_timer := 0.0
 var time_red := false
 
@@ -23,9 +22,10 @@ func _process(delta: float) -> void:
 	if not Globals.in_level:
 		return
 
+	Globals.level_time += delta
+
 	coin_couter.text = str(Globals.coins)
 
-	time += delta
 	update_time()
 
 	if Globals.coins <= 0:
@@ -45,7 +45,9 @@ func _process(delta: float) -> void:
 		coin_label.modulate = Color(1, 1, 1)
 		blink_timer = 0.0
 
+
 func update_hud_visibility():
+
 	if Globals.in_level:
 		coin_couter.visible = true
 		coin_label.visible = true
@@ -57,26 +59,29 @@ func update_hud_visibility():
 		time_label.visible = false
 		time_counter.visible = false
 
+
 func update_time():
 
-	var minutes = int(time) / 60
-	var seconds = int(time) % 60
+	var minutes = int(Globals.level_time) / 60
+	var seconds = int(Globals.level_time) % 60
 
 	time_counter.text = "%02d:%02d" % [minutes, seconds]
 
 
-	if time >= 590:
+	if Globals.level_time >= 590:
 		time_blink_timer += get_process_delta_time()
 
 		if time_blink_timer >= 0.2:
 			time_red = !time_red
+			
 			time_label.modulate = Color(1, 0.2, 0.2) if time_red else Color(1, 1, 1)
+			
 			time_blink_timer = 0.0
 	else:
 		time_label.modulate = Color(1, 1, 1)
 
 
-	if Globals.in_level and time >= 600:
+	if Globals.in_level and Globals.level_time >= 600:
 		kill_player()
 
 

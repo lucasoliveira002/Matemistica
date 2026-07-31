@@ -6,11 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="2_ofneh"]
 [ext_resource type="PackedScene" uid="uid://da7cksbfyth6b" path="res://entities/portais/portal.tscn" id="3_kfmeg"]
 [ext_resource type="AudioStream" uid="uid://dr8ji524eie82" path="res://sounds/musics/long_tail_blue.wav" id="4_ofneh"]
-[ext_resource type="Texture2D" uid="uid://k08kpgmmeh2r" path="res://sprites/parallax/numeros/template.png" id="6_uwhob"]
-[ext_resource type="Texture2D" uid="uid://ljk026mwyvy7" path="res://sprites/parallax/completo.png" id="7_uwhob"]
-[ext_resource type="Texture2D" uid="uid://co26t1kly1raj" path="res://sprites/parallax/subtracao/template.png" id="8_uwhob"]
-[ext_resource type="Texture2D" uid="uid://e6oknrv2lx50" path="res://sprites/parallax/grecia/antigo.png" id="10_7ce23"]
-[ext_resource type="Texture2D" uid="uid://cynoy2l5j2vxb" path="res://sprites/parallax/egito/template.png" id="10_uwhob"]
 [ext_resource type="PackedScene" uid="uid://dhv6yoncrgg05" path="res://entities/portais/portal_egito.tscn" id="12_aflol"]
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="13_ydww0"]
 [ext_resource type="PackedScene" uid="uid://c34dkf4iakjjh" path="res://entities/inimigos/caracol.tscn" id="15_2d7tp"]
@@ -314,31 +309,6 @@ position = Vector2(298, 72)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1337932140]
 stream = ExtResource("4_ofneh")
 autoplay = true
-
-[node name="Numeros" type="Sprite2D" parent="." unique_id=1314967969]
-position = Vector2(56, 72)
-scale = Vector2(0.17361109, 0.23076925)
-texture = ExtResource("6_uwhob")
-
-[node name="Adição" type="Sprite2D" parent="." unique_id=659196159]
-position = Vector2(137.5, 72)
-scale = Vector2(0.17708336, 0.2307692)
-texture = ExtResource("7_uwhob")
-
-[node name="Images" type="Sprite2D" parent="." unique_id=204805985]
-position = Vector2(216, 72)
-scale = Vector2(0.20425525, 0.23364486)
-texture = ExtResource("8_uwhob")
-
-[node name="Divisao" type="Sprite2D" parent="." unique_id=1549063068]
-position = Vector2(300, 72)
-scale = Vector2(0.20486116, 0.24038462)
-texture = ExtResource("10_uwhob")
-
-[node name="Geometria" type="Sprite2D" parent="." unique_id=734160378]
-position = Vector2(378, 73)
-scale = Vector2(0.21888874, 0.25382206)
-texture = ExtResource("10_7ce23")
 
 [node name="portal2" parent="." unique_id=987959462 instance=ExtResource("12_aflol")]
 position = Vector2(134, 76)

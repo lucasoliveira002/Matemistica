@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://bbpidfx8ihi8x"]
 
 [ext_resource type="Script" uid="uid://6bs8pi0e2d1i" path="res://scrips/portais_scripts/portal_geometria.gd" id="1_4gnp7"]
+[ext_resource type="Texture2D" uid="uid://e6oknrv2lx50" path="res://sprites/parallax/grecia/antigo.png" id="2_oiwag"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="3_oiwag"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_osais"]
 size = Vector2(35, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mtq14"]
+size = Vector2(58, 49)
 
 [node name="portal" type="Area2D" unique_id=273571062]
 collision_layer = 2
@@ -14,4 +19,28 @@ script = ExtResource("1_4gnp7")
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_osais")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=54561350]
+scale = Vector2(0.2, 0.277)
+texture = ExtResource("2_oiwag")
+
+[node name="Label" type="Label" parent="." unique_id=2036262764]
+offset_left = -32.0
+offset_top = -42.0
+offset_right = 33.0
+offset_bottom = -19.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_oiwag")
+theme_override_font_sizes/font_size = 11
+text = "Geometria"
+
+[node name="AreaDeteccao" type="Area2D" parent="." unique_id=1239663063]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccao" unique_id=552485507]
+position = Vector2(0, 43.5)
+shape = SubResource("RectangleShape2D_mtq14")
+debug_color = Color(0.67430115, 0.5073863, 0, 0.41960785)
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="AreaDeteccao" to="." method="_on_area_deteccao_body_entered"]

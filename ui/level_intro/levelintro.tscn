@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxetdq16ni0wk"]
 
 [ext_resource type="Script" uid="uid://dm7hrtxr4xqd5" path="res://scrips/ui/levelintro.gd" id="1_qisvu"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="2_woqso"]
 
 [node name="LevelIntro" type="CanvasLayer" unique_id=1471852049]
 script = ExtResource("1_qisvu")
@@ -42,6 +43,7 @@ offset_top = 43.0
 offset_right = 129.0
 offset_bottom = 85.0
 theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("2_woqso")
 theme_override_font_sizes/font_size = 30
 text = "Teste"
 
@@ -52,5 +54,6 @@ offset_top = 88.0
 offset_right = 140.0
 offset_bottom = 116.0
 theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_woqso")
 theme_override_font_sizes/font_size = 20
 text = "Subteste"

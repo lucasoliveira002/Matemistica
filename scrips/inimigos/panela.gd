@@ -69,10 +69,11 @@ func patrol():
 
 
 func agitated_movement():
-
-	while true:
-
+	while is_inside_tree():
 		await get_tree().create_timer(TURN_TIME).timeout
+
+		if not is_inside_tree():
+			return
 
 		if not chasing and not exploding:
 			turn()
