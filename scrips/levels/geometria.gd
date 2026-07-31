@@ -6,7 +6,6 @@ const NOME_FASE := "geometria"
 
 func _ready() -> void:
 	Globals.iniciar_fase()
-	Globals.in_level = true
 	Globals.coins = 0
 	add_to_group("level")
 	

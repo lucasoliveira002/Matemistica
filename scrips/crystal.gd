@@ -145,7 +145,7 @@ func coletar():
 	coletado = true
 	print("Cristal coletado")
 
-	parar_musica()
+	Globals.parar_musica()
 
 	if collect_sfx:
 		collect_sfx.play()

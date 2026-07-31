@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://bxetdq16ni0wk" path="res://ui/level_intro/levelintro.tscn" id="22_2bthu"]
 [ext_resource type="AudioStream" uid="uid://beq7kj11oi6jb" path="res://sounds/musics/geometria_music.mp3" id="23_s1gx7"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="26_wuawo"]
+[ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="27_tfiae"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q2aov"]
 texture = ExtResource("2_n18p2")
@@ -729,10 +730,11 @@ position = Vector2(355, 100)
 [node name="Geometra2" parent="." unique_id=1368394941 instance=ExtResource("21_f13sa")]
 position = Vector2(749, 135)
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=305054827]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=305054827 groups=["music"]]
 stream = ExtResource("23_s1gx7")
 volume_db = -7.0
 autoplay = true
+script = ExtResource("27_tfiae")
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("26_wuawo")]
 position = Vector2(1551, 99)

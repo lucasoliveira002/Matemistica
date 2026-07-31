@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://o2s1tqn5j8ol" path="res://entities/recursos/shrinkray.tscn" id="29_qtoif"]
 [ext_resource type="PackedScene" uid="uid://byantmne7rsh4" path="res://entities/recursos/normalray.tscn" id="30_1pvn5"]
 [ext_resource type="AudioStream" uid="uid://dyvdisi4rjfml" path="res://sounds/musics/subtracao_music2.mp3" id="32_k86o3"]
+[ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="34_icwjv"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="34_jwldu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u8hka"]
@@ -708,10 +709,11 @@ script = ExtResource("3_hpnsy")
 
 [node name="PauseMenu" parent="." unique_id=339607794 instance=ExtResource("13_qrywr")]
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1481342658]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1481342658 groups=["music"]]
 stream = ExtResource("32_k86o3")
 volume_db = -7.0
 autoplay = true
+script = ExtResource("34_icwjv")
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("34_jwldu")]
 position = Vector2(3266, -70)

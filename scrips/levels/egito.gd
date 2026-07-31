@@ -6,7 +6,6 @@ const NOME_FASE := "divisao"
 
 func _ready() -> void:
 	Globals.iniciar_fase()
-	Globals.in_level = true
 	Globals.coins = 0
 	add_to_group("level")
 	

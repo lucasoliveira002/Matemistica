@@ -6,16 +6,19 @@ var coins := 0
 var level_time := 0.0
 var level_time_limit := 300.0
 var in_level := false
+var morreu_ultima_tentativa := false
+var musica_atual: Node = null
 
 var fases_desbloqueadas := ["numeros"]
 
 func iniciar_fase():
 	score_at_start = score
 	coins = 0
-	
-	if not in_level:
+
+	if not morreu_ultima_tentativa:
 		level_time = 0.0
-	
+
+	morreu_ultima_tentativa = false
 	in_level = true
 
 func finalizar_fase():
@@ -46,5 +49,19 @@ func morrer_na_fase():
 	score = score_at_start
 	coins = 0
 	in_level = true
-	# Mantém level_time pois a tentativa continua
+	morreu_ultima_tentativa = true
 	
+func tocar_musica(player: Node):
+	if musica_atual and musica_atual != player:
+		musica_atual.stop()
+
+	musica_atual = player
+
+	if musica_atual:
+		musica_atual.play()
+
+
+func parar_musica():
+	if musica_atual:
+		musica_atual.stop()
+		musica_atual = null

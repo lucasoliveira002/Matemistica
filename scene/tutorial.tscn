@@ -1,20 +1,71 @@
 [gd_scene format=4 uid="uid://bb2j015bfs4go"]
 
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="1_nvmt1"]
+[ext_resource type="Script" uid="uid://djrgdpb2rhiwn" path="res://scrips/tutorial/tutorial.gd" id="1_won01"]
+[ext_resource type="Script" uid="uid://bap2dy01ub62j" path="res://scrips/tutorial/plano_cartesiano.gd" id="2_mqdaa"]
 [ext_resource type="TileSet" uid="uid://b1n63dpw68tse" path="res://tiles/terrain.tres" id="2_won01"]
-[ext_resource type="PackedScene" uid="uid://bvcn0kdhpt2kv" path="res://entities/fumiga.tscn" id="3_mqdaa"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_nvmt1"]
+a = Vector2(-857, 232)
+b = Vector2(681, 234)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8jxoh"]
 
 [node name="Tutorial" type="Node2D" unique_id=1874020642]
+script = ExtResource("1_won01")
+
+[node name="PlanoCartesiano" type="Node2D" parent="." unique_id=660523567]
+script = ExtResource("2_mqdaa")
+
+[node name="ColorRect" type="ColorRect" parent="PlanoCartesiano" unique_id=1231562988]
+offset_left = -622.0
+offset_top = -387.0
+offset_right = 852.0
+offset_bottom = 723.0
+color = Color(0.14, 0.14, 0.14, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="PlanoCartesiano" unique_id=1054780961]
+position = Vector2(360, -229)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoCartesiano/StaticBody2D" unique_id=659379693]
+light_mask = 3
+visibility_layer = 3
+shape = SubResource("SegmentShape2D_nvmt1")
+
+[node name="Line2D" type="Line2D" parent="PlanoCartesiano/StaticBody2D" unique_id=1862367176]
+light_mask = 3
+visibility_layer = 3
+position = Vector2(-228.14496, 0)
+scale = Vector2(1.1342819, 1)
+points = PackedVector2Array(-540, 233, 1689, 235)
+
+[node name="Line2D2" type="Line2D" parent="PlanoCartesiano" unique_id=1086815816]
+position = Vector2(-230, 203.99998)
+rotation = -1.5719337
+points = PackedVector2Array(-540, 233, 1689, 235)
+
+[node name="NascimentoMundo" type="Area2D" parent="PlanoCartesiano" unique_id=1606592494]
+position = Vector2(760, -11)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoCartesiano/NascimentoMundo" unique_id=664861774]
+shape = SubResource("CircleShape2D_8jxoh")
+
+[node name="Numeros" type="Node2D" parent="PlanoCartesiano" unique_id=1194920092]
 
 [node name="Player" parent="." unique_id=1178900941 instance=ExtResource("1_nvmt1")]
-position = Vector2(43, 152)
+position = Vector2(-374, -48)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=453828163]
+[node name="Mundo" type="Node2D" parent="." unique_id=549264972]
+visible = false
+position = Vector2(38, -248)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Mundo" unique_id=453828163]
+position = Vector2(796, 71)
 tile_map_data = PackedByteArray("AAABAAsAAgACAAMAAAACAAsAAgACAAMAAAADAAsAAgACAAMAAAAEAAsAAgACAAMAAAAFAAsAAgACAAMAAAAGAAsAAgACAAMAAAAHAAsAAgACAAMAAAAIAAsAAgACAAMAAAAJAAsAAgACAAMAAAAKAAsAAgACAAMAAAALAAsAAgACAAMAAAAMAAsAAgACAAMAAAANAAsAAgACAAMAAAAOAAsAAgACAAMAAAAPAAsAAgACAAMAAAAQAAsAAgACAAMAAAARAAsAAgACAAMAAAASAAsAAgACAAMAAAATAAsAAgACAAMAAAAUAAsAAgACAAMAAAAVAAsAAgACAAMAAAAWAAsAAgACAAMAAAAXAAsAAgACAAMAAAAYAAsAAgACAAMAAAAAAAsAAgABAAMAAAAAAAwAAgABAAQAAAABAAwAAgADAAQAAAABAA0AAgADAAUAAAABAA4AAgADAAUAAAABAA8AAgADAAUAAAABABAAAgADAAUAAAACAAwAAgADAAQAAAACAA0AAgADAAQAAAACAA4AAgADAAQAAAACAA8AAgADAAQAAAACABAAAgADAAQAAAADAAwAAgADAAQAAAADAA0AAgADAAQAAAADAA4AAgADAAQAAAADAA8AAgADAAQAAAADABAAAgADAAQAAAAEAAwAAgADAAQAAAAEAA0AAgADAAQAAAAEAA4AAgADAAQAAAAEAA8AAgADAAQAAAAEABAAAgADAAQAAAAFAAwAAgADAAQAAAAFAA0AAgADAAQAAAAFAA4AAgADAAQAAAAFAA8AAgADAAQAAAAFABAAAgADAAQAAAAGAAwAAgADAAQAAAAGAA0AAgADAAQAAAAGAA4AAgADAAQAAAAGAA8AAgADAAQAAAAGABAAAgADAAQAAAAHAAwAAgADAAQAAAAHAA0AAgADAAQAAAAHAA4AAgADAAQAAAAHAA8AAgADAAQAAAAHABAAAgADAAQAAAAIAAwAAgADAAQAAAAIAA0AAgADAAQAAAAIAA4AAgADAAQAAAAIAA8AAgADAAQAAAAIABAAAgADAAQAAAAJAAwAAgADAAQAAAAJAA0AAgADAAQAAAAJAA4AAgADAAQAAAAJAA8AAgADAAQAAAAJABAAAgADAAQAAAAKAAwAAgADAAQAAAAKAA0AAgADAAQAAAAKAA4AAgADAAQAAAAKAA8AAgADAAQAAAAKABAAAgADAAQAAAALAAwAAgADAAQAAAALAA0AAgADAAQAAAALAA4AAgADAAQAAAALAA8AAgADAAQAAAALABAAAgADAAQAAAAMAAwAAgADAAQAAAAMAA0AAgADAAQAAAAMAA4AAgADAAQAAAAMAA8AAgADAAQAAAAMABAAAgADAAQAAAANAAwAAgADAAQAAAANAA0AAgADAAQAAAANAA4AAgADAAQAAAANAA8AAgADAAQAAAANABAAAgADAAQAAAAOAAwAAgADAAQAAAAOAA0AAgADAAQAAAAOAA4AAgADAAQAAAAOAA8AAgADAAQAAAAOABAAAgADAAQAAAAPAAwAAgADAAQAAAAPAA0AAgADAAQAAAAPAA4AAgADAAQAAAAPAA8AAgADAAQAAAAPABAAAgADAAQAAAAQAAwAAgADAAQAAAAQAA0AAgADAAQAAAAQAA4AAgADAAQAAAAQAA8AAgADAAQAAAAQABAAAgADAAQAAAARAAwAAgADAAQAAAARAA0AAgADAAQAAAARAA4AAgADAAQAAAARAA8AAgADAAQAAAARABAAAgADAAQAAAASAAwAAgADAAQAAAASAA0AAgADAAQAAAASAA4AAgADAAQAAAASAA8AAgADAAQAAAASABAAAgADAAQAAAATAAwAAgADAAQAAAATAA0AAgADAAQAAAATAA4AAgADAAQAAAATAA8AAgADAAQAAAATABAAAgADAAQAAAAUAAwAAgADAAQAAAAUAA0AAgADAAQAAAAUAA4AAgADAAQAAAAUAA8AAgADAAQAAAAUABAAAgADAAQAAAAVAAwAAgADAAQAAAAVAA0AAgADAAQAAAAVAA4AAgADAAQAAAAVAA8AAgADAAQAAAAVABAAAgADAAQAAAAWAAwAAgADAAQAAAAWAA0AAgADAAQAAAAWAA4AAgADAAQAAAAWAA8AAgADAAQAAAAWABAAAgADAAQAAAAXAAwAAgADAAQAAAAXAA0AAgADAAQAAAAXAA4AAgADAAQAAAAXAA8AAgADAAQAAAAXABAAAgADAAQAAAAYAAwAAgADAAQAAAAYAA0AAgADAAQAAAAYAA4AAgADAAQAAAAYAA8AAgADAAQAAAAYABAAAgADAAQAAAAZAAsAAgACAAMAAAAaAAsAAgACAAMAAAAbAAsAAgACAAMAAAAcAAsAAgACAAMAAAAdAAsAAgACAAMAAAAeAAsAAgACAAMAAAAfAAsAAgACAAMAAAAgAAsAAgACAAMAAAAhAAsAAgACAAMAAAAiAAsAAgACAAMAAAAjAAsAAgACAAMAAAAkAAsAAgACAAMAAAA=")
 tile_set = ExtResource("2_won01")
 
-[node name="Fumiga" parent="." unique_id=1984015956 instance=ExtResource("3_mqdaa")]
-position = Vector2(301, 159)
-
-[node name="Fumiga2" parent="." unique_id=275363452 instance=ExtResource("3_mqdaa")]
-position = Vector2(391, 160)
+[connection signal="body_entered" from="PlanoCartesiano/NascimentoMundo" to="." method="_on_nascimento_mundo_body_entered"]

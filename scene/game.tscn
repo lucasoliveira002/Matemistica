@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://cxin2fbnfde3c" path="res://scene/coin.tscn" id="13_5g16k"]
 [ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="19_b8t8i"]
 [ext_resource type="Script" uid="uid://b0nqvcc1le4f0" path="res://scrips/plantaforma.gd" id="22_pp3pk"]
+[ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="23_0halo"]
 [ext_resource type="Texture2D" uid="uid://dtq2motwram57" path="res://sprites/Seasonal Tilesets/plantaforma.png" id="23_b8t8i"]
 [ext_resource type="Script" uid="uid://b87ginarik8sh" path="res://scrips/lava.gd" id="24_b8t8i"]
 [ext_resource type="AudioStream" uid="uid://bcw8dn32pg1ne" path="res://sounds/musics/soma_music.mp3" id="27_0jy4g"]
@@ -1969,6 +1970,7 @@ shape = SubResource("RectangleShape2D_yerfe")
 stream = ExtResource("27_0jy4g")
 volume_db = -5.0
 autoplay = true
+script = ExtResource("23_0halo")
 
 [node name="Abaco" parent="." unique_id=1755206022 instance=ExtResource("6_jhlss")]
 position = Vector2(1137, -133)

@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://bxetdq16ni0wk" path="res://ui/level_intro/levelintro.tscn" id="12_fp34s"]
 [ext_resource type="AudioStream" uid="uid://lwuaxr6kivtv" path="res://sounds/musics/divisao_music.mp3" id="13_jtgoa"]
 [ext_resource type="PackedScene" uid="uid://brp0an4l64hoy" path="res://entities/inimigos/panela.tscn" id="14_y1j25"]
+[ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="17_2apjf"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="18_d1kke"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u0s80"]
@@ -213,10 +214,11 @@ position = Vector2(1501, 299)
 position = Vector2(288, 174)
 enemy_power = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1973958848]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1973958848 groups=["music"]]
 stream = ExtResource("13_jtgoa")
 volume_db = -10.642
 autoplay = true
+script = ExtResource("17_2apjf")
 
 [node name="Panela" parent="." unique_id=1138442257 instance=ExtResource("14_y1j25")]
 position = Vector2(1675, 164)

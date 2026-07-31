@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://cc5y2clwtmfax" path="res://entities/recursos/ShieldBox.tscn" id="19_b50yn"]
 [ext_resource type="Texture2D" uid="uid://dkaep3hfcrj6a" path="res://sprites/fases/arvore.png" id="20_wq1m7"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="29_qb83x"]
+[ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="29_qjhxy"]
 [ext_resource type="PackedScene" uid="uid://5y6vw1msnsc8" path="res://scene/game.tscn" id="30_41wuw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b50yn"]
@@ -359,10 +360,11 @@ next_level = "forest"
 position = Vector2(10583, 244)
 shape = SubResource("RectangleShape2D_kqlwu")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=190951490]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=190951490 groups=["music"]]
 stream = ExtResource("16_0y220")
 volume_db = -5.0
 autoplay = true
+script = ExtResource("29_qjhxy")
 
 [node name="ShieldBox" parent="." unique_id=1321303466 instance=ExtResource("19_b50yn")]
 position = Vector2(2208, 52)
