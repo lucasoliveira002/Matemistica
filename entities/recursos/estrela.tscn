@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dl4y70m26n1k5"]
+
+[ext_resource type="Texture2D" uid="uid://bqyxoobdvfg2" path="res://sprites/recursos/star.png" id="1_0g4xu"]
+[ext_resource type="Script" uid="uid://bl0scyodbf67u" path="res://scrips/recursos/estrela.gd" id="1_gdj71"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gdj71"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gdj71"]
+radius = 2.4103322
+
+[node name="Estrela" type="Area2D" unique_id=1537646817]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_gdj71")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=799427180]
+amount = 30
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_gdj71")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1818930509]
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("1_0g4xu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=656893024]
+position = Vector2(0, 1)
+scale = Vector2(2.4892833, 2.7013621)
+shape = SubResource("CircleShape2D_gdj71")
+
+[node name="Cauda" type="Line2D" parent="." unique_id=1180800073]
+width = 8.0
+default_color = Color(0.98, 0.92038333, 0.26459998, 1)
+joint_mode = 2
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

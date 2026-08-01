@@ -1,33 +1,53 @@
 extends Node2D
 
-@export var distancia := 50
+@export var distancia := 30
 @export var limite_negativo := 20
 @export var limite_positivo := 30
 
+@export var velocidade_desenho := 10.0
+
+@onready var eixo_x: Line2D = $EixoX/Line2D
+
+
+var desenhando := true
+var progresso := 0.0
+
 
 func _ready():
-	criar_numeros_x()
-	criar_numeros_y()
+
+	eixo_x.width = 10
+
+	eixo_x.clear_points()
+
+	# começa no início do eixo
+	eixo_x.add_point(
+		Vector2(-limite_negativo * distancia, 0)
+	)
 
 
-func criar_numeros_x():
-	for i in range(-limite_negativo, limite_positivo + 1):
-		var numero = Label.new()
 
-		numero.text = str(i)
-		numero.position = Vector2(i * distancia, 20)
+func _process(delta):
 
-		$Numeros.add_child(numero)
+	if not desenhando:
+		return
 
 
-func criar_numeros_y():
-	for i in range(-limite_negativo, limite_positivo + 1):
-		if i == 0:
-			continue
+	progresso += velocidade_desenho * delta
 
-		var numero = Label.new()
 
-		numero.text = str(i)
-		numero.position = Vector2(-30, -i * distancia)
+	var x_atual = (
+		-limite_negativo * distancia
+	) + progresso
 
-		$Numeros.add_child(numero)
+
+	eixo_x.add_point(
+		Vector2(x_atual,0)
+	)
+
+
+	# terminou o desenho
+	if x_atual >= limite_positivo * distancia:
+
+		desenhando = false
+
+		print("Eixo X criado")
