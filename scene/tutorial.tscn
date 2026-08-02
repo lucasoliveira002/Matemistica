@@ -6,6 +6,7 @@
 [ext_resource type="TileSet" uid="uid://b1n63dpw68tse" path="res://tiles/terrain.tres" id="2_won01"]
 [ext_resource type="Script" uid="uid://vw2q5dio5hsw" path="res://scrips/tutorial/malha.gd" id="3_mqdaa"]
 [ext_resource type="Script" uid="uid://cos3boiacrj28" path="res://scrips/tutorial/numeros.gd" id="4_mo30s"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="5_d4rgf"]
 [ext_resource type="PackedScene" uid="uid://dl4y70m26n1k5" path="res://entities/recursos/estrela.tscn" id="6_whbp6"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="9_otirw"]
 [ext_resource type="Texture2D" uid="uid://dg7ksmg2bbiai" path="res://sprites/fases/jardins_somados/babilonia.png" id="9_qi44v"]
@@ -13,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://dnblfa25kgd8p" path="res://sounds/musics/tutorial.ogg" id="11_6iio1"]
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="12_l02f5"]
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="13_l02f5"]
+[ext_resource type="PackedScene" uid="uid://dao8h5vrfjbke" path="res://ui/Tutorial.tscn" id="14_2mh3o"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_nvmt1"]
 a = Vector2(-981, 232)
@@ -331,6 +333,16 @@ player = NodePath("../../Player")
 
 [node name="MundoGerado" type="Node2D" parent="PlanoCartesiano" unique_id=597604528]
 
+[node name="TextoAndar" type="Label" parent="PlanoCartesiano" unique_id=1378196984]
+offset_left = -476.0
+offset_top = -115.0
+offset_right = -81.0
+offset_bottom = -66.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("5_d4rgf")
+text = "Use das teclas das setinhas ou
+das teclas  \"A\" e \"D\"  para andar"
+
 [node name="Player" parent="." unique_id=1178900941 instance=ExtResource("1_nvmt1")]
 position = Vector2(-484, -46)
 
@@ -343,13 +355,14 @@ position = Vector2(-304, 71)
 tile_map_data = PackedByteArray("AAABAAsAAgACAAMAAAACAAsAAgACAAMAAAADAAsAAgACAAMAAAAEAAsAAgACAAMAAAAFAAsAAgACAAMAAAAGAAsAAgACAAMAAAAHAAsAAgACAAMAAAAIAAsAAgACAAMAAAAJAAsAAgACAAMAAAAKAAsAAgACAAMAAAALAAsAAgACAAMAAAAMAAsAAgACAAMAAAANAAsAAgACAAMAAAAOAAsAAgACAAMAAAAPAAsAAgACAAMAAAAQAAsAAgACAAMAAAARAAsAAgACAAMAAAASAAsAAgACAAMAAAATAAsAAgACAAMAAAAUAAsAAgACAAMAAAAVAAsAAgACAAMAAAAWAAsAAgACAAMAAAAXAAsAAgACAAMAAAAYAAsAAgACAAMAAAAAAAsAAgABAAMAAAAAAAwAAgABAAQAAAABAAwAAgADAAQAAAABAA0AAgADAAUAAAABAA4AAgADAAUAAAABAA8AAgADAAUAAAABABAAAgADAAUAAAACAAwAAgADAAQAAAACAA0AAgADAAQAAAACAA4AAgADAAQAAAACAA8AAgADAAQAAAACABAAAgADAAQAAAADAAwAAgADAAQAAAADAA0AAgADAAQAAAADAA4AAgADAAQAAAADAA8AAgADAAQAAAADABAAAgADAAQAAAAEAAwAAgADAAQAAAAEAA0AAgADAAQAAAAEAA4AAgADAAQAAAAEAA8AAgADAAQAAAAEABAAAgADAAQAAAAFAAwAAgADAAQAAAAFAA0AAgADAAQAAAAFAA4AAgADAAQAAAAFAA8AAgADAAQAAAAFABAAAgADAAQAAAAGAAwAAgADAAQAAAAGAA0AAgADAAQAAAAGAA4AAgADAAQAAAAGAA8AAgADAAQAAAAGABAAAgADAAQAAAAHAAwAAgADAAQAAAAHAA0AAgADAAQAAAAHAA4AAgADAAQAAAAHAA8AAgADAAQAAAAHABAAAgADAAQAAAAIAAwAAgADAAQAAAAIAA0AAgADAAQAAAAIAA4AAgADAAQAAAAIAA8AAgADAAQAAAAIABAAAgADAAQAAAAJAAwAAgADAAQAAAAJAA0AAgADAAQAAAAJAA4AAgADAAQAAAAJAA8AAgADAAQAAAAJABAAAgADAAQAAAAKAAwAAgADAAQAAAAKAA0AAgADAAQAAAAKAA4AAgADAAQAAAAKAA8AAgADAAQAAAAKABAAAgADAAQAAAALAAwAAgADAAQAAAALAA0AAgADAAQAAAALAA4AAgADAAQAAAALAA8AAgADAAQAAAALABAAAgADAAQAAAAMAAwAAgADAAQAAAAMAA0AAgADAAQAAAAMAA4AAgADAAQAAAAMAA8AAgADAAQAAAAMABAAAgADAAQAAAANAAwAAgADAAQAAAANAA0AAgADAAQAAAANAA4AAgADAAQAAAANAA8AAgADAAQAAAANABAAAgADAAQAAAAOAAwAAgADAAQAAAAOAA0AAgADAAQAAAAOAA4AAgADAAQAAAAOAA8AAgADAAQAAAAOABAAAgADAAQAAAAPAAwAAgADAAQAAAAPAA0AAgADAAQAAAAPAA4AAgADAAQAAAAPAA8AAgADAAQAAAAPABAAAgADAAQAAAAQAAwAAgADAAQAAAAQAA0AAgADAAQAAAAQAA4AAgADAAQAAAAQAA8AAgADAAQAAAAQABAAAgADAAQAAAARAAwAAgADAAQAAAARAA0AAgADAAQAAAARAA4AAgADAAQAAAARAA8AAgADAAQAAAARABAAAgADAAQAAAASAAwAAgADAAQAAAASAA0AAgADAAQAAAASAA4AAgADAAQAAAASAA8AAgADAAQAAAASABAAAgADAAQAAAATAAwAAgADAAQAAAATAA0AAgADAAQAAAATAA4AAgADAAQAAAATAA8AAgADAAQAAAATABAAAgADAAQAAAAUAAwAAgADAAQAAAAUAA0AAgADAAQAAAAUAA4AAgADAAQAAAAUAA8AAgADAAQAAAAUABAAAgADAAQAAAAVAAwAAgADAAQAAAAVAA0AAgADAAQAAAAVAA4AAgADAAQAAAAVAA8AAgADAAQAAAAVABAAAgADAAQAAAAWAAwAAgADAAQAAAAWAA0AAgADAAQAAAAWAA4AAgADAAQAAAAWAA8AAgADAAQAAAAWABAAAgADAAQAAAAXAAwAAgADAAQAAAAXAA0AAgADAAQAAAAXAA4AAgADAAQAAAAXAA8AAgADAAQAAAAXABAAAgADAAQAAAAYAAwAAgADAAQAAAAYAA0AAgADAAQAAAAYAA4AAgADAAQAAAAYAA8AAgADAAQAAAAYABAAAgADAAQAAAAZAAsAAgACAAMAAAAaAAsAAgACAAMAAAAbAAsAAgACAAMAAAAcAAsAAgACAAMAAAAdAAsAAgACAAMAAAAeAAsAAgACAAMAAAAfAAsAAgACAAMAAAAgAAsAAgACAAMAAAAhAAsAAgACAAMAAAAiAAsAAgACAAMAAAAjAAsAAgACAAMAAAAkAAsAAgACAAMAAAA=")
 tile_set = ExtResource("2_won01")
 
-[node name="Estrela" parent="." unique_id=1537646817 node_paths=PackedStringArray("mundo", "caminhos", "flash", "plano_cartesiano", "fase") instance=ExtResource("6_whbp6")]
+[node name="Estrela" parent="." unique_id=1537646817 node_paths=PackedStringArray("mundo", "caminhos", "flash", "plano_cartesiano", "fase", "tutorial") instance=ExtResource("6_whbp6")]
 position = Vector2(193, -29)
 mundo = NodePath("../Mundo")
 caminhos = NodePath("../Caminhos")
 flash = NodePath("../CanvasLayer/FlashBranco")
 plano_cartesiano = NodePath("../PlanoCartesiano")
 fase = NodePath("..")
+tutorial = NodePath("../Tutorial")
 
 [node name="Debug" type="Node2D" parent="." unique_id=806588659]
 script = ExtResource("9_otirw")
@@ -393,5 +406,7 @@ autoplay = true
 script = ExtResource("12_l02f5")
 
 [node name="PauseMenu" parent="." unique_id=339607794 instance=ExtResource("13_l02f5")]
+
+[node name="Tutorial" parent="." unique_id=1578103798 instance=ExtResource("14_2mh3o")]
 
 [connection signal="body_entered" from="PlanoCartesiano/NascimentoMundo" to="." method="_on_nascimento_mundo_body_entered"]

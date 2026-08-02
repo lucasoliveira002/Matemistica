@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cxkitvk15150t" path="res://scrips/ui/trocar_fase.gd" id="1_5asxf"]
 [ext_resource type="Script" uid="uid://bq32swl18ld0e" path="res://scrips/crystal.gd" id="1_lpkt1"]
 [ext_resource type="Texture2D" uid="uid://b6hbjvwb3f1bc" path="res://sprites/itens/mate-crystals/numeros.png" id="2_5asxf"]
+[ext_resource type="AudioStream" uid="uid://d1sdhedwgstkq" path="res://sounds/efx/level_complete.mp3" id="4_5asxf"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6n50c"]
 animations = [{
@@ -63,6 +64,9 @@ collision_mask = 2
 position = Vector2(-3, 31)
 shape = SubResource("RectangleShape2D_xdtwr")
 debug_color = Color(0, 0.6440118, 0.29513118, 0.41960785)
+
+[node name="CollectSFX" type="AudioStreamPlayer2D" parent="." unique_id=827053041]
+stream = ExtResource("4_5asxf")
 
 [connection signal="body_entered" from="Crystal" to="Crystal" method="_on_body_entered"]
 [connection signal="screen_entered" from="Crystal/VisibleOnScreenNotifier2D" to="Crystal" method="_on_visible_on_screen_notifier_2d_screen_entered"]

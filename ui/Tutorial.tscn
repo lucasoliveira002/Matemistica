@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dao8h5vrfjbke"]
+
+[ext_resource type="Script" uid="uid://c17l8t281vhu5" path="res://scrips/ui/tutorial.gd" id="1_p740l"]
+[ext_resource type="Texture2D" uid="uid://bqyxoobdvfg2" path="res://sprites/recursos/star.png" id="1_pn81w"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="3_ms5wq"]
+
+[node name="Tutorial" type="CanvasLayer" unique_id=1578103798]
+layer = 10
+script = ExtResource("1_p740l")
+
+[node name="PainelTutorial" type="Control" parent="." unique_id=1489398881]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="IconeEstrela" type="TextureRect" parent="PainelTutorial" unique_id=514691930]
+layout_mode = 1
+offset_left = -191.99998
+offset_top = 5.0
+offset_right = 320.0
+offset_bottom = 517.0
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("1_pn81w")
+stretch_mode = 5
+
+[node name="TextoPosicao" type="Label" parent="PainelTutorial" unique_id=1873724633]
+layout_mode = 0
+offset_left = -165.0
+offset_top = 10.0
+offset_right = -125.0
+offset_bottom = 33.0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_ms5wq")
+text = "X, Y"
+
+[node name="TextoPulo" type="Label" parent="PainelTutorial" unique_id=23384955]
+layout_mode = 0
+offset_left = -168.0
+offset_top = 60.0
+offset_right = 306.0
+offset_bottom = 83.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_ms5wq")
+theme_override_font_sizes/font_size = 11
+text = "Pressione as teclas \"ESPAÇO\", \"W\" ou setinha cima para pular"

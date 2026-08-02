@@ -8,6 +8,11 @@ extends Area2D
 @export var plano_cartesiano: Node2D
 @export var fase: Node2D
 
+@export var tutorial: CanvasLayer
+@onready var texto_pulo = tutorial.get_node("PainelTutorial/TextoPulo")
+@onready var texto_posicao = tutorial.get_node("PainelTutorial/TextoPosicao")
+@onready var icone_estrela = tutorial.get_node("PainelTutorial/IconeEstrela")
+
 @export var posicoes := [
 	Vector2(6,1),
 	Vector2(-4,2),
@@ -35,7 +40,10 @@ func _ready():
 	atualizar_posicao()
 	connect("body_entered",_on_body_entered)
 	esconder_caminhos()
-
+	
+	if tutorial:
+		tutorial.visible = false
+		
 	if cauda:
 		cauda.clear_points()
 		cauda.default_color = Color(1,1,1,0.8)
@@ -58,7 +66,20 @@ func _process(_delta):
 
 	atualizar_cauda()
 
-
+func _input(event):
+	if tutorial and tutorial.visible:
+		if event.is_action_pressed("jump"):
+			if texto_pulo and texto_pulo.visible:
+				var tween = create_tween()
+				tween.tween_property(
+					texto_pulo,
+					"modulate:a",
+					0.0,
+					0.5
+				)
+				await tween.finished
+				texto_pulo.visible = false
+			
 func atualizar_cauda():
 
 	if cauda == null:
@@ -74,19 +95,21 @@ func atualizar_cauda():
 	for ponto in pontos_cauda:
 		cauda.add_point(ponto)
 
+func atualizar_texto_posicao():
+	if texto_posicao == null:
+		return
+	var pos = posicoes[indice]
+	texto_posicao.text = "(" + str(int(pos.x)) + ", " + str(int(pos.y)) + ")"
 
 func atualizar_posicao():
-
 	var pos = posicoes[indice]
-
 	position = Vector2(
 		pos.x * distancia,
 		-pos.y * distancia
 	)
-
 	pos_base = position
-
-
+	atualizar_texto_posicao()
+	
 func _on_body_entered(body):
 
 	print("ENCOSTOU:",body.name)
@@ -105,6 +128,20 @@ func coletar():
 	ativa = false
 
 	print("COLETOU ESTRELA ",indice+1)
+
+	# 👉 PRIMEIRA COLETA = MOSTRA TUTORIAL COMPLETO
+	if indice == 0 and tutorial:
+
+		tutorial.visible = true
+
+		if texto_pulo:
+			texto_pulo.visible = true
+
+		if texto_posicao:
+			texto_posicao.visible = true
+
+		if icone_estrela:
+			icone_estrela.visible = true
 
 	var tween = create_tween()
 
@@ -131,6 +168,7 @@ func coletar():
 		await iniciar_final()
 		return
 
+	atualizar_texto_posicao()
 
 	atualizar_caminho()
 
@@ -191,7 +229,6 @@ func iniciar_final():
 
 
 func chacoalhar():
-
 	for i in range(60):
 
 		var intensidade = lerpf(8,20,i/60.0)
@@ -203,12 +240,13 @@ func chacoalhar():
 
 		await get_tree().create_timer(0.03).timeout
 
-
 	position = pos_base
-
 	await piscar_tela()
-
 	print("MUNDO DESPERTANDO")
+	if tutorial:
+		tutorial.visible = false
+	if get_parent().has_method("finalizar_arena"):
+		get_parent().finalizar_arena()
 
 	sair_de_cena()
 
@@ -286,6 +324,8 @@ func mover_para_coordenada():
 
 	var pos = posicoes[indice]
 
+	atualizar_texto_posicao()
+
 	var destino = Vector2(
 		clamp(pos.x,-7,7)*distancia,
 		-pos.y*distancia
@@ -307,7 +347,6 @@ func mover_para_coordenada():
 
 	pos_base = destino
 	movendo = false
-
 
 func piscar_tela():
 

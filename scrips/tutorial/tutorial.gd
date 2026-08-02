@@ -111,16 +111,15 @@ func criar_paredes():
 
 
 func finalizar_arena():
-
 	print("ARENA FINALIZADA")
 
-
-	# remove somente parede direita
-
+	# =====================
+	# REMOVER PAREDE DIREITA COM FADE
+	# =====================
 	if parede_direita:
-
 		var tween = create_tween()
 
+		# fade visual
 		tween.tween_property(
 			parede_direita,
 			"modulate:a",
@@ -132,13 +131,12 @@ func finalizar_arena():
 
 		parede_direita.queue_free()
 
-
-	# libera câmera
-
+	# =====================
+	# LIBERAR CÂMERA
+	# =====================
 	var camera = $Player/Camera2D
 
-	camera.limit_left = -500
-	camera.limit_right = 100000
-
+	camera.limit_left = -99999
+	camera.limit_right = 99999
 
 	print("CAMERA LIBERADA")
