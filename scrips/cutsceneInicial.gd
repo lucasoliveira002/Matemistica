@@ -10,7 +10,7 @@ func _ready():
 
 func _on_video_finished():
 	# Muda para a cena do seu nível
-	get_tree().change_scene_to_file("res://scene/lobby.tscn")
+	get_tree().change_scene_to_file("res://scene/tutorial.tscn")
 
 func _input(event):
 	# Opcional: Pular a cutscene ao apertar 'Espaço' ou 'Esc'

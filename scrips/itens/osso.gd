@@ -28,7 +28,7 @@ func _on_body_entered(body: Node2D) -> void:
 	som.play()
 	som.finished.connect(som.queue_free)
 	
-	var popup_scene = preload("res://popup/itens/popup_info_osso.tscn")
+	var popup_scene = preload("res://popup/itens/popup_certificado.tscn")
 	var popup = popup_scene.instantiate()
 
 	get_tree().root.add_child(popup)

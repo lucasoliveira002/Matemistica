@@ -20,7 +20,7 @@ script = ExtResource("1_slrgp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=395562783]
 position = Vector2(1, 0)
-scale = Vector2(0.0085170455, 0.0069549675)
+scale = Vector2(0.07, 0.07)
 texture = ExtResource("2_slrgp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=873969948]

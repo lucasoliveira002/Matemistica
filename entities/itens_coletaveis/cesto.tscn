@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c2tlf54rgjmjr"]
 
 [ext_resource type="Script" uid="uid://dyhwxahay4sk7" path="res://scrips/itens/cesto.gd" id="1_1ehoo"]
-[ext_resource type="Texture2D" uid="uid://c38fbd4gcb287" path="res://sprites/itens/cesto.jpg" id="2_1ehoo"]
+[ext_resource type="Texture2D" uid="uid://bqns66hnefu70" path="res://sprites/itens/cesto.png" id="2_1ehoo"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7x4wx"]
 
@@ -19,8 +19,8 @@ collision_mask = 2
 script = ExtResource("1_1ehoo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=395562783]
-position = Vector2(-2.3841858e-07, 2.3841858e-07)
-scale = Vector2(0.037635382, 0.035830323)
+position = Vector2(1, -1)
+scale = Vector2(0.07, 0.07)
 texture = ExtResource("2_1ehoo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=873969948]

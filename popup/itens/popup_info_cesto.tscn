@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bkf6ui6ljhk1r"]
 
 [ext_resource type="Script" uid="uid://dud2qjw5frh16" path="res://scrips/popup_info.gd" id="1_r3ysb"]
-[ext_resource type="Texture2D" uid="uid://c38fbd4gcb287" path="res://sprites/itens/cesto.jpg" id="2_r3ysb"]
+[ext_resource type="Texture2D" uid="uid://bqns66hnefu70" path="res://sprites/itens/cesto.png" id="2_r3ysb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_y4h1e"]
 

@@ -1,7 +1,14 @@
 extends Node2D
 
-@export var proxima_fase: PackedScene
+@export var textura_custom: Texture2D
+
+@onready var sprite := $Crystal/AnimatedSprite2D
 
 func _ready():
-	add_to_group("level")
-	print("PROXIMA FASE DEBUG:", proxima_fase)
+	if textura_custom:
+		var frames = SpriteFrames.new()
+		frames.add_animation("idle")
+		frames.add_frame("idle", textura_custom)
+		
+		sprite.sprite_frames = frames
+		sprite.play("idle")

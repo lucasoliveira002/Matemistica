@@ -28,6 +28,7 @@
 [ext_resource type="AudioStream" uid="uid://beq7kj11oi6jb" path="res://sounds/musics/geometria_music.mp3" id="23_s1gx7"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="26_wuawo"]
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="27_tfiae"]
+[ext_resource type="Texture2D" uid="uid://bdv5e5h0d7ek0" path="res://sprites/itens/mate-crystals/multiplicacao.png" id="29_8rppc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q2aov"]
 texture = ExtResource("2_n18p2")
@@ -738,5 +739,6 @@ script = ExtResource("27_tfiae")
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("26_wuawo")]
 position = Vector2(1551, 99)
+textura_custom = ExtResource("29_8rppc")
 
 [editable path="LevelEnd"]

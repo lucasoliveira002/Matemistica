@@ -35,6 +35,7 @@
 [ext_resource type="AudioStream" uid="uid://dyvdisi4rjfml" path="res://sounds/musics/subtracao_music2.mp3" id="32_k86o3"]
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="34_icwjv"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="34_jwldu"]
+[ext_resource type="Texture2D" uid="uid://cj145umfrsvoe" path="res://sprites/itens/mate-crystals/subtracao.png" id="36_dsfhj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u8hka"]
 texture = ExtResource("1_ebdg3")
@@ -717,3 +718,4 @@ script = ExtResource("34_icwjv")
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("34_jwldu")]
 position = Vector2(3266, -70)
+textura_custom = ExtResource("36_dsfhj")

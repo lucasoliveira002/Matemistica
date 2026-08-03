@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://udcie3m7eahe"]
+
+[ext_resource type="Script" uid="uid://cyl5fvlcdoqkc" path="res://scrips/itens/popup_certificado.gd" id="1_0ykem"]
+[ext_resource type="Texture2D" uid="uid://c5g67h8ra4qbx" path="res://sprites/itens/certificado.png" id="2_0ykem"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_y4h1e"]
+
+[node name="PopupInfo" type="CanvasLayer" unique_id=1239068929]
+process_mode = 3
+script = ExtResource("1_0ykem")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1106476974]
+offset_left = 51.0
+offset_top = 27.0
+offset_right = 421.0
+offset_bottom = 240.0
+color = Color(0.14, 0.14, 0.14, 0.7607843)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=1403075725]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 16.0
+offset_right = 729.0
+offset_bottom = 117.0
+scale = Vector2(0.5, 0.5)
+text = "Parabéns!! Você adquiriu o Certificado de Treino, ele te permite a explorar as
+ terras de Matemística, a aventura acaba de começar"
+label_settings = SubResource("LabelSettings_y4h1e")
+
+[node name="Entendido" type="Button" parent="ColorRect" unique_id=2033929387]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 124.0
+offset_right = 290.0
+offset_bottom = 155.0
+text = "Avançar"
+
+[node name="Certificado" type="Sprite2D" parent="ColorRect" unique_id=1829448972]
+position = Vector2(101.00001, 154)
+rotation = -0.24763608
+scale = Vector2(0.61937386, 0.68567383)
+texture = ExtResource("2_0ykem")
+
+[connection signal="pressed" from="ColorRect/Entendido" to="." method="_on_entendido_pressed"]

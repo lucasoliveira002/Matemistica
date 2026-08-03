@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c38fbd4gcb287"
-path="res://.godot/imported/cesto.jpg-0d34582f68c82a7cffac388ab2a18020.ctex"
+uid="uid://bsus8ek6kj5di"
+path="res://.godot/imported/foreground-2.png-fd9ae22f811f2667d1b921785a0e0fe3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/itens/cesto.jpg"
-dest_files=["res://.godot/imported/cesto.jpg-0d34582f68c82a7cffac388ab2a18020.ctex"]
+source_file="res://sprites/under_water/layers/foreground-2.png"
+dest_files=["res://.godot/imported/foreground-2.png-fd9ae22f811f2667d1b921785a0e0fe3.ctex"]
 
 [params]
 

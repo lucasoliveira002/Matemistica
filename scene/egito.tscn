@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://brp0an4l64hoy" path="res://entities/inimigos/panela.tscn" id="14_y1j25"]
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="17_2apjf"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="18_d1kke"]
+[ext_resource type="Texture2D" uid="uid://duptipcg7s2w1" path="res://sprites/itens/mate-crystals/divisao.png" id="20_a2awv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u0s80"]
 texture = ExtResource("1_0qfxq")
@@ -225,3 +226,4 @@ position = Vector2(1675, 164)
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("18_d1kke")]
 position = Vector2(2341, 170)
+textura_custom = ExtResource("20_a2awv")
