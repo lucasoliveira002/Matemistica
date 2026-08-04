@@ -521,6 +521,8 @@ func swim_state():
 	if is_dashing_water:
 		return
 
+	anim.flip_h = false
+
 	var dir = Vector2(
 		Input.get_axis("left", "right"),
 		Input.get_axis("up", "down")
