@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-enum PlayerState { idle, walk, jump, fall, dead }
+enum PlayerState { idle, walk, jump, fall, swim, dead }
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var reload_timer: Timer = $ReloadTimer
@@ -44,6 +44,11 @@ var original_zoom: Vector2
 
 var final_da_fase := false
 
+#variaveis para a agua
+var in_water := false
+var is_dashing_water := false
+var water_last_rotation := 0.0
+
 func _ready() -> void:
 	Globals.score_at_start = Globals.score
 	
@@ -67,6 +72,7 @@ func _physics_process(delta: float) -> void:
 			is_bouncing = false
 		
 		return
+
 	if status == PlayerState.dead:
 		velocity += get_gravity() * delta
 		move_and_slide()
@@ -75,6 +81,7 @@ func _physics_process(delta: float) -> void:
 		death_triggered = true
 
 		return
+
 	coyote_timer -= delta
 	jump_buffer_timer -= delta
 	
@@ -88,6 +95,12 @@ func _physics_process(delta: float) -> void:
 	
 	if Debug.enabled:
 		$Camera2D.enabled = false
+		return
+
+	# 🌊 PRIORIDADE: ÁGUA
+	if status == PlayerState.swim:
+		swim_state()
+		move_and_slide()
 		return
 	
 	if is_on_floor():
@@ -108,8 +121,8 @@ func _physics_process(delta: float) -> void:
 		PlayerState.walk: walk_state()
 		PlayerState.jump: jump_state()
 		PlayerState.fall: fall_state() 
-		PlayerState.dead: dead_state() 
-			
+		PlayerState.dead: dead_state()
+
 	apply_movement(delta)
 	move_and_slide()
 
@@ -217,6 +230,10 @@ func go_to_dead_state():
 	await get_tree().create_timer(1.4).timeout
 	get_tree().reload_current_scene()
 
+#AGUA TBM
+func go_to_swim_state():
+	status = PlayerState.swim
+	
 func update_ui():
 	if label_power:
 		label_power.text = str(power)
@@ -241,13 +258,21 @@ func rebound(direction: Vector2):
 	if knock_sfx:
 		knock_sfx.stop()
 		knock_sfx.play()
+		
 func _on_hitbox_area_entered(area: Area2D) -> void:
-	if status == PlayerState.dead: return
+	if status == PlayerState.dead:
+		return
 	
 	if area.collision_layer == 4 or area.is_in_group("inimigo"):
 		var target = area.get_parent()
+		
 		if "enemy_power" in target:
-			
+
+			if is_dashing_water:
+				if target.has_method("go_to_dead_state"):
+					target.go_to_dead_state()
+				return
+
 			var is_above = global_position.y < (target.global_position.y - 2)
 
 			if is_above:
@@ -479,3 +504,74 @@ func iniciar_final_de_fase():
 	final_da_fase = true
 	velocity.x = SPEED
 	anim.play("walk")
+
+#AGUA
+func _on_water_area_body_entered(body):
+	if body == self:
+		in_water = true
+		go_to_swim_state()
+		
+func _on_water_area_body_exited(body):
+	if body == self:
+		in_water = false
+		rotation = 0
+		go_to_fall_state()
+
+func swim_state():
+	if is_dashing_water:
+		return
+
+	var dir = Vector2(
+		Input.get_axis("left", "right"),
+		Input.get_axis("up", "down")
+	)
+
+	var swim_speed = 110.0
+
+	# DASH
+	if Input.is_action_just_pressed("jump"):
+		do_water_dash()
+		return
+
+	# MOVIMENTO
+	if dir != Vector2.ZERO:
+		dir = dir.normalized()
+		velocity = dir * swim_speed
+		
+		water_last_rotation = dir.angle()
+		
+		rotation = lerp_angle(rotation, water_last_rotation, 0.2)
+		
+		anim.play("water_swim")
+
+	else:
+		# idle flutuando
+		velocity = Vector2.ZERO
+		velocity.y = sin(Time.get_ticks_msec() * 0.005) * 15
+		
+		# mantém a direção que estava nadando
+		rotation = lerp_angle(rotation, water_last_rotation, 0.1)
+		
+		anim.play("water_idle")
+		
+func do_water_dash():
+	is_dashing_water = true
+	
+	var dir = Vector2(
+		Input.get_axis("left", "right"),
+		Input.get_axis("up", "down")
+	)
+
+	if dir == Vector2.ZERO:
+		dir = Vector2.RIGHT if not anim.flip_h else Vector2.LEFT
+
+	dir = dir.normalized()
+
+	velocity = dir * 280.0
+	
+	anim.play("water_dash")
+	rotation = dir.angle()
+
+	await get_tree().create_timer(0.2).timeout
+	
+	is_dashing_water = false

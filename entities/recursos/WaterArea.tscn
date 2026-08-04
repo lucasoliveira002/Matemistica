@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dbxl1wswhk63i"]
+
+[ext_resource type="Script" uid="uid://b6f0246dk2vp7" path="res://scrips/recursos/water_area.gd" id="1_lu056"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cg8fl"]
+size = Vector2(271, 285)
+
+[node name="WaterArea" type="Area2D" unique_id=82249939 groups=["water"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_lu056")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=372290137]
+position = Vector2(125.5, 132.5)
+shape = SubResource("RectangleShape2D_cg8fl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=962274401]
+offset_left = -11.0
+offset_top = -10.0
+offset_right = 260.0
+offset_bottom = 272.0
+color = Color(0.1368, 0.50502, 0.57, 0.23529412)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

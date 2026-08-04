@@ -32,6 +32,10 @@
 [ext_resource type="AudioStream" uid="uid://jcnbmcen4uil" path="res://sounds/efx/knockback.wav" id="26_evlff"]
 [ext_resource type="Texture2D" uid="uid://de1fefsr0j585" path="res://sprites/recursos/escudo/escudo.png" id="27_7db53"]
 [ext_resource type="AudioStream" uid="uid://dtsj3vfr0dyig" path="res://sounds/efx/freesound_community-shield-guard-6963.mp3" id="27_plaij"]
+[ext_resource type="Texture2D" uid="uid://ms4b8l7b7hur" path="res://sprites/Gaivota/water/swim/quadro0002.png" id="27_y10x8"]
+[ext_resource type="Texture2D" uid="uid://cw2v1i361qe6p" path="res://sprites/Gaivota/water/idle_water.png" id="28_1sc42"]
+[ext_resource type="Texture2D" uid="uid://cevj844iq8agy" path="res://sprites/Gaivota/water/swim/quadro0000.png" id="29_0t50q"]
+[ext_resource type="Texture2D" uid="uid://cjwob3b3e4b17" path="res://sprites/Gaivota/water/swim/quadro0001.png" id="30_5qcl2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u3f3p"]
 radius = 8.0
@@ -204,6 +208,36 @@ animations = [{
 "loop": true,
 "name": &"walk",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_y10x8")
+}],
+"loop": true,
+"name": &"water_dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_1sc42")
+}],
+"loop": true,
+"name": &"water_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_0t50q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_5qcl2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_y10x8")
+}],
+"loop": true,
+"name": &"water_swim",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hj0ki"]
