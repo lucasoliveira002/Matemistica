@@ -11,6 +11,7 @@ collision_mask = 2
 script = ExtResource("1_lu056")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=372290137]
+visible = false
 position = Vector2(125.5, 132.5)
 shape = SubResource("RectangleShape2D_cg8fl")
 
@@ -19,7 +20,7 @@ offset_left = -11.0
 offset_top = -10.0
 offset_right = 260.0
 offset_bottom = 272.0
-color = Color(0.1368, 0.50502, 0.57, 0.23529412)
+color = Color(0.13725491, 0.5058824, 0.7019608, 0.28235295)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

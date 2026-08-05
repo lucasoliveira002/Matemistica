@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bpxodxgi34hcc"]
+
+[ext_resource type="Script" uid="uid://cpky602mooekn" path="res://scrips/ambient_entities/peixe.gd" id="1_hr5s5"]
+[ext_resource type="Texture2D" uid="uid://bfgm1qf78k2t4" path="res://sprites/under_water/agua/cw_free_fish_00001_.png" id="2_fx68n"]
+[ext_resource type="Shader" uid="uid://dwa1wy1cr4jxc" path="res://entities/ambient/peixe.gdshader" id="2_gsne4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dkx5s"]
+shader = ExtResource("2_gsne4")
+shader_parameter/tempo = 0.0
+shader_parameter/intensidade = 0.02
+shader_parameter/velocidade = 6.0
+
+[node name="Peixe" type="CharacterBody2D" unique_id=931656419]
+script = ExtResource("1_hr5s5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1837205536]
+material = SubResource("ShaderMaterial_dkx5s")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_fx68n")
+
+[node name="WallDetector" type="RayCast2D" parent="." unique_id=382466469]
+target_position = Vector2(-36, 0)

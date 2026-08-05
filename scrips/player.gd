@@ -531,7 +531,7 @@ func swim_state():
 	var swim_speed = 110.0
 
 	# DASH
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed("water_dash"):
 		do_water_dash()
 		return
 
