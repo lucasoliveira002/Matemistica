@@ -1194,8 +1194,7 @@ script = ExtResource("17_vbtqe")
 [node name="Hud" parent="." unique_id=1357757668 instance=ExtResource("30_ruusg")]
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("33_pmvst")]
-visible = false
-position = Vector2(1449, -162)
+position = Vector2(2394, 72)
 textura_custom = ExtResource("34_0tuco")
 
 [node name="LevelIntro" parent="." unique_id=1471852049 instance=ExtResource("35_d6u63")]

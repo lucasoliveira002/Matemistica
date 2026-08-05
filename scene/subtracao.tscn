@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://bfsiyq1fte2r8" path="res://sprites/fases/subtracao/1 Tiles/Tileset.png" id="1_ebdg3"]
 [ext_resource type="Texture2D" uid="uid://d0s23o7gan04" path="res://sprites/fases/subtracao/3 Objects/Stones/5.png" id="1_t8s7i"]
 [ext_resource type="Texture2D" uid="uid://c8kpjn3q5n3sy" path="res://sprites/fases/subtracao/3 Objects/Trees/1.png" id="2_1dfgx"]
+[ext_resource type="PackedScene" uid="uid://b7k0mlwgkusjf" path="res://scene/agua.tscn" id="2_dsfhj"]
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="2_hpnsy"]
 [ext_resource type="PackedScene" uid="uid://bx4mmc6n3moy3" path="res://ui/hud.tscn" id="2_k86o3"]
-[ext_resource type="PackedScene" uid="uid://dcuna5xm0bv2i" path="res://scene/egito.tscn" id="2_pjyeo"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="3_hpnsy"]
 [ext_resource type="Texture2D" uid="uid://dj8uc4lg5qdle" path="res://sprites/fases/subtracao/3 Objects/Trees/2.png" id="3_qrywr"]
 [ext_resource type="Texture2D" uid="uid://brer5gpr7g10c" path="res://sprites/fases/subtracao/3 Objects/Trees/3.png" id="4_logi7"]
@@ -513,7 +513,7 @@ sources/13 = SubResource("TileSetAtlasSource_un2gm")
 
 [node name="Subtracao" type="Node2D" unique_id=1966334828]
 script = ExtResource("1_34lcg")
-proxima_fase = ExtResource("2_pjyeo")
+proxima_fase = ExtResource("2_dsfhj")
 
 [node name="Hud" parent="." unique_id=1357757668 instance=ExtResource("2_k86o3")]
 

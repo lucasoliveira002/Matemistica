@@ -21,16 +21,56 @@
 [ext_resource type="PackedScene" uid="uid://cxin2fbnfde3c" path="res://scene/coin.tscn" id="10_kfgky"]
 [ext_resource type="PackedScene" uid="uid://b464buq038udn" path="res://entities/inimigos/urubu.tscn" id="11_dfdqj"]
 [ext_resource type="PackedScene" uid="uid://lwtgqnhcjd7y" path="res://entities/plataformas/spike.tscn" id="12_jl635"]
+[ext_resource type="Texture2D" uid="uid://bf413123ni1x2" path="res://sprites/cachoeiras/1/Sprite-0001.png" id="12_kap46"]
+[ext_resource type="Texture2D" uid="uid://cynkvluiengqn" path="res://sprites/cachoeiras/1/Sprite-0002.png" id="13_cijmq"]
+[ext_resource type="Texture2D" uid="uid://bauiyi801t3xh" path="res://sprites/cachoeiras/1/Sprite-0003.png" id="14_kma4w"]
 [ext_resource type="PackedScene" uid="uid://cokfio3votsbl" path="res://entities/npc/macaco.tscn" id="15_lr1ut"]
+[ext_resource type="Texture2D" uid="uid://1vtp06olmext" path="res://sprites/cachoeiras/1/Sprite-0004.png" id="15_mnmh3"]
 [ext_resource type="AudioStream" uid="uid://7ydfi7pofeus" path="res://sounds/musics/numeros_music.mp3" id="16_0y220"]
+[ext_resource type="Texture2D" uid="uid://bqcb414y2v0da" path="res://sprites/cachoeiras/1/Sprite-0005.png" id="16_gp2ey"]
 [ext_resource type="Resource" uid="uid://cr1b6iux0y738" path="res://data/perguntas/pergunta01.tres" id="16_jl635"]
+[ext_resource type="Texture2D" uid="uid://lal2r5ba78km" path="res://sprites/cachoeiras/1/Sprite-0006.png" id="17_2dqub"]
 [ext_resource type="Resource" uid="uid://cicyoicq3dc0f" path="res://data/perguntas/pergunta02.tres" id="17_fihei"]
 [ext_resource type="Resource" uid="uid://d11w8wafhrx0b" path="res://data/perguntas/pergunta03.tres" id="18_kqyfr"]
+[ext_resource type="Texture2D" uid="uid://b3diqny2cm5tm" path="res://sprites/cachoeiras/1/Sprite-0007.png" id="18_rs8oi"]
 [ext_resource type="PackedScene" uid="uid://cc5y2clwtmfax" path="res://entities/recursos/ShieldBox.tscn" id="19_b50yn"]
+[ext_resource type="Texture2D" uid="uid://bygb438xpuk1g" path="res://sprites/cachoeiras/1/Sprite-0008.png" id="19_vqkgg"]
 [ext_resource type="Texture2D" uid="uid://dkaep3hfcrj6a" path="res://sprites/fases/arvore.png" id="20_wq1m7"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="29_qb83x"]
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="29_qjhxy"]
 [ext_resource type="PackedScene" uid="uid://5y6vw1msnsc8" path="res://scene/game.tscn" id="30_41wuw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mikvl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_kap46")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_cijmq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_kma4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_mnmh3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_gp2ey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2dqub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_rs8oi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_vqkgg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 11.0
+}]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b50yn"]
 texture = ExtResource("2_lbm26")
@@ -189,6 +229,13 @@ visible = false
 fase_nome = "Calculus Pedra"
 fase_tema = "Números"
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2017381544]
+position = Vector2(3412.125, 190.74998)
+scale = Vector2(1.9947906, 3.0520833)
+sprite_frames = SubResource("SpriteFrames_mikvl")
+autoplay = "default"
+frame_progress = 0.59637064
+
 [node name="Decoracao" type="Node2D" parent="." unique_id=312581231]
 
 [node name="Arvore" type="Sprite2D" parent="Decoracao" unique_id=1823914679]
@@ -218,6 +265,71 @@ texture = ExtResource("20_wq1m7")
 
 [node name="Arvore6" type="Sprite2D" parent="Decoracao" unique_id=1616623555]
 position = Vector2(533, 104)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore7" type="Sprite2D" parent="Decoracao" unique_id=1005844145]
+position = Vector2(606, 103)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore8" type="Sprite2D" parent="Decoracao" unique_id=368207181]
+position = Vector2(704, 121)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore9" type="Sprite2D" parent="Decoracao" unique_id=2069472041]
+position = Vector2(932, 44)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore10" type="Sprite2D" parent="Decoracao" unique_id=418449161]
+position = Vector2(854.99994, 150)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore11" type="Sprite2D" parent="Decoracao" unique_id=147261604]
+position = Vector2(1142, 73)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore12" type="Sprite2D" parent="Decoracao" unique_id=1756237212]
+position = Vector2(1224, 107)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore15" type="Sprite2D" parent="Decoracao" unique_id=2083235786]
+position = Vector2(1422, 120)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore13" type="Sprite2D" parent="Decoracao" unique_id=1357345187]
+position = Vector2(1256, 100)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore14" type="Sprite2D" parent="Decoracao" unique_id=1032002296]
+position = Vector2(1341.9999, 103)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore16" type="Sprite2D" parent="Decoracao" unique_id=390633282]
+position = Vector2(1615.9999, 104)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore17" type="Sprite2D" parent="Decoracao" unique_id=2121281926]
+position = Vector2(1552, 115)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore19" type="Sprite2D" parent="Decoracao" unique_id=117630008]
+position = Vector2(1880, 57)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("20_wq1m7")
+
+[node name="Arvore18" type="Sprite2D" parent="Decoracao" unique_id=22773776]
+position = Vector2(1724, 67)
 scale = Vector2(0.07, 0.07)
 texture = ExtResource("20_wq1m7")
 
@@ -371,6 +483,5 @@ position = Vector2(2208, 52)
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("29_qb83x")]
 position = Vector2(5089, 124)
-proxima_fase = ExtResource("30_41wuw")
 
 [editable path="LevelEnd"]
