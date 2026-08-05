@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dfoxq2m1pttjy"]
+
+[ext_resource type="Script" uid="uid://3hxvh300qqjg" path="res://scrips/recursos/splash.gd" id="1_ggcm6"]
+[ext_resource type="AudioStream" uid="uid://bm0m7x4wh3k0y" path="res://sounds/efx/splash/fraco.wav" id="2_gouh7"]
+[ext_resource type="Texture2D" uid="uid://72pea8xlwky6" path="res://sprites/under_water/splash.png" id="2_qo2uu"]
+[ext_resource type="AudioStream" uid="uid://c0p2x60kmqmtq" path="res://sounds/efx/splash/forte.wav" id="3_pgvhw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gouh7"]
+atlas = ExtResource("2_qo2uu")
+region = Rect2(0, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgvhw"]
+atlas = ExtResource("2_qo2uu")
+region = Rect2(62, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgwig"]
+atlas = ExtResource("2_qo2uu")
+region = Rect2(124, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32ud7"]
+atlas = ExtResource("2_qo2uu")
+region = Rect2(186, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w6nk"]
+atlas = ExtResource("2_qo2uu")
+region = Rect2(0, 33, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scqkm"]
+atlas = ExtResource("2_qo2uu")
+region = Rect2(62, 33, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7d7r"]
+atlas = ExtResource("2_qo2uu")
+region = Rect2(124, 33, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xj75"]
+atlas = ExtResource("2_qo2uu")
+region = Rect2(186, 33, 62, 33)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6xj75"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gouh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgvhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tgwig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32ud7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7w6nk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scqkm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7d7r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xj75")
+}],
+"loop": false,
+"name": &"splash",
+"speed": 12.0
+}]
+
+[node name="Splash" type="Node2D" unique_id=2089571705]
+script = ExtResource("1_ggcm6")
+som_fraco = ExtResource("2_gouh7")
+som_forte = ExtResource("3_pgvhw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=741010362]
+sprite_frames = SubResource("SpriteFrames_6xj75")
+animation = &"splash"
+frame = 7
+frame_progress = 1.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1835028582]
