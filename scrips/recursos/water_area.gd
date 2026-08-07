@@ -2,13 +2,17 @@ extends Area2D
 
 @export var splash_scene: PackedScene
 @export var velocidade_minima_splash := 100.0
-@export var altura_splash := 40.0
+@export var altura_splash := 50.0
 @export var cooldown_splash := 0.4
 
 var pode_criar_splash := true
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
+
+		var texto = get_tree().get_current_scene().get_node("res://entities/player.tscn")
+		if texto and texto.has_method("conectar_player"):
+			texto.conectar_player(body)
 
 		var velocidade = abs(body.velocity.y)
 

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://hekq5c1dap7n"]
+
+[ext_resource type="Script" uid="uid://df652mkw3om8u" path="res://scrips/recursos/correnteza.gd" id="1_7wgbq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mnjwx"]
+size = Vector2(36, 25)
+
+[node name="Correnteza" type="Area2D" unique_id=1462018067]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_7wgbq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=737157373]
+position = Vector2(8, 2.5)
+shape = SubResource("RectangleShape2D_mnjwx")
+debug_color = Color(0.7113897, 0.48549622, 0.017703068, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

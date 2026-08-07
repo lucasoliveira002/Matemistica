@@ -49,6 +49,8 @@ var in_water := false
 var is_dashing_water := false
 var water_last_rotation := 0.0
 
+signal deu_dash_na_agua
+
 func _ready() -> void:
 	Globals.score_at_start = Globals.score
 	
@@ -262,35 +264,56 @@ func rebound(direction: Vector2):
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if status == PlayerState.dead:
 		return
-	
+
 	if area.collision_layer == 4 or area.is_in_group("inimigo"):
 		var target = area.get_parent()
-		
+
 		if "enemy_power" in target:
 
+			# Water Dash
 			if is_dashing_water:
-				if target.has_method("go_to_dead_state"):
-					target.go_to_dead_state()
+
+				if self.power >= target.enemy_power:
+					absorb_power(target.enemy_power)
+
+					if target.has_method("go_to_dead_state"):
+						target.go_to_dead_state()
+				else:
+					var dir = (global_position - target.global_position).normalized()
+					rebound(dir)
+
 				return
 
+
+			# Colisão por cima
 			var is_above = global_position.y < (target.global_position.y - 2)
 
 			if is_above:
+
+				# Inimigos aquáticos não morrem ao cair em cima
+				if target.is_in_group("aquatic_enemy"):
+					return
+
 				if self.power >= target.enemy_power:
 					absorb_power(target.enemy_power)
 					bounce()
+
 					if target.has_method("go_to_dead_state"):
 						target.go_to_dead_state()
 				else:
 					velocity.y = -150
 					take_damage()
+
+
+			# Colisão lateral/baixo
 			else:
+
 				if target.enemy_power > self.power:
 					take_damage()
 				else:
 					var push_dir = (global_position - target.global_position).normalized()
 					rebound(push_dir)
-
+					
 func _on_lavacolisao_body_entered(body: Node2D) -> void:
 	if body.is_in_group("LethalArea"):
 		take_damage()
@@ -538,7 +561,7 @@ func swim_state():
 	# MOVIMENTO
 	if dir != Vector2.ZERO:
 		dir = dir.normalized()
-		velocity = dir * swim_speed
+		velocity = velocity.lerp(dir * swim_speed, 0.2)
 		
 		water_last_rotation = dir.angle()
 		
@@ -548,7 +571,7 @@ func swim_state():
 
 	else:
 		# idle flutuando
-		velocity = Vector2.ZERO
+		velocity = velocity.lerp(Vector2.ZERO, 0.1)
 		velocity.y = sin(Time.get_ticks_msec() * 0.005) * 15
 		
 		# mantém a direção que estava nadando
@@ -558,7 +581,8 @@ func swim_state():
 		
 func do_water_dash():
 	is_dashing_water = true
-	
+	emit_signal("deu_dash_na_agua")
+
 	var dir = Vector2(
 		Input.get_axis("left", "right"),
 		Input.get_axis("up", "down")
@@ -570,10 +594,13 @@ func do_water_dash():
 	dir = dir.normalized()
 
 	velocity = dir * 280.0
-	
+
 	anim.play("water_dash")
 	rotation = dir.angle()
 
 	await get_tree().create_timer(0.2).timeout
-	
+
 	is_dashing_water = false
+
+func aplicar_correnteza(direcao: Vector2, forca: float, delta: float):
+	velocity += direcao.normalized() * forca * delta

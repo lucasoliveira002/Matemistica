@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dxoqho8ykleao"]
+
+[ext_resource type="Script" uid="uid://db0aplbl4tend" path="res://scrips/inimigos/martelo.gd" id="1_ov50i"]
+[ext_resource type="Texture2D" uid="uid://dfkfkuc3fuofp" path="res://sprites/Free Shark Enemy Pack – Animated Pixel Art/spr_hammerhead_shark_move_strip9.png" id="2_lsmf4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vml50"]
+atlas = ExtResource("2_lsmf4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nf71p"]
+atlas = ExtResource("2_lsmf4")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymu8q"]
+atlas = ExtResource("2_lsmf4")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15a7c"]
+atlas = ExtResource("2_lsmf4")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgs24"]
+atlas = ExtResource("2_lsmf4")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1okbj"]
+atlas = ExtResource("2_lsmf4")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4fcv"]
+atlas = ExtResource("2_lsmf4")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grjp2"]
+atlas = ExtResource("2_lsmf4")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bekce"]
+atlas = ExtResource("2_lsmf4")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8qynq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vml50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nf71p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymu8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15a7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgs24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1okbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4fcv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grjp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bekce")
+}],
+"loop": true,
+"name": &"move",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pwo3m"]
+radius = 12.0
+height = 59.76257
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20sek"]
+size = Vector2(63, 28)
+
+[node name="Martelo" type="CharacterBody2D" unique_id=666273871]
+collision_layer = 4
+script = ExtResource("1_ov50i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=586551833]
+sprite_frames = SubResource("SpriteFrames_8qynq")
+animation = &"move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=96453491]
+position = Vector2(0, 2.0000002)
+rotation = -1.5798442
+shape = SubResource("CapsuleShape2D_pwo3m")
+
+[node name="Detector" type="RayCast2D" parent="." unique_id=1712809228]
+target_position = Vector2(107, 0)
+collision_mask = 3
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=244656668]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1412634726]
+position = Vector2(1.5, 2)
+shape = SubResource("RectangleShape2D_20sek")
+debug_color = Color(0.9998477, 0, 0.114685886, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=260989845]
+offset_left = -19.0
+offset_top = -33.0
+offset_right = 21.0
+offset_bottom = -10.0
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hit_box_body_entered"]
