@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw2co4bnhu3tp"
-path="res://.godot/imported/multiplicacao.png-ff75296be91309dad9cd633fa3821064.ctex"
+uid="uid://dwl2lwvyyc83s"
+path="res://.godot/imported/ui_sound.png-4430d53e9ed163ffd2cdb3570585dbc0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imagens/multiplicacao.png"
-dest_files=["res://.godot/imported/multiplicacao.png-ff75296be91309dad9cd633fa3821064.ctex"]
+source_file="res://imagens/ui_sound.png"
+dest_files=["res://.godot/imported/ui_sound.png-4430d53e9ed163ffd2cdb3570585dbc0.ctex"]
 
 [params]
 

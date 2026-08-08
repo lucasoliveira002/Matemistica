@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://km44kdjjjxsg"
-path="res://.godot/imported/adição.jpg-fbe947d861c9b5af18e2ba28d4d9b1d2.ctex"
+uid="uid://2hwmkqkvv7y1"
+path="res://.godot/imported/sound_test.png-f4b1ef2ad89dfb1451f9f3b1e5df8fda.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imagens/adição.jpg"
-dest_files=["res://.godot/imported/adição.jpg-fbe947d861c9b5af18e2ba28d4d9b1d2.ctex"]
+source_file="res://imagens/sound_test.png"
+dest_files=["res://.godot/imported/sound_test.png-f4b1ef2ad89dfb1451f9f3b1e5df8fda.ctex"]
 
 [params]
 

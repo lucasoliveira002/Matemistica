@@ -45,6 +45,21 @@ func desbloquear_fase(nome_fase: String):
 		fases_desbloqueadas.append(nome_fase)
 		print("Desbloqueou:", nome_fase)
 
+func liberar_todas_as_fases():
+	var todas_as_fases := [
+		"numeros",
+		"soma",
+		"subtracao",
+		"divisao",
+		"geometria"
+	]
+
+	for fase in todas_as_fases:
+		if not fases_desbloqueadas.has(fase):
+			fases_desbloqueadas.append(fase)
+
+	print("Todas as fases foram desbloqueadas!")
+
 func morrer_na_fase():
 	score = score_at_start
 	coins = 0

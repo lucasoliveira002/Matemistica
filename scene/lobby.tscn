@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://jrqy2gmrt685" path="res://imagens/4.png" id="18_7ce23"]
 [ext_resource type="Texture2D" uid="uid://cycd7vf403m30" path="res://imagens/5.png" id="19_0aarr"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="20_brrn3"]
+[ext_resource type="PackedScene" uid="uid://rg5ombmmdepf" path="res://entities/portais/sound_test.tscn" id="21_0aarr"]
 [ext_resource type="PackedScene" uid="uid://1eav5qevfr2i" path="res://entities/portais/portal_subtracao.tscn" id="21_7ce23"]
 [ext_resource type="PackedScene" uid="uid://d1f5jqnjwbwmf" path="res://entities/portais/portal_negativo.tscn" id="22_rd1gc"]
 [ext_resource type="PackedScene" uid="uid://cfucogci1e0h3" path="res://entities/portais/portal_numeros.tscn" id="22_uwhob"]
@@ -363,3 +364,6 @@ texture = ExtResource("23_ks2u5")
 
 [node name="Player" parent="." unique_id=1178900941 instance=ExtResource("2_ofneh")]
 position = Vector2(15, 104)
+
+[node name="portal6" parent="." unique_id=1915243325 instance=ExtResource("21_0aarr")]
+position = Vector2(457, 77)

@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://c27g0ehi1sxp2"]
+
+[ext_resource type="Script" uid="uid://fsxbukvwcc34" path="res://scrips/ui/sound_test.gd" id="1_pfehf"]
+[ext_resource type="AudioStream" uid="uid://cyxmkdh3dkqqq" path="res://sounds/musics/awesomeness.wav" id="2_vrr60"]
+[ext_resource type="AudioStream" uid="uid://bcw8dn32pg1ne" path="res://sounds/musics/soma_music.mp3" id="3_aaugh"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="3_cq18h"]
+[ext_resource type="AudioStream" uid="uid://dnblfa25kgd8p" path="res://sounds/musics/tutorial.ogg" id="3_k2qo2"]
+[ext_resource type="AudioStream" uid="uid://dr8ji524eie82" path="res://sounds/musics/long_tail_blue.wav" id="4_4hn7j"]
+[ext_resource type="AudioStream" uid="uid://dyvdisi4rjfml" path="res://sounds/musics/subtracao_music2.mp3" id="4_og0rg"]
+[ext_resource type="AudioStream" uid="uid://dwad672djkok8" path="res://sounds/musics/Getaway.mp3" id="5_wbysv"]
+[ext_resource type="AudioStream" uid="uid://lwuaxr6kivtv" path="res://sounds/musics/divisao_music.mp3" id="6_a3x2p"]
+[ext_resource type="AudioStream" uid="uid://7ydfi7pofeus" path="res://sounds/musics/numeros_music.mp3" id="7_aaugh"]
+[ext_resource type="AudioStream" uid="uid://beq7kj11oi6jb" path="res://sounds/musics/geometria_music.mp3" id="7_qkblr"]
+[ext_resource type="AudioStream" uid="uid://cuic1kr7adg10" path="res://sounds/musics/cidade.mp3" id="11_74dho"]
+[ext_resource type="AudioStream" uid="uid://bm50iesfxoah0" path="res://sounds/musics/negativos_music.mp3" id="12_pqukg"]
+[ext_resource type="Texture2D" uid="uid://jrqy2gmrt685" path="res://imagens/4.png" id="13_4hn7j"]
+[ext_resource type="AudioStream" uid="uid://br3061wl4ajht" path="res://sounds/efx/magical_3.ogg" id="13_k2qo2"]
+[ext_resource type="Texture2D" uid="uid://dwl2lwvyyc83s" path="res://imagens/ui_sound.png" id="13_vrr60"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkblr"]
+bg_color = Color(0.08627451, 0.54509807, 1, 1)
+border_color = Color(0.023529412, 0.23137255, 0.47058824, 1)
+corner_detail = 5
+
+[node name="SoundTest" type="CanvasLayer" unique_id=1407546445]
+process_mode = 3
+script = ExtResource("1_pfehf")
+sons = Array[AudioStream]([ExtResource("2_vrr60"), ExtResource("3_k2qo2"), ExtResource("4_4hn7j"), ExtResource("7_aaugh"), ExtResource("3_aaugh"), ExtResource("4_og0rg"), ExtResource("5_wbysv"), ExtResource("6_a3x2p"), ExtResource("7_qkblr"), ExtResource("11_74dho"), ExtResource("12_pqukg")])
+imagem_codigo_1 = ExtResource("13_4hn7j")
+som_codigo_secreto = ExtResource("13_k2qo2")
+
+[node name="UiSound" type="Sprite2D" parent="." unique_id=1828560105]
+position = Vector2(241, 134)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("13_vrr60")
+
+[node name="Label" type="Label" parent="." unique_id=1785014264]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.5
+offset_top = 12.0
+offset_right = 101.5
+offset_bottom = 55.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 11
+theme_override_fonts/font = ExtResource("3_cq18h")
+theme_override_font_sizes/font_size = 32
+text = "Sound Test"
+
+[node name="LabelNumero" type="Label" parent="." unique_id=1332438035]
+offset_left = 231.0
+offset_top = 107.0
+offset_right = 271.0
+offset_bottom = 130.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_cq18h")
+text = "1"
+
+[node name="ButtonAvancar" type="Button" parent="." unique_id=893215079]
+offset_left = 326.0
+offset_top = 106.0
+offset_right = 345.0
+offset_bottom = 137.0
+theme_override_colors/font_pressed_color = Color(0, 0.45882353, 0.6313726, 1)
+theme_override_colors/icon_hover_color = Color(0, 0.6901961, 0.72156864, 1)
+theme_override_fonts/font = ExtResource("3_cq18h")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkblr")
+text = "A"
+
+[node name="ButtonVoltar" type="Button" parent="." unique_id=684104813]
+offset_left = 136.0
+offset_top = 104.0
+offset_right = 154.0
+offset_bottom = 135.0
+theme_override_colors/font_pressed_color = Color(0, 0.45882353, 0.6313726, 1)
+theme_override_colors/icon_hover_color = Color(0, 0.6901961, 0.72156864, 1)
+theme_override_fonts/font = ExtResource("3_cq18h")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkblr")
+text = "V"
+
+[node name="ButtonTocar" type="Button" parent="." unique_id=906851363]
+offset_left = 211.0
+offset_top = 177.0
+offset_right = 262.0
+offset_bottom = 208.0
+theme_override_colors/font_pressed_color = Color(0, 0.45882353, 0.6313726, 1)
+theme_override_colors/icon_hover_color = Color(0, 0.6901961, 0.72156864, 1)
+theme_override_fonts/font = ExtResource("3_cq18h")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkblr")
+text = "Tocar"
+
+[node name="ButtonSair" type="Button" parent="." unique_id=533244898]
+offset_left = 337.0
+offset_top = 223.0
+offset_right = 376.0
+offset_bottom = 254.0
+theme_override_colors/font_pressed_color = Color(0, 0.45882353, 0.6313726, 1)
+theme_override_colors/icon_hover_color = Color(0, 0.6901961, 0.72156864, 1)
+theme_override_fonts/font = ExtResource("3_cq18h")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkblr")
+text = "Sair"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=227835378]
+
+[node name="ImagemSegredo" type="TextureRect" parent="." unique_id=274818902]
+visible = false
+offset_left = 127.0
+offset_top = 13.0
+offset_right = 1781.0
+offset_bottom = 1667.0
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("13_4hn7j")
+
+[node name="AudioCodigoSecreto" type="AudioStreamPlayer" parent="." unique_id=2113455668]
+
+[connection signal="pressed" from="ButtonAvancar" to="." method="_on_button_avancar_pressed"]
+[connection signal="pressed" from="ButtonVoltar" to="." method="_on_button_voltar_pressed"]
+[connection signal="pressed" from="ButtonTocar" to="." method="_on_button_tocar_pressed"]
+[connection signal="pressed" from="ButtonSair" to="." method="_on_button_sair_pressed"]
