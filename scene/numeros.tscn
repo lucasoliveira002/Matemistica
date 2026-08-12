@@ -145,6 +145,23 @@ sources/0 = SubResource("TileSetAtlasSource_b50yn")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqlwu"]
 size = Vector2(29, 395)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kap46"]
+size = Vector2(20, 187)
+
+[sub_resource type="GDScript" id="GDScript_cijmq"]
+script/source = "extends CollisionShape2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [node name="Numeros" type="Node2D" unique_id=1508923534]
 script = ExtResource("1_fihei")
 proxima_fase = ExtResource("30_41wuw")
@@ -483,5 +500,12 @@ position = Vector2(2208, 52)
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("29_qb83x")]
 position = Vector2(5089, 124)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=247345442]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2009537387]
+position = Vector2(3, 82)
+shape = SubResource("RectangleShape2D_kap46")
+script = SubResource("GDScript_cijmq")
 
 [editable path="LevelEnd"]

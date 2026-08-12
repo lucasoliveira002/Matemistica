@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var pergunta_data: PerguntaData
+@export var barreira: Node2D
 
 var player_na_area = false
 
@@ -49,9 +50,16 @@ func abrir_pergunta():
 	print("Tela criada")
 
 	tela.set_pergunta(pergunta_data)
+	tela.resposta_correta.connect(_on_resposta_certa)
 
 	print("Pergunta enviada")
 
 	get_tree().current_scene.add_child(tela)
 
 	print("Tela adicionada")
+
+
+func _on_resposta_certa():
+	print("Acerto! Liberando barreira")
+	if barreira:
+		barreira.liberar()

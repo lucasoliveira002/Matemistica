@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal resposta_correta
+
 var data: PerguntaData
 
 func set_pergunta(p: PerguntaData):
@@ -20,6 +22,8 @@ func _ready():
 func _on_resposta(indice: int):
 	if indice == data.correta:
 		print("Correto!")
+		resposta_correta.emit()
+		
 	else:
 		print("Errado!")
 

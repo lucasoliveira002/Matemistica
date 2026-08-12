@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dfgs3dae4sti8"]
+
+[ext_resource type="Texture2D" uid="uid://dmomqald47rqq" path="res://sprites/moeda/idle0002.png" id="1_tex"]
+[ext_resource type="Script" uid="uid://cp2mytfs0r5o0" path="res://scrips/barreira/barreira.gd" id="2_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barreira"]
+size = Vector2(18.5, 122)
+
+[node name="Barreira" type="Node2D" unique_id=1885930803]
+script = ExtResource("2_script")
+
+[node name="barreira" type="StaticBody2D" parent="." unique_id=571281078]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="barreira" unique_id=144836432]
+position = Vector2(533, 5)
+shape = SubResource("RectangleShape2D_barreira")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1190884495]
+position = Vector2(534.75, 14)
+scale = Vector2(0.3625, 1)
+texture = ExtResource("1_tex")
