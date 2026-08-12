@@ -127,6 +127,13 @@ func verificar_codigo():
 
 		codigo_digitado.clear()
 		
+	elif codigo_digitado == [2, 1, 2]:
+		tocar_som_codigo()
+		get_tree().change_scene_to_file("res://scene/cidade.tscn")
+		print("Fase da cidade")
+
+		codigo_digitado.clear()
+		
 func tocar_som_codigo():
 	if som_codigo_secreto == null:
 		return

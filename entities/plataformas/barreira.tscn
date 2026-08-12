@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://copecwxo83iqb"]
+
+[ext_resource type="Script" uid="uid://cp2mytfs0r5o0" path="res://scrips/barreira/barreira.gd" id="1_4q0n6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0halo"]
+size = Vector2(15.250011, 267)
+
+[node name="barreira" type="StaticBody2D" unique_id=614293495]
+script = ExtResource("1_4q0n6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=525825287]
+position = Vector2(-1.3749943, -70.5)
+shape = SubResource("RectangleShape2D_0halo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=276016133]
+offset_left = -13.0
+offset_top = -193.0
+offset_right = 8.0
+offset_bottom = 63.0
+color = Color(0.09411765, 0.12156863, 1, 0.30980393)
