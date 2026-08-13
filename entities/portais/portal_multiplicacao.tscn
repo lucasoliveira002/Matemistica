@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://27edmhtv1nxt"]
+
+[ext_resource type="Script" uid="uid://dbmvccdjdbop6" path="res://scrips/portais_scripts/portal_multiplicacao.gd" id="1_p22o0"]
+[ext_resource type="Texture2D" uid="uid://bno6texxnddhn" path="res://sprites/Ocean_7/6.png" id="1_ykh0p"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="3_0bkcv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_osais"]
+size = Vector2(35, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apynt"]
+size = Vector2(58, 49)
+
+[node name="portal" type="Area2D" unique_id=273571062]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_p22o0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=475890192]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_osais")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1824783599]
+scale = Vector2(0.02499881, 0.04308526)
+texture = ExtResource("1_ykh0p")
+
+[node name="Label" type="Label" parent="." unique_id=2030099525]
+offset_left = -35.0
+offset_top = -44.0
+offset_right = 43.0
+offset_bottom = -21.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_0bkcv")
+theme_override_font_sizes/font_size = 11
+text = "Multilicação"
+
+[node name="AreaDeteccao" type="Area2D" parent="." unique_id=1598757680]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccao" unique_id=10034219]
+position = Vector2(0, 43.5)
+shape = SubResource("RectangleShape2D_apynt")
+debug_color = Color(0.67430115, 0.5073863, 0, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="AreaDeteccao" to="." method="_on_area_deteccao_body_entered"]

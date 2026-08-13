@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="20_brrn3"]
 [ext_resource type="PackedScene" uid="uid://rg5ombmmdepf" path="res://entities/portais/sound_test.tscn" id="21_0aarr"]
 [ext_resource type="PackedScene" uid="uid://1eav5qevfr2i" path="res://entities/portais/portal_subtracao.tscn" id="21_7ce23"]
+[ext_resource type="PackedScene" uid="uid://27edmhtv1nxt" path="res://entities/portais/portal_multiplicacao.tscn" id="22_0aarr"]
 [ext_resource type="PackedScene" uid="uid://d1f5jqnjwbwmf" path="res://entities/portais/portal_negativo.tscn" id="22_rd1gc"]
 [ext_resource type="PackedScene" uid="uid://cfucogci1e0h3" path="res://entities/portais/portal_numeros.tscn" id="22_uwhob"]
 [ext_resource type="Texture2D" uid="uid://bo7acf548m6wv" path="res://sprites/1 - Penguin/Jump (16 x 16).png" id="23_ks2u5"]
@@ -305,7 +306,7 @@ tile_set = SubResource("TileSet_rmfs1")
 [node name="Hud" parent="." unique_id=1357757668 instance=ExtResource("24_rd1gc")]
 
 [node name="portal" parent="." unique_id=273571062 groups=["Player"] instance=ExtResource("3_kfmeg")]
-position = Vector2(298, 72)
+position = Vector2(375, 72)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1337932140]
 stream = ExtResource("4_ofneh")
@@ -352,7 +353,7 @@ position = Vector2(216, 74)
 position = Vector2(54, 72)
 
 [node name="portal5" parent="." unique_id=50550462 instance=ExtResource("23_rd1gc")]
-position = Vector2(375, 76)
+position = Vector2(457, 76)
 
 [node name="PortalNegativo" parent="." unique_id=421034901 instance=ExtResource("22_rd1gc")]
 position = Vector2(951, -44)
@@ -366,4 +367,7 @@ texture = ExtResource("23_ks2u5")
 position = Vector2(15, 104)
 
 [node name="portal6" parent="." unique_id=1915243325 instance=ExtResource("21_0aarr")]
-position = Vector2(457, 77)
+position = Vector2(535, 77)
+
+[node name="portal7" parent="." unique_id=189786562 instance=ExtResource("22_0aarr")]
+position = Vector2(296, 74)

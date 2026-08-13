@@ -51,7 +51,8 @@ func liberar_todas_as_fases():
 		"soma",
 		"subtracao",
 		"divisao",
-		"geometria"
+		"geometria",
+		"multiplicacao"
 	]
 
 	for fase in todas_as_fases:
