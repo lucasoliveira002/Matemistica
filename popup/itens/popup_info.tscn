@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dud2qjw5frh16" path="res://scrips/popup_info.gd" id="1_y4h1e"]
 [ext_resource type="Texture2D" uid="uid://7mca2gybqply" path="res://sprites/itens/abaco/abaco.png" id="2_t0p0k"]
+[ext_resource type="FontFile" uid="uid://jpvifbte7fgk" path="res://fonts/Alegreya-VariableFont_wght.ttf" id="3_ba26p"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="4_sbnfk"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_y4h1e"]
 
@@ -9,34 +11,44 @@
 process_mode = 3
 script = ExtResource("1_y4h1e")
 
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=974985171]
+offset_left = 41.0
+offset_top = 22.0
+offset_right = 430.0
+offset_bottom = 253.0
+color = Color(0, 0, 0, 1)
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1106476974]
-offset_left = 51.0
-offset_top = 27.0
-offset_right = 421.0
-offset_bottom = 240.0
-color = Color(0.14, 0.14, 0.14, 0.7607843)
+offset_left = 50.0
+offset_top = 30.0
+offset_right = 420.0
+offset_bottom = 243.0
+color = Color(0, 0.2784314, 0.69411767, 0.7607843)
 
 [node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=1886622168]
 layout_mode = 0
-offset_left = 48.0
-offset_top = 77.0
-offset_right = 151.0
-offset_bottom = 195.0
+offset_left = 40.0
+offset_top = 91.0
+offset_right = 143.0
+offset_bottom = 209.0
 texture = ExtResource("2_t0p0k")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="ColorRect" unique_id=1403075725]
 layout_mode = 0
-offset_left = 6.0
-offset_top = 16.0
-offset_right = 729.0
-offset_bottom = 117.0
-scale = Vector2(0.5, 0.5)
-text = "O ábaco (do grego abakos, derivado de abax: tábua de cálculos) ou soroban (japonês: 算盤の ), 
+offset_left = -31.0
+offset_top = 17.0
+offset_right = 692.0
+offset_bottom = 118.0
+scale = Vector2(0.6, 0.6)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_ba26p")
+text = "O ábaco (do grego abakos, derivado de abax: tábua de cálculos) ou soroban do japonês, 
 é um antigo instrumento de cálculo, popularmente em sistema decimal, 
 com provável origem na Mesopotâmia há mais de 5500 anos, considerado
  como uma extensão do ato de contar com os dedos."
 label_settings = SubResource("LabelSettings_y4h1e")
+horizontal_alignment = 1
 
 [node name="Entendido" type="Button" parent="ColorRect" unique_id=2033929387]
 layout_mode = 0
@@ -44,6 +56,7 @@ offset_left = 203.0
 offset_top = 124.0
 offset_right = 290.0
 offset_bottom = 155.0
+theme_override_fonts/font = ExtResource("4_sbnfk")
 text = "Entendido"
 
 [connection signal="pressed" from="ColorRect/Entendido" to="." method="_on_entendido_pressed"]
