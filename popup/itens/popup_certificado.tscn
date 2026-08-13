@@ -2,74 +2,43 @@
 
 [ext_resource type="Script" uid="uid://cyl5fvlcdoqkc" path="res://scrips/itens/popup_certificado.gd" id="1_0ykem"]
 [ext_resource type="Texture2D" uid="uid://c5g67h8ra4qbx" path="res://sprites/itens/certificado.png" id="2_0ykem"]
-[ext_resource type="FontFile" uid="uid://jpvifbte7fgk" path="res://fonts/Alegreya-VariableFont_wght.ttf" id="2_oogd6"]
-[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="3_3g0rg"]
-[ext_resource type="Texture2D" uid="uid://b1cdu3tdd5jut" path="res://imagens/perfil1.png" id="5_3g0rg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_y4h1e"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m5jyd"]
-bg_color = Color(1.6364455e-06, 0.6116828, 0.6692801, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 
 [node name="PopupInfo" type="CanvasLayer" unique_id=1239068929]
 process_mode = 3
 script = ExtResource("1_0ykem")
-
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=793752604]
-offset_left = 43.0
-offset_top = 18.0
-offset_right = 431.0
-offset_bottom = 249.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1106476974]
 offset_left = 51.0
 offset_top = 27.0
 offset_right = 421.0
 offset_bottom = 240.0
-color = Color(0, 0, 0, 1)
+color = Color(0.14, 0.14, 0.14, 0.7607843)
 
 [node name="Label" type="Label" parent="ColorRect" unique_id=1403075725]
 layout_mode = 0
-offset_left = 120.000015
-offset_top = 22.0
-offset_right = 474.0
-offset_bottom = 123.0
-scale = Vector2(0.7, 0.7)
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-theme_override_fonts/font = ExtResource("2_oogd6")
-theme_override_font_sizes/font_size = 20
-text = "Parabéns!! Você adquiriu o Certificado de Treino, 
-ele te permite a explorar as terras de Matemística, 
-a aventura acaba de começar"
+offset_left = 6.0
+offset_top = 16.0
+offset_right = 729.0
+offset_bottom = 117.0
+scale = Vector2(0.5, 0.5)
+text = "Parabéns!! Você adquiriu o Certificado de Treino, ele te permite a explorar as
+ terras de Matemística, a aventura acaba de começar"
 label_settings = SubResource("LabelSettings_y4h1e")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Entendido" type="Button" parent="ColorRect" unique_id=2033929387]
 layout_mode = 0
-offset_left = 235.0
-offset_top = 112.0
-offset_right = 322.0
-offset_bottom = 143.0
-theme_override_colors/font_color = Color(0.9266818, 0.907759, 0, 1)
-theme_override_fonts/font = ExtResource("3_3g0rg")
-theme_override_styles/normal = SubResource("StyleBoxFlat_m5jyd")
+offset_left = 203.0
+offset_top = 124.0
+offset_right = 290.0
+offset_bottom = 155.0
 text = "Avançar"
 
 [node name="Certificado" type="Sprite2D" parent="ColorRect" unique_id=1829448972]
-position = Vector2(105.00001, 147)
-rotation = -0.24710202
+position = Vector2(101.00001, 154)
+rotation = -0.24763608
 scale = Vector2(0.61937386, 0.68567383)
 texture = ExtResource("2_0ykem")
-
-[node name="Perfil1" type="Sprite2D" parent="ColorRect" unique_id=935232651]
-modulate = Color(1, 1, 1, 0.26666668)
-position = Vector2(53, 47)
-scale = Vector2(0.284375, 0.2625)
-texture = ExtResource("5_3g0rg")
 
 [connection signal="pressed" from="ColorRect/Entendido" to="." method="_on_entendido_pressed"]

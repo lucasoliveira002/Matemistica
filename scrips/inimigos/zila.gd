@@ -20,7 +20,7 @@ var is_dead := false
 
 func _ready() -> void:
 	add_to_group("inimigo")
-
+	add_to_group("inimigo_sem_power")
 	update_label()
 
 	anim.play("walk")
