@@ -449,7 +449,7 @@ script = ExtResource("9_otirw")
 
 [node name="Caminho3" type="TileMapLayer" parent="Caminhos" unique_id=174269352]
 visible = false
-tile_map_data = PackedByteArray("AAAIAPv/AQABAAEAAAAJAPv/AQABAAEAAAAKAPv/AQABAAEAAAAGAP3/AQABAAEAAAAFAP3/AQABAAEAAAAEAP3/AQABAAEAAAA=")
+tile_map_data = PackedByteArray("AAAGAP3/AQABAAEAAAAFAP3/AQABAAEAAAAEAP3/AQABAAEAAAAIAPz/AQABAAEAAAAJAPz/AQABAAEAAAAKAPz/AQABAAEAAAA=")
 tile_set = SubResource("TileSet_2mh3o")
 
 [node name="Caminho4" type="TileMapLayer" parent="Caminhos" unique_id=592075264]

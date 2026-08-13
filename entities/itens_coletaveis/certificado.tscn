@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://q06xu8855bgu"]
 
-[ext_resource type="Script" uid="uid://d3ctysam4i23n" path="res://scrips/itens/osso.gd" id="1_6i71q"]
+[ext_resource type="Script" uid="uid://bvhck4o5v6d8" path="res://scrips/itens/certificado.gd" id="1_6i71q"]
 [ext_resource type="Texture2D" uid="uid://c5g67h8ra4qbx" path="res://sprites/itens/certificado.png" id="2_6i71q"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7x4wx"]
