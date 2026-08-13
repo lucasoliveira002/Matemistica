@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dud2qjw5frh16" path="res://scrips/popup_info.gd" id="1_r3ysb"]
 [ext_resource type="Texture2D" uid="uid://bqns66hnefu70" path="res://sprites/itens/cesto.png" id="2_r3ysb"]
+[ext_resource type="FontFile" uid="uid://jpvifbte7fgk" path="res://fonts/Alegreya-VariableFont_wght.ttf" id="3_tyoyr"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="4_clmjg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_y4h1e"]
 
@@ -9,40 +11,51 @@
 process_mode = 3
 script = ExtResource("1_r3ysb")
 
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1244733469]
+offset_left = 41.0
+offset_top = 19.0
+offset_right = 430.0
+offset_bottom = 250.0
+color = Color(0, 0, 0, 1)
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1106476974]
 offset_left = 51.0
 offset_top = 27.0
 offset_right = 421.0
 offset_bottom = 240.0
-color = Color(0.14, 0.14, 0.14, 0.7607843)
+color = Color(0.5063886, 0.5260697, 0.4259742, 1)
 
 [node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=1886622168]
 layout_mode = 0
-offset_left = 48.0
-offset_top = 77.0
-offset_right = 151.0
-offset_bottom = 195.0
+offset_left = 40.0
+offset_top = 78.0
+offset_right = 143.0
+offset_bottom = 196.0
 texture = ExtResource("2_r3ysb")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="ColorRect" unique_id=1403075725]
 layout_mode = 0
-offset_left = 6.0
-offset_top = 16.0
-offset_right = 729.0
-offset_bottom = 117.0
-scale = Vector2(0.5, 0.5)
+offset_left = -29.0
+offset_top = 15.0
+offset_right = 694.0
+offset_bottom = 116.0
+scale = Vector2(0.6, 0.6)
+theme_override_fonts/font = ExtResource("3_tyoyr")
 text = "Os egípcios usavam cestos e recipientes para armazenar e repartir alimentos, como grãos 
 e colheitas. Esses objetos ajudavam a dividir recursos de forma justa entre 
 diferentes pessoas."
 label_settings = SubResource("LabelSettings_y4h1e")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Entendido" type="Button" parent="ColorRect" unique_id=2033929387]
 layout_mode = 0
-offset_left = 203.0
-offset_top = 124.0
-offset_right = 290.0
-offset_bottom = 155.0
+offset_left = 209.0
+offset_top = 114.0
+offset_right = 312.0
+offset_bottom = 145.0
+theme_override_fonts/font = ExtResource("4_clmjg")
 text = "Entendido"
 
 [connection signal="pressed" from="ColorRect/Entendido" to="." method="_on_entendido_pressed"]
