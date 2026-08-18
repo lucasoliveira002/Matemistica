@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cfucogci1e0h3" path="res://entities/portais/portal_numeros.tscn" id="22_uwhob"]
 [ext_resource type="Texture2D" uid="uid://bo7acf548m6wv" path="res://sprites/1 - Penguin/Jump (16 x 16).png" id="23_ks2u5"]
 [ext_resource type="PackedScene" uid="uid://bbpidfx8ihi8x" path="res://entities/portais/portal_geometria.tscn" id="23_rd1gc"]
+[ext_resource type="PackedScene" uid="uid://fnrieyvh25ir" path="res://entities/portais/portal_cidade.tscn" id="23_uwhob"]
 [ext_resource type="PackedScene" uid="uid://bx4mmc6n3moy3" path="res://ui/hud.tscn" id="24_rd1gc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_88vw7"]
@@ -371,3 +372,6 @@ position = Vector2(535, 77)
 
 [node name="portal7" parent="." unique_id=189786562 instance=ExtResource("22_0aarr")]
 position = Vector2(296, 74)
+
+[node name="PortalNegativo2" parent="." unique_id=111747851 instance=ExtResource("23_uwhob")]
+position = Vector2(769, 66)

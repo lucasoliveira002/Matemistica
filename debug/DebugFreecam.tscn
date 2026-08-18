@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://c2tlf54rgjmjr" path="res://entities/itens_coletaveis/cesto.tscn" id="21_5ktv6"]
 [ext_resource type="PackedScene" uid="uid://mhwdtoy8bgr0" path="res://entities/itens_coletaveis/balanca.tscn" id="22_jfxr3"]
 [ext_resource type="PackedScene" uid="uid://q06xu8855bgu" path="res://entities/itens_coletaveis/certificado.tscn" id="23_heosu"]
+[ext_resource type="PackedScene" uid="uid://cy5nu5d43srkm" path="res://entities/plataformas/Spring.tscn" id="24_5ktv6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mojpl"]
 animations = [{
@@ -50,7 +51,7 @@ animations = [{
 
 [node name="DebugFreecam" type="CharacterBody2D" unique_id=1549182324]
 script = ExtResource("1_ke77n")
-objetos = Array[PackedScene]([ExtResource("2_tcdgu"), ExtResource("3_ihuba"), ExtResource("4_s2k84"), ExtResource("5_b0ttg"), ExtResource("6_e1o26"), ExtResource("7_innfe"), ExtResource("8_mojpl"), ExtResource("9_e1o26"), ExtResource("10_mojpl"), ExtResource("11_ydnfn"), ExtResource("12_ydnfn"), ExtResource("13_m824d"), ExtResource("14_f18m7"), ExtResource("15_3u451"), ExtResource("16_5ot52"), ExtResource("17_ptl3b"), ExtResource("18_f7sp1"), ExtResource("19_6drj1"), ExtResource("20_heosu"), ExtResource("21_5ktv6"), ExtResource("22_jfxr3"), ExtResource("23_heosu")])
+objetos = Array[PackedScene]([ExtResource("2_tcdgu"), ExtResource("3_ihuba"), ExtResource("4_s2k84"), ExtResource("5_b0ttg"), ExtResource("6_e1o26"), ExtResource("7_innfe"), ExtResource("8_mojpl"), ExtResource("9_e1o26"), ExtResource("10_mojpl"), ExtResource("11_ydnfn"), ExtResource("12_ydnfn"), ExtResource("13_m824d"), ExtResource("14_f18m7"), ExtResource("15_3u451"), ExtResource("16_5ot52"), ExtResource("17_ptl3b"), ExtResource("18_f7sp1"), ExtResource("19_6drj1"), ExtResource("20_heosu"), ExtResource("21_5ktv6"), ExtResource("22_jfxr3"), ExtResource("23_heosu"), ExtResource("24_5ktv6")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=900429303]
 

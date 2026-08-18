@@ -38,6 +38,7 @@
 [ext_resource type="Texture2D" uid="uid://dkaep3hfcrj6a" path="res://sprites/fases/arvore.png" id="20_wq1m7"]
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="29_qjhxy"]
 [ext_resource type="PackedScene" uid="uid://5y6vw1msnsc8" path="res://scene/game.tscn" id="30_41wuw"]
+[ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="39_kap46"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mikvl"]
 animations = [{
@@ -509,5 +510,8 @@ position = Vector2(2208, 52)
 position = Vector2(3, 82)
 shape = SubResource("RectangleShape2D_kap46")
 script = SubResource("GDScript_cijmq")
+
+[node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("39_kap46")]
+position = Vector2(4785, 129)
 
 [editable path="LevelEnd"]

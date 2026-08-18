@@ -1985,14 +1985,6 @@ visible = false
 [node name="CanvasLayer" parent="." unique_id=959101341 instance=ExtResource("29_he4o3")]
 visible = false
 
-[node name="Label" type="Label" parent="." unique_id=1576090573]
-offset_left = 98.0
-offset_top = -11.0
-offset_right = 209.0
-offset_bottom = 38.0
-text = "aperte 'z' para
-ajuda"
-
 [node name="Debug" type="Node2D" parent="." unique_id=1580260753]
 script = ExtResource("30_yk3to")
 

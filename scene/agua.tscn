@@ -37,6 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://clauuikxsydoj" path="res://sprites/Parallax_Backgrounds_Cave/4.png" id="20_quyld"]
 [ext_resource type="Texture2D" uid="uid://d2g6u63i7oh8l" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/3 - Tropics/Tropics_entities (16 x 16).png" id="22_quyld"]
 [ext_resource type="Texture2D" uid="uid://bfgm1qf78k2t4" path="res://sprites/under_water/agua/cw_free_fish_00001_.png" id="23_it0am"]
+[ext_resource type="Texture2D" uid="uid://bdv5e5h0d7ek0" path="res://sprites/itens/mate-crystals/multiplicacao.png" id="28_6cvk7"]
 [ext_resource type="PackedScene" uid="uid://cxin2fbnfde3c" path="res://scene/coin.tscn" id="29_0ppmf"]
 [ext_resource type="PackedScene" uid="uid://bx4mmc6n3moy3" path="res://ui/hud.tscn" id="30_ruusg"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="33_pmvst"]
@@ -1661,6 +1662,7 @@ tile_set = SubResource("TileSet_x2j0j")
 
 [node name="CristalNumeros" parent="Cenario" unique_id=649260216 instance=ExtResource("33_pmvst")]
 position = Vector2(5259, -120)
+textura_custom = ExtResource("28_6cvk7")
 
 [node name="Player" parent="." unique_id=1178900941 instance=ExtResource("2_a645p")]
 position = Vector2(60, -66)

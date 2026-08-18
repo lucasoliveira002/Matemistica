@@ -75,7 +75,7 @@ func update_time():
 			time_red = !time_red
 			
 			time_label.modulate = Color(1, 0.2, 0.2) if time_red else Color(1, 1, 1)
-			
+			time_counter.modulate = Color(1, 0.2, 0.2) if time_red else Color(1, 1, 1)
 			time_blink_timer = 0.0
 	else:
 		time_label.modulate = Color(1, 1, 1)
@@ -83,6 +83,7 @@ func update_time():
 
 	if Globals.in_level and Globals.level_time >= 600:
 		kill_player()
+		Globals.level_time = 0
 
 
 func kill_player():

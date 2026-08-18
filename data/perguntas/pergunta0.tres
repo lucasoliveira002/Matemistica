@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_xc5q5")
-pergunta = "Como é o número 1 em romano?"
-alternativas = Array[String](["I", "II", "III", "IV"])
+pergunta = "Vai Corinthians?"
+alternativas = Array[String](["Sim", "não", "n", "w"])
 metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cy5nu5d43srkm"]
+
+[ext_resource type="Script" uid="uid://cwhwhufm8pu7t" path="res://scrips/plataformas/spring.gd" id="1_48pk2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7fkxa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_614ef"]
+
+[node name="Spring" type="StaticBody2D" unique_id=1886165714]
+script = ExtResource("1_48pk2")
+bounce_force = 350.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1429199628]
+position = Vector2(-0.25, -1.25)
+scale = Vector2(0.6100577, 0.6691126)
+shape = SubResource("CircleShape2D_7fkxa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1582917618]
+modulate = Color(0.9411765, 0, 0.15294118, 1)
+scale = Vector2(-0.038484268, 0.03962775)
+
+[node name="Polygon2D" type="Polygon2D" parent="Sprite2D" unique_id=1715336606]
+position = Vector2(129.92322, -25.234842)
+polygon = PackedVector2Array(77.95393, 151.40906, -129.92322, -201.87874, -337.80038, 151.40906)
+
+[node name="BounceArea" type="Area2D" parent="." unique_id=282164812]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BounceArea" unique_id=773929655]
+position = Vector2(0, -0.99999994)
+scale = Vector2(0.83327276, 0.78039527)
+shape = SubResource("CircleShape2D_614ef")
+debug_color = Color(0.9714269, 0, 0.45127076, 0.41960785)
+
+[connection signal="area_shape_entered" from="BounceArea" to="." method="_on_bounce_area_area_shape_entered"]

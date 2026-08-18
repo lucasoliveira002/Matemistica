@@ -2,7 +2,7 @@ extends StaticBody2D
 
 var liberada = false
 
-@export var distancia_descer = 300
+@export var distancia_descer = 700
 @export var tempo_descida = 2.0
 
 
