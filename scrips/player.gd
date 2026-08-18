@@ -4,7 +4,7 @@ enum PlayerState { idle, walk, jump, fall, swim, dead }
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var reload_timer: Timer = $ReloadTimer
-@onready var label_power: Label = $Label 
+@onready var label_power: Label = $Label
 
 @onready var jump_sfx: AudioStreamPlayer2D = $JumpSFX
 @onready var hit_sfx: AudioStreamPlayer2D = $HitSFX
@@ -44,7 +44,6 @@ var original_zoom: Vector2
 
 var final_da_fase := false
 
-# variaveis para a agua
 var in_water := false
 var is_dashing_water := false
 var water_last_rotation := 0.0
@@ -99,7 +98,6 @@ func _physics_process(delta: float) -> void:
 		$Camera2D.enabled = false
 		return
 
-	# 🌊 PRIORIDADE: ÁGUA
 	if status == PlayerState.swim:
 		swim_state()
 		move_and_slide()
@@ -232,7 +230,6 @@ func go_to_dead_state():
 	await get_tree().create_timer(1.4).timeout
 	get_tree().reload_current_scene()
 
-# AGUA TBM
 func go_to_swim_state():
 	status = PlayerState.swim
 	
@@ -260,9 +257,18 @@ func rebound(direction: Vector2):
 	if knock_sfx:
 		knock_sfx.stop()
 		knock_sfx.play()
-		
+
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if status == PlayerState.dead:
+		return
+
+	if area.is_in_group("enemy_projectile"):
+		var dmg = area.damage if "damage" in area else 1
+		take_damage(dmg)
+		if area.has_method("destroy"):
+			area.destroy()
+		else:
+			area.queue_free()
 		return
 
 	if area.collision_layer == 4 or area.is_in_group("inimigo"):
@@ -270,7 +276,6 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 
 		if "enemy_power" in target:
 
-			# Water Dash
 			if is_dashing_water:
 				if self.power >= target.enemy_power:
 					if not target.is_in_group("inimigo_sem_power"):
@@ -284,11 +289,9 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 
 				return
 
-			# Colisão por cima
 			var is_above = global_position.y < (target.global_position.y - 2)
 
 			if is_above:
-				# Inimigos aquáticos não morrem ao cair em cima
 				if target.is_in_group("aquatic_enemy"):
 					return
 
@@ -302,24 +305,21 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 						target.go_to_dead_state()
 				else:
 					velocity.y = -150
-					take_damage()
+					take_damage(target.enemy_power)
 
-			# Colisão lateral/baixo
 			else:
 				if target.enemy_power > self.power:
-					take_damage()
+					take_damage(target.enemy_power)
 				else:
 					var push_dir = (global_position - target.global_position).normalized()
 					rebound(push_dir)
-					
+
 func _on_lavacolisao_body_entered(body: Node2D) -> void:
 	if body.is_in_group("LethalArea"):
-		take_damage()
+		take_damage(power)
 
 func _on_reload_timer_timeout() -> void:
 	get_tree().reload_current_scene()
-
-# 🔥 SISTEMA DE MOEDAS
 
 func drop_coins(amount):
 	if amount <= 0:
@@ -332,7 +332,6 @@ func drop_coins(amount):
 		get_tree().current_scene.add_child(coin)
 		coin.global_position = global_position
 
-		# direção totalmente aleatória em 360°
 		var angle = randf() * TAU
 		var speed = randf_range(200, 500)
 
@@ -340,7 +339,7 @@ func drop_coins(amount):
 
 		coin.velocity = dir * speed
 
-func take_damage():
+func take_damage(amount: int = 1):
 	if status == PlayerState.dead:
 		return
 	
@@ -362,12 +361,17 @@ func take_damage():
 		start_invincibility()
 		return
 
-	if Globals.coins <= 0:
+	power -= amount
+	if power < 0:
+		power = 0
+	update_ui()
+
+	if power <= 0:
+		if Globals.coins > 0:
+			drop_coins(Globals.coins)
+			Globals.coins = 0
 		go_to_dead_state()
 		return
-
-	drop_coins(Globals.coins)
-	Globals.coins = 0
 
 	var dir = -1 if anim.flip_h else 1
 	velocity.x = 200 * dir
@@ -375,7 +379,8 @@ func take_damage():
 
 	anim.play("damage")
 
-	hit_sfx.play()
+	if hit_sfx:
+		hit_sfx.play()
 
 	start_invincibility()
 
@@ -399,7 +404,8 @@ func start_invincibility():
 	is_hurt = false
 
 func show_shield_break_effect():
-	$ShieldBreakSFX.play()
+	if has_node("ShieldBreakSFX"):
+		$ShieldBreakSFX.play()
 
 	modulate = Color(1, 1, 1, 1)
 	await get_tree().create_timer(0.1).timeout
@@ -408,9 +414,7 @@ func show_shield_break_effect():
 func activate_shield():
 	has_shield = true
 	shield.visible = true
-	
 	shield.scale = Vector2(0.06, 0.06)
-	
 	shield_anim.play("idle")
 	
 func break_shield():
@@ -439,14 +443,11 @@ func apply_bounce(force: float):
 
 func spring_jump(force: float):
 	is_bouncing = true
-	
 	velocity.y = force
-	
 	status = PlayerState.jump
 	anim.play("jump")
 
 	await get_tree().create_timer(0.2).timeout
-	
 	is_bouncing = false
 
 func is_pushing() -> bool:
@@ -454,7 +455,6 @@ func is_pushing() -> bool:
 		return false
 	
 	var dir = Input.get_axis("left", "right")
-	
 	if dir == 0:
 		return false
 	
@@ -468,7 +468,6 @@ func is_on_edge() -> bool:
 		return false
 
 	var dir = 1 if not anim.flip_h else -1
-
 	var space_state = get_world_2d().direct_space_state
 
 	var from = global_position + Vector2(dir * 6, 5)
@@ -481,7 +480,6 @@ func is_on_edge() -> bool:
 
 	return result.is_empty()
 
-# encolhimento
 func apply_shrink(scale_factor: float):
 	if is_small:
 		return
@@ -503,7 +501,6 @@ func reset_size():
 		return
 
 	is_small = false
-
 	scale = original_scale
 
 	var tween = create_tween()
@@ -519,7 +516,6 @@ func iniciar_final_de_fase():
 	velocity.x = SPEED
 	anim.play("walk")
 
-# AGUA
 func _on_water_area_body_entered(body):
 	if body == self:
 		in_water = true
@@ -544,29 +540,20 @@ func swim_state():
 
 	var swim_speed = 110.0
 
-	# DASH
 	if Input.is_action_just_pressed("water_dash"):
 		do_water_dash()
 		return
 
-	# MOVIMENTO
 	if dir != Vector2.ZERO:
 		dir = dir.normalized()
 		velocity = velocity.lerp(dir * swim_speed, 0.2)
-		
 		water_last_rotation = dir.angle()
-		
 		rotation = lerp_angle(rotation, water_last_rotation, 0.2)
-		
 		anim.play("water_swim")
-
 	else:
-		# idle flutuando
 		velocity = velocity.lerp(Vector2.ZERO, 0.1)
 		velocity.y = sin(Time.get_ticks_msec() * 0.005) * 15
-		
 		rotation = lerp_angle(rotation, water_last_rotation, 0.1)
-		
 		anim.play("water_idle")
 		
 func do_water_dash():
@@ -582,14 +569,12 @@ func do_water_dash():
 		dir = Vector2.RIGHT if not anim.flip_h else Vector2.LEFT
 
 	dir = dir.normalized()
-
 	velocity = dir * 280.0
 
 	anim.play("water_dash")
 	rotation = dir.angle()
 
 	await get_tree().create_timer(0.2).timeout
-
 	is_dashing_water = false
 
 func aplicar_correnteza(direcao: Vector2, forca: float, delta: float):
