@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://cc5y2clwtmfax" path="res://entities/recursos/ShieldBox.tscn" id="19_b50yn"]
 [ext_resource type="Texture2D" uid="uid://bygb438xpuk1g" path="res://sprites/cachoeiras/1/Sprite-0008.png" id="19_vqkgg"]
 [ext_resource type="Texture2D" uid="uid://dkaep3hfcrj6a" path="res://sprites/fases/arvore.png" id="20_wq1m7"]
+[ext_resource type="PackedScene" uid="uid://deg3umjiw0cv4" path="res://entities/inimigos/crocodilo.tscn" id="27_cijmq"]
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="29_qjhxy"]
 [ext_resource type="PackedScene" uid="uid://5y6vw1msnsc8" path="res://scene/game.tscn" id="30_41wuw"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="39_kap46"]
@@ -456,8 +457,15 @@ position = Vector2(2315, 81)
 enemy_power = 2
 
 [node name="Zila" parent="Inimigos" unique_id=1184219790 instance=ExtResource("8_xcgkm")]
-position = Vector2(414, 120)
+position = Vector2(286, 156)
 enemy_power = 1
+
+[node name="Zila3" parent="Inimigos" unique_id=136359079 instance=ExtResource("8_xcgkm")]
+position = Vector2(348, 137)
+
+[node name="Crocodilo" parent="Inimigos" unique_id=1769072046 instance=ExtResource("27_cijmq")]
+position = Vector2(463, 129)
+crocodile_scene = ExtResource("27_cijmq")
 
 [node name="npcs" type="Node2D" parent="." unique_id=575616116]
 

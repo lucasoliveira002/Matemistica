@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://deg3umjiw0cv4"]
+
+[ext_resource type="Script" uid="uid://8kiuiu2j8pvn" path="res://scrips/inimigos/crocodilo.gd" id="1_8r2qb"]
+[ext_resource type="Texture2D" uid="uid://b62x1o3qox6dy" path="res://sprites/inimigos/crocodilo/quadro0000.png" id="2_rh1av"]
+[ext_resource type="Texture2D" uid="uid://cbpg6sxuni6pr" path="res://sprites/inimigos/crocodilo/quadro0001.png" id="3_7menc"]
+[ext_resource type="Texture2D" uid="uid://b318ixhblavrd" path="res://sprites/inimigos/crocodilo/quadro0002.png" id="4_um5bg"]
+[ext_resource type="Texture2D" uid="uid://bvbbf7y5x410d" path="res://sprites/inimigos/crocodilo/quadro0003.png" id="5_0bhic"]
+[ext_resource type="Texture2D" uid="uid://cwkpxiv74h84t" path="res://sprites/inimigos/crocodilo/quadro0004.png" id="6_65l5c"]
+[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="7_0bhic"]
+[ext_resource type="Texture2D" uid="uid://cmjva2j6smav" path="res://sprites/inimigos/crocodilo/quadro0005.png" id="7_fg2fm"]
+[ext_resource type="Texture2D" uid="uid://d0ty5s81aer12" path="res://sprites/inimigos/crocodilo/quadro0006.png" id="8_50pok"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k86gf"]
+size = Vector2(67, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uqgc2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rh1av")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7menc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_um5bg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0bhic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_65l5c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fg2fm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_50pok")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8r2qb"]
+size = Vector2(10.088561, 59.444225)
+
+[node name="Crocodilo" type="CharacterBody2D" unique_id=1769072046]
+script = ExtResource("1_8r2qb")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1512915804]
+position = Vector2(0.5, 2)
+shape = SubResource("RectangleShape2D_k86gf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1441224268]
+scale = Vector2(0.09, 0.09)
+sprite_frames = SubResource("SpriteFrames_uqgc2")
+animation = &"walk"
+frame_progress = 0.17190139
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1028854044]
+
+[node name="GroundDetector" type="RayCast2D" parent="." unique_id=1692008453]
+target_position = Vector2(-20, 20)
+
+[node name="WallDetector" type="RayCast2D" parent="." unique_id=939648573]
+target_position = Vector2(-43, 0)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1755843081]
+scale = Vector2(1.2348307, 1.2928221)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1258172231]
+position = Vector2(-0.4049138, 0.3867507)
+rotation = -1.5707964
+scale = Vector2(1.7634366, 1.1034888)
+shape = SubResource("RectangleShape2D_8r2qb")
+debug_color = Color(0.9675476, 0, 0.47658724, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=982720106]
+offset_left = -20.0
+offset_top = -37.0
+offset_right = 20.0
+offset_bottom = -14.0
+theme_override_fonts/font = ExtResource("7_0bhic")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointA" type="Marker2D" parent="." unique_id=562724354]
+position = Vector2(-42, -8)
+
+[node name="PointB" type="Marker2D" parent="." unique_id=728942001]
+position = Vector2(41, -8)

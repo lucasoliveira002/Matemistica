@@ -44,7 +44,7 @@ var original_zoom: Vector2
 
 var final_da_fase := false
 
-# variaveis para a agua
+#variaveis para a agua
 var in_water := false
 var is_dashing_water := false
 var water_last_rotation := 0.0
@@ -232,7 +232,7 @@ func go_to_dead_state():
 	await get_tree().create_timer(1.4).timeout
 	get_tree().reload_current_scene()
 
-# AGUA TBM
+#AGUA TBM
 func go_to_swim_state():
 	status = PlayerState.swim
 	
@@ -255,7 +255,7 @@ func rebound(direction: Vector2):
 	velocity = direction * 200.0
 	velocity.y = -150.0
 
-	anim.play("damage")
+	anim.play("damage") # opcional, se quiser reforçar impacto
 
 	if knock_sfx:
 		knock_sfx.stop()
@@ -272,9 +272,9 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 
 			# Water Dash
 			if is_dashing_water:
+
 				if self.power >= target.enemy_power:
-					if not target.is_in_group("inimigo_sem_power"):
-						absorb_power(target.enemy_power)
+					absorb_power(target.enemy_power)
 
 					if target.has_method("go_to_dead_state"):
 						target.go_to_dead_state()
@@ -284,18 +284,18 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 
 				return
 
+
 			# Colisão por cima
 			var is_above = global_position.y < (target.global_position.y - 2)
 
 			if is_above:
+
 				# Inimigos aquáticos não morrem ao cair em cima
 				if target.is_in_group("aquatic_enemy"):
 					return
 
 				if self.power >= target.enemy_power:
-					if not target.is_in_group("inimigo_sem_power"):
-						absorb_power(target.enemy_power)
-
+					absorb_power(target.enemy_power)
 					bounce()
 
 					if target.has_method("go_to_dead_state"):
@@ -304,8 +304,10 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 					velocity.y = -150
 					take_damage()
 
+
 			# Colisão lateral/baixo
 			else:
+
 				if target.enemy_power > self.power:
 					take_damage()
 				else:
@@ -379,6 +381,7 @@ func take_damage():
 
 	start_invincibility()
 
+
 func start_invincibility():
 	invincible = true
 
@@ -401,6 +404,7 @@ func start_invincibility():
 func show_shield_break_effect():
 	$ShieldBreakSFX.play()
 
+	# opcional: flash
 	modulate = Color(1, 1, 1, 1)
 	await get_tree().create_timer(0.1).timeout
 	modulate = Color(1, 1, 1, 1)
@@ -458,10 +462,12 @@ func is_pushing() -> bool:
 	if dir == 0:
 		return false
 	
+	# bateu na parede e não anda
 	if is_on_wall() and abs(velocity.x) < 5:
 		return true
 	
 	return false
+
 
 func is_on_edge() -> bool:
 	if not is_on_floor():
@@ -481,8 +487,9 @@ func is_on_edge() -> bool:
 
 	return result.is_empty()
 
-# encolhimento
+#encolhimento
 func apply_shrink(scale_factor: float):
+
 	if is_small:
 		return
 
@@ -499,6 +506,7 @@ func apply_shrink(scale_factor: float):
 	)
 
 func reset_size():
+
 	if not is_small:
 		return
 
@@ -515,11 +523,12 @@ func reset_size():
 	)
 	
 func iniciar_final_de_fase():
+
 	final_da_fase = true
 	velocity.x = SPEED
 	anim.play("walk")
 
-# AGUA
+#AGUA
 func _on_water_area_body_entered(body):
 	if body == self:
 		in_water = true
@@ -565,6 +574,7 @@ func swim_state():
 		velocity = velocity.lerp(Vector2.ZERO, 0.1)
 		velocity.y = sin(Time.get_ticks_msec() * 0.005) * 15
 		
+		# mantém a direção que estava nadando
 		rotation = lerp_angle(rotation, water_last_rotation, 0.1)
 		
 		anim.play("water_idle")
