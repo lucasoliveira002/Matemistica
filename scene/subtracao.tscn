@@ -36,6 +36,8 @@
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="34_icwjv"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="34_jwldu"]
 [ext_resource type="Texture2D" uid="uid://cj145umfrsvoe" path="res://sprites/itens/mate-crystals/subtracao.png" id="36_dsfhj"]
+[ext_resource type="PackedScene" uid="uid://bdt7l24wodfw7" path="res://entities/npc/giravalo.tscn" id="37_41wi6"]
+[ext_resource type="PackedScene" uid="uid://d3nhem10y48w8" path="res://popup/curiosidade.tscn" id="38_vn0re"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0tcsy"]
 texture = ExtResource("1_t8s7i")
@@ -763,3 +765,12 @@ textura_custom = ExtResource("36_dsfhj")
 position = Vector2(0, -132)
 shape = SubResource("RectangleShape2D_dsfhj")
 script = SubResource("GDScript_758gs")
+
+[node name="Curiosidade" type="Node2D" parent="." unique_id=136583556]
+
+[node name="Giravalo" parent="Curiosidade" unique_id=1099744148 node_paths=PackedStringArray("curiosidades") instance=ExtResource("37_41wi6")]
+position = Vector2(987, 5)
+curiosidades = NodePath("../Curiosidade")
+
+[node name="Curiosidade" parent="Curiosidade" unique_id=959101341 instance=ExtResource("38_vn0re")]
+falas = Array[String](["A subtração diminue o valor dos números, igual a calvice que diminue os fios de cabelo"])

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://d3nhem10y48w8"]
+
+[ext_resource type="Script" uid="uid://bt8kfysi303mg" path="res://scrips/curiosidade/curiosidade.gd" id="1_thobo"]
+[ext_resource type="Texture2D" uid="uid://buf753liyyq84" path="res://sprites/npcs/giravalo/quadro0003.png" id="2_thobo"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="3_2b6tr"]
+
+[node name="Curiosidade" type="CanvasLayer" unique_id=959101341]
+process_mode = 3
+script = ExtResource("1_thobo")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=287495142]
+offset_left = 49.0
+offset_top = 31.0
+offset_right = 434.0
+offset_bottom = 245.0
+color = Color(0.7616423, 0, 0.101730384, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=762919698]
+offset_left = 58.0
+offset_top = 39.0
+offset_right = 423.0
+offset_bottom = 236.0
+color = Color(0.20758128, 0.4377332, 0.5184937, 1)
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=1352963761]
+layout_mode = 0
+offset_left = 233.0
+offset_top = 1.0
+offset_right = 364.0
+offset_bottom = 140.0
+texture = ExtResource("2_thobo")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=30427743]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 31.0
+offset_right = 245.0
+offset_bottom = 187.0
+theme_override_fonts/font = ExtResource("3_2b6tr")
+
+[node name="Okay" type="Button" parent="." unique_id=654257057]
+offset_left = 329.0
+offset_top = 181.0
+offset_right = 377.0
+offset_bottom = 212.0
+text = "Okay"
+
+[node name="Title" type="Label" parent="." unique_id=881255021]
+offset_left = 74.0
+offset_top = 42.0
+offset_right = 296.0
+offset_bottom = 65.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_2b6tr")
+text = "Curiosidade do Giravalo:"
+
+[connection signal="pressed" from="Okay" to="." method="_on_okay_pressed"]

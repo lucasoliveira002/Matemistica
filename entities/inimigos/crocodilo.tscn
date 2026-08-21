@@ -43,7 +43,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8r2qb"]
-size = Vector2(10.088561, 59.444225)
+size = Vector2(10.088561, 50.63767)
 
 [node name="Crocodilo" type="CharacterBody2D" unique_id=1769072046]
 script = ExtResource("1_8r2qb")
@@ -53,10 +53,10 @@ position = Vector2(0.5, 2)
 shape = SubResource("RectangleShape2D_k86gf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1441224268]
-scale = Vector2(0.09, 0.09)
+scale = Vector2(0.08, 0.08)
 sprite_frames = SubResource("SpriteFrames_uqgc2")
 animation = &"walk"
-frame_progress = 0.17190139
+frame_progress = 0.9751175
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1028854044]
 
@@ -72,7 +72,7 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1258172231]
-position = Vector2(-0.4049138, 0.3867507)
+position = Vector2(-0.40491346, 0.3867507)
 rotation = -1.5707964
 scale = Vector2(1.7634366, 1.1034888)
 shape = SubResource("RectangleShape2D_8r2qb")

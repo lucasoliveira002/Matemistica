@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://jrqy2gmrt685" path="res://imagens/4.png" id="13_4hn7j"]
 [ext_resource type="AudioStream" uid="uid://br3061wl4ajht" path="res://sounds/efx/magical_3.ogg" id="13_k2qo2"]
 [ext_resource type="Texture2D" uid="uid://dwl2lwvyyc83s" path="res://imagens/ui_sound.png" id="13_vrr60"]
+[ext_resource type="Texture2D" uid="uid://drffw71kkox2v" path="res://imagens/Indo ali estudar matemática.png" id="14_74dho"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkblr"]
 bg_color = Color(0.08627451, 0.54509807, 1, 1)
@@ -27,6 +28,7 @@ process_mode = 3
 script = ExtResource("1_pfehf")
 sons = Array[AudioStream]([ExtResource("2_vrr60"), ExtResource("3_k2qo2"), ExtResource("4_4hn7j"), ExtResource("7_aaugh"), ExtResource("3_aaugh"), ExtResource("4_og0rg"), ExtResource("5_wbysv"), ExtResource("6_a3x2p"), ExtResource("7_qkblr"), ExtResource("11_74dho"), ExtResource("12_pqukg")])
 imagem_codigo_1 = ExtResource("13_4hn7j")
+imagem_codigo_2 = ExtResource("14_74dho")
 som_codigo_secreto = ExtResource("13_k2qo2")
 
 [node name="UiSound" type="Sprite2D" parent="." unique_id=1828560105]

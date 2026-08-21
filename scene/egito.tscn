@@ -21,6 +21,9 @@
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="17_2apjf"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="18_d1kke"]
 [ext_resource type="Texture2D" uid="uid://duptipcg7s2w1" path="res://sprites/itens/mate-crystals/divisao.png" id="20_a2awv"]
+[ext_resource type="PackedScene" uid="uid://deg3umjiw0cv4" path="res://entities/inimigos/crocodilo.tscn" id="22_t1g7y"]
+[ext_resource type="PackedScene" uid="uid://bdt7l24wodfw7" path="res://entities/npc/giravalo.tscn" id="23_k6pqw"]
+[ext_resource type="PackedScene" uid="uid://d3nhem10y48w8" path="res://popup/curiosidade.tscn" id="24_xujeq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u0s80"]
 texture = ExtResource("1_0qfxq")
@@ -315,3 +318,16 @@ position = Vector2(1675, 164)
 
 [node name="Panela2" parent="Inimigos" unique_id=153610371 instance=ExtResource("14_y1j25")]
 position = Vector2(507, 205)
+
+[node name="Crocodilo" parent="Inimigos" unique_id=1769072046 instance=ExtResource("22_t1g7y")]
+position = Vector2(2600, 51)
+crocodile_scene = ExtResource("22_t1g7y")
+
+[node name="Curiosidade" type="Node2D" parent="." unique_id=2110601077]
+
+[node name="Giravalo" parent="Curiosidade" unique_id=1099744148 node_paths=PackedStringArray("curiosidades") instance=ExtResource("23_k6pqw")]
+position = Vector2(2671, -252)
+curiosidades = NodePath("../Curiosidade")
+
+[node name="Curiosidade" parent="Curiosidade" unique_id=959101341 instance=ExtResource("24_xujeq")]
+falas = Array[String](["A divisão nem sempre dá um resultado exato e vígulas são necessárias."])

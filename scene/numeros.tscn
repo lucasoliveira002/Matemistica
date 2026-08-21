@@ -40,6 +40,8 @@
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="29_qjhxy"]
 [ext_resource type="PackedScene" uid="uid://5y6vw1msnsc8" path="res://scene/game.tscn" id="30_41wuw"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="39_kap46"]
+[ext_resource type="PackedScene" uid="uid://bdt7l24wodfw7" path="res://entities/npc/giravalo.tscn" id="41_mnmh3"]
+[ext_resource type="PackedScene" uid="uid://d3nhem10y48w8" path="res://popup/curiosidade.tscn" id="42_gp2ey"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mikvl"]
 animations = [{
@@ -521,5 +523,14 @@ script = SubResource("GDScript_cijmq")
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("39_kap46")]
 position = Vector2(4785, 129)
+
+[node name="Curiosidade" type="Node2D" parent="." unique_id=172196438]
+
+[node name="Giravalo" parent="Curiosidade" unique_id=1253063954 node_paths=PackedStringArray("curiosidades") instance=ExtResource("41_mnmh3")]
+position = Vector2(2494, 33)
+curiosidades = NodePath("../Curiosidade")
+
+[node name="Curiosidade" parent="Curiosidade" unique_id=959101341 instance=ExtResource("42_gp2ey")]
+falas = Array[String](["O último número a ser criado foi o ZERO, acho que meus professores vão zerar esse trabalho"])
 
 [editable path="LevelEnd"]

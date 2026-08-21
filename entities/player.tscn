@@ -24,7 +24,6 @@
 [ext_resource type="Texture2D" uid="uid://c6c8xvfmvdwk2" path="res://sprites/Gaivota/idle/espera0009.png" id="11_ib8tg"]
 [ext_resource type="Texture2D" uid="uid://bxp5jomd7o1h1" path="res://sprites/Gaivota/walk/walk8.png" id="12_cgp7q"]
 [ext_resource type="Texture2D" uid="uid://rg0ytmxc6ldb" path="res://sprites/Gaivota/idle/espera0008.png" id="12_rcwxb"]
-[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="13_kdgjc"]
 [ext_resource type="Texture2D" uid="uid://drerr8imfypub" path="res://sprites/Gaivota/empurrando/quadro0000.png" id="15_rcwxb"]
 [ext_resource type="Texture2D" uid="uid://b42v0hd0s5nr4" path="res://sprites/Gaivota/empurrando/quadro0001.png" id="16_d2i2q"]
 [ext_resource type="AudioStream" uid="uid://dp0a8qfbmqesw" path="res://sounds/efx/jump.mp3" id="24_fruft"]
@@ -36,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://cw2v1i361qe6p" path="res://sprites/Gaivota/water/idle_water.png" id="28_1sc42"]
 [ext_resource type="Texture2D" uid="uid://cevj844iq8agy" path="res://sprites/Gaivota/water/swim/quadro0000.png" id="29_0t50q"]
 [ext_resource type="Texture2D" uid="uid://cjwob3b3e4b17" path="res://sprites/Gaivota/water/swim/quadro0001.png" id="30_5qcl2"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="31_y10x8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u3f3p"]
 radius = 8.0
@@ -294,11 +294,14 @@ debug_color = Color(0.9581786, 0, 0.53119344, 0.41960785)
 one_shot = true
 
 [node name="Label" type="Label" parent="." unique_id=1751111930]
-offset_left = -21.0
-offset_top = -41.0
-offset_right = 19.0
-offset_bottom = -18.0
-theme_override_fonts/font = ExtResource("13_kdgjc")
+offset_left = -20.0
+offset_top = -32.0
+offset_right = 20.0
+offset_bottom = -9.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("31_y10x8")
+text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
