@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://bm50iesfxoah0" path="res://sounds/musics/negativos_music.mp3" id="7_jp7ec"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="8_ddrhg"]
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="9_hqbbo"]
+[ext_resource type="PackedScene" uid="uid://bu6ph4gb45k08" path="res://ui/Hud2.tscn" id="9_yumdq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jp7ec"]
 texture = ExtResource("5_hqbbo")
@@ -142,6 +143,8 @@ position = Vector2(7484, 121)
 stream = ExtResource("7_jp7ec")
 volume_db = -5.0
 autoplay = true
+
+[node name="Hud2" parent="." unique_id=895589568 instance=ExtResource("9_yumdq")]
 
 [node name="LevelIntro" parent="." unique_id=1471852049 instance=ExtResource("4_ddrhg")]
 visible = false

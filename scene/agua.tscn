@@ -49,6 +49,7 @@
 [ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="44_j05eh"]
 [ext_resource type="PackedScene" uid="uid://hekq5c1dap7n" path="res://entities/recursos/correnteza.tscn" id="45_j05eh"]
 [ext_resource type="PackedScene" uid="uid://dsejdp4pns817" path="res://entities/inimigos/tubarao.tscn" id="48_i5as5"]
+[ext_resource type="PackedScene" uid="uid://bu6ph4gb45k08" path="res://ui/Hud2.tscn" id="49_10hn3"]
 [ext_resource type="Script" uid="uid://2gyiam6i3jlt" path="res://scrips/ajuda/ajuda.gd" id="50_6cvk7"]
 [ext_resource type="PackedScene" uid="uid://cgyif8ho7bwat" path="res://popup/ajuda1.tscn" id="51_10hn3"]
 
@@ -2506,6 +2507,8 @@ autoplay = true
 script = ExtResource("17_vbtqe")
 
 [node name="Hud" parent="." unique_id=1357757668 instance=ExtResource("30_ruusg")]
+
+[node name="Hud2" parent="." unique_id=895589568 instance=ExtResource("49_10hn3")]
 
 [node name="LevelIntro" parent="." unique_id=1471852049 instance=ExtResource("35_d6u63")]
 visible = false

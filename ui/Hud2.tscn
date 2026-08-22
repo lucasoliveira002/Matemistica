@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bu6ph4gb45k08"]
+
+[ext_resource type="Script" uid="uid://b0uec5va3bt1i" path="res://scrips/ui/hud_2.gd" id="1_sm4qf"]
+[ext_resource type="Texture2D" uid="uid://c8aiwjaaunr3h" path="res://sprites/Square Buttons/Up Square Button.png" id="2_o6go8"]
+[ext_resource type="Texture2D" uid="uid://bw2ui3kxwfjx0" path="res://sprites/Square Buttons/Back Square Button.png" id="3_ab0pr"]
+[ext_resource type="Texture2D" uid="uid://cxl1rs5sujayu" path="res://sprites/Square Buttons/Next Square Button.png" id="4_2cup0"]
+[ext_resource type="Texture2D" uid="uid://dl0gyjq75csnn" path="res://sprites/Square Buttons/Down Square Button.png" id="5_ejost"]
+[ext_resource type="Texture2D" uid="uid://dm3gbyhed4kld" path="res://sprites/Square Buttons/Pause Square Button.png" id="6_j81os"]
+[ext_resource type="Texture2D" uid="uid://ybxruscyydjy" path="res://sprites/Square Buttons/Questionmark Square Button.png" id="7_37ln1"]
+
+[node name="Hud2" type="CanvasLayer" unique_id=895589568]
+script = ExtResource("1_sm4qf")
+
+[node name="Control" type="Control" parent="." unique_id=1173701656]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ButtonUp" type="Button" parent="Control" unique_id=1759363348]
+modulate = Color(1, 1, 1, 0.5058824)
+layout_mode = 0
+offset_left = 55.999996
+offset_top = 147.00002
+offset_right = 264.0
+offset_bottom = 355.0
+scale = Vector2(0.17, 0.17)
+icon = ExtResource("2_o6go8")
+
+[node name="ButtonLeft" type="Button" parent="Control" unique_id=245359158]
+modulate = Color(1, 1, 1, 0.5058824)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 184.00002
+offset_right = 228.0
+offset_bottom = 392.0
+scale = Vector2(0.17, 0.17)
+icon = ExtResource("3_ab0pr")
+
+[node name="ButtonRight" type="Button" parent="Control" unique_id=201011705]
+modulate = Color(1, 1, 1, 0.5058824)
+layout_mode = 0
+offset_left = 90.000015
+offset_top = 184.00002
+offset_right = 298.0
+offset_bottom = 392.0
+scale = Vector2(0.17, 0.17)
+icon = ExtResource("4_2cup0")
+
+[node name="ButtonDown" type="Button" parent="Control" unique_id=1982555814]
+modulate = Color(1, 1, 1, 0.5058824)
+layout_mode = 0
+offset_left = 56.000008
+offset_top = 220.00002
+offset_right = 264.0
+offset_bottom = 428.0
+scale = Vector2(0.17, 0.17)
+icon = ExtResource("5_ejost")
+
+[node name="ButtonEspace" type="Button" parent="Control" unique_id=1770655609]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 194.0
+offset_right = 441.0
+offset_bottom = 238.0
+
+[node name="ButtonPause" type="Button" parent="Control" unique_id=931136284]
+modulate = Color(1, 1, 1, 0.5058824)
+layout_mode = 0
+offset_left = 431.0
+offset_top = 45.0
+offset_right = 639.0
+offset_bottom = 253.0
+scale = Vector2(0.12, 0.12)
+icon = ExtResource("6_j81os")
+
+[node name="ButtonDebug" type="Button" parent="Control" unique_id=1247277318]
+modulate = Color(1, 1, 1, 0.5058824)
+layout_mode = 0
+offset_left = 431.0
+offset_top = 86.0
+offset_right = 639.0
+offset_bottom = 294.0
+scale = Vector2(0.12, 0.12)
+icon = ExtResource("7_37ln1")
+
+[node name="ButtonInteract" type="Button" parent="Control" unique_id=718979998]
+layout_mode = 0
+offset_left = 433.0
+offset_top = 126.0
+offset_right = 460.0
+offset_bottom = 158.0
+text = "E"
+
+[connection signal="button_down" from="Control/ButtonUp" to="." method="_on_button_up_button_down"]
+[connection signal="button_up" from="Control/ButtonUp" to="." method="_on_button_up_button_up"]
+[connection signal="button_down" from="Control/ButtonLeft" to="." method="_on_button_left_button_down"]
+[connection signal="button_up" from="Control/ButtonLeft" to="." method="_on_button_left_button_up"]
+[connection signal="button_down" from="Control/ButtonRight" to="." method="_on_button_right_button_down"]
+[connection signal="button_up" from="Control/ButtonRight" to="." method="_on_button_right_button_up"]
+[connection signal="button_down" from="Control/ButtonDown" to="." method="_on_button_down_button_down"]
+[connection signal="button_up" from="Control/ButtonDown" to="." method="_on_button_down_button_up"]
+[connection signal="button_down" from="Control/ButtonEspace" to="." method="_on_button_espace_button_down"]
+[connection signal="button_up" from="Control/ButtonEspace" to="." method="_on_button_espace_button_up"]
+[connection signal="button_down" from="Control/ButtonPause" to="." method="_on_button_pause_button_down"]
+[connection signal="button_up" from="Control/ButtonPause" to="." method="_on_button_pause_button_up"]
+[connection signal="button_down" from="Control/ButtonDebug" to="." method="_on_button_debug_button_down"]
+[connection signal="pressed" from="Control/ButtonDebug" to="." method="_on_button_debug_pressed"]
+[connection signal="button_down" from="Control/ButtonInteract" to="." method="_on_button_interact_button_down"]

@@ -39,6 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://deg3umjiw0cv4" path="res://entities/inimigos/crocodilo.tscn" id="27_cijmq"]
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="29_qjhxy"]
 [ext_resource type="PackedScene" uid="uid://5y6vw1msnsc8" path="res://scene/game.tscn" id="30_41wuw"]
+[ext_resource type="PackedScene" uid="uid://bu6ph4gb45k08" path="res://ui/Hud2.tscn" id="35_gp2ey"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="39_kap46"]
 [ext_resource type="PackedScene" uid="uid://bdt7l24wodfw7" path="res://entities/npc/giravalo.tscn" id="41_mnmh3"]
 [ext_resource type="PackedScene" uid="uid://d3nhem10y48w8" path="res://popup/curiosidade.tscn" id="42_gp2ey"]
@@ -493,6 +494,8 @@ position = Vector2(76, 139)
 
 [node name="Debug" type="Node2D" parent="." unique_id=2112458327]
 script = ExtResource("4_ykn86")
+
+[node name="Hud2" parent="." unique_id=895589568 instance=ExtResource("35_gp2ey")]
 
 [node name="PauseMenu" parent="." unique_id=339607794 instance=ExtResource("5_fkrol")]
 visible = false

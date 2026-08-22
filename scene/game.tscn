@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dyeqkpv6m65vd" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/3 - Tropics/Background parts/5 - Sky_color.png" id="4_ll5lq"]
 [ext_resource type="Texture2D" uid="uid://dqvur4oyte1sd" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/5 - Misc. universal tiles/Lava_frames (16 x 32).png" id="4_sng2h"]
 [ext_resource type="Texture2D" uid="uid://bhnsilsejlaqj" path="res://sprites/parallax/rise2.png" id="5_17rxn"]
+[ext_resource type="PackedScene" uid="uid://bu6ph4gb45k08" path="res://ui/Hud2.tscn" id="5_kv4hp"]
 [ext_resource type="Texture2D" uid="uid://d4b4q7k33clwm" path="res://sprites/fases/jardins_somados/generic_platformer_tiles.png" id="6_ca6q5"]
 [ext_resource type="PackedScene" uid="uid://dl7flf8ntrxps" path="res://entities/abaco.tscn" id="6_jhlss"]
 [ext_resource type="Texture2D" uid="uid://ct5ys06nlv1h6" path="res://sprites/parallax/muro.png" id="7_yq8tf"]
@@ -1760,6 +1761,8 @@ z_index = 19
 position = Vector2(71, 72)
 
 [node name="Hud" parent="." unique_id=1357757668 instance=ExtResource("30_0halo")]
+
+[node name="Hud2" parent="." unique_id=895589568 instance=ExtResource("5_kv4hp")]
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1909026920]
 

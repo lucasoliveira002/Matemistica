@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bxcf2qovdrj7v" path="res://sprites/parallax/egito/3.png" id="3_fp34s"]
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="3_u0s80"]
 [ext_resource type="Texture2D" uid="uid://derx4hwcxgtst" path="res://sprites/parallax/egito/4.png" id="4_jtgoa"]
+[ext_resource type="PackedScene" uid="uid://bu6ph4gb45k08" path="res://ui/Hud2.tscn" id="4_xujeq"]
 [ext_resource type="PackedScene" uid="uid://bnj1d0vypwt1m" path="res://entities/npc/dromedario.tscn" id="6_fdg0f"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="10_baxxi"]
 [ext_resource type="PackedScene" uid="uid://d4n2vq4jgxnhc" path="res://entities/inimigos/mumia.tscn" id="11_58tde"]
@@ -126,6 +127,8 @@ script = ExtResource("1_uhhj2")
 proxima_fase = ExtResource("2_k6o4b")
 
 [node name="Hud" parent="." unique_id=1357757668 instance=ExtResource("2_bc0q2")]
+
+[node name="Hud2" parent="." unique_id=895589568 instance=ExtResource("4_xujeq")]
 
 [node name="Parallax" type="Node2D" parent="." unique_id=778010937]
 position = Vector2(40, 94)

@@ -12,6 +12,7 @@ var distancia = 1000
 
 
 func _ready() -> void:
+	add_to_group("pause_menu")
 	visible = false
 	get_tree().paused = false
 	
@@ -26,12 +27,13 @@ func _ready() -> void:
 	menu.position.x += distancia
 
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):
-		if get_tree().paused:
-			fechar_pause()
-		else:
-			abrir_pause()
+func _on_button_pause_button_down():
+	var pause_menu = get_node("/root/PAUSE") # ou caminho real do seu pause
+
+	if pause_menu.visible:
+		pause_menu.fechar_pause()
+	else:
+		pause_menu.abrir_pause()
 
 
 func abrir_pause():

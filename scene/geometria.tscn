@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://buuqvcims8w6g" path="res://sprites/fases/grecia/classical_ruin_tiles.png" id="2_n18p2"]
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="3_0v0a0"]
 [ext_resource type="Texture2D" uid="uid://k8fyfuicjkh0" path="res://sprites/parallax/grecia/3.png" id="3_2bthu"]
+[ext_resource type="PackedScene" uid="uid://bu6ph4gb45k08" path="res://ui/Hud2.tscn" id="3_pprf1"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="4_n18p2"]
 [ext_resource type="Texture2D" uid="uid://cdeiokfy6l6q0" path="res://sprites/parallax/grecia/4.png" id="4_s1gx7"]
 [ext_resource type="PackedScene" uid="uid://d076k6wu3wqai" path="res://entities/plataformas/circleenemy.tscn" id="5_0v0a0"]
@@ -1936,6 +1937,8 @@ tile_set = SubResource("TileSet_ndrk2")
 
 [node name="Player" parent="." unique_id=1178900941 instance=ExtResource("3_0v0a0")]
 position = Vector2(129, 50)
+
+[node name="Hud2" parent="." unique_id=895589568 instance=ExtResource("3_pprf1")]
 
 [node name="Debug" type="Node2D" parent="." unique_id=66041580]
 script = ExtResource("4_n18p2")

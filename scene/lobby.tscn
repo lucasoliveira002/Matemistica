@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="2_ofneh"]
 [ext_resource type="PackedScene" uid="uid://da7cksbfyth6b" path="res://entities/portais/portal.tscn" id="3_kfmeg"]
 [ext_resource type="AudioStream" uid="uid://dr8ji524eie82" path="res://sounds/musics/long_tail_blue.wav" id="4_ofneh"]
+[ext_resource type="PackedScene" uid="uid://bu6ph4gb45k08" path="res://ui/Hud2.tscn" id="8_rd1gc"]
 [ext_resource type="PackedScene" uid="uid://dhv6yoncrgg05" path="res://entities/portais/portal_egito.tscn" id="12_aflol"]
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="13_ydww0"]
 [ext_resource type="PackedScene" uid="uid://c34dkf4iakjjh" path="res://entities/inimigos/caracol.tscn" id="15_2d7tp"]
@@ -315,6 +316,8 @@ autoplay = true
 
 [node name="portal2" parent="." unique_id=987959462 instance=ExtResource("12_aflol")]
 position = Vector2(134, 76)
+
+[node name="Hud2" parent="." unique_id=895589568 instance=ExtResource("8_rd1gc")]
 
 [node name="PauseMenu" parent="." unique_id=339607794 instance=ExtResource("13_ydww0")]
 visible = false

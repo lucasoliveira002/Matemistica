@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://chi4ab4g16nqa" path="res://popup/pause_menu.tscn" id="13_l02f5"]
 [ext_resource type="PackedScene" uid="uid://dao8h5vrfjbke" path="res://ui/Tutorial.tscn" id="14_2mh3o"]
 [ext_resource type="PackedScene" uid="uid://cgyif8ho7bwat" path="res://popup/ajuda1.tscn" id="20_1gsx5"]
+[ext_resource type="PackedScene" uid="uid://bu6ph4gb45k08" path="res://ui/Hud2.tscn" id="22_ebune"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_nvmt1"]
 a = Vector2(-981, 232)
@@ -482,6 +483,8 @@ stream = ExtResource("11_6iio1")
 volume_db = -5.0
 autoplay = true
 script = ExtResource("12_l02f5")
+
+[node name="Hud2" parent="." unique_id=895589568 instance=ExtResource("22_ebune")]
 
 [node name="PauseMenu" parent="." unique_id=339607794 instance=ExtResource("13_l02f5")]
 visible = false

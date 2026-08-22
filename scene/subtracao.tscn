@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://o2s1tqn5j8ol" path="res://entities/recursos/shrinkray.tscn" id="29_qtoif"]
 [ext_resource type="PackedScene" uid="uid://byantmne7rsh4" path="res://entities/recursos/normalray.tscn" id="30_1pvn5"]
 [ext_resource type="AudioStream" uid="uid://dyvdisi4rjfml" path="res://sounds/musics/subtracao_music2.mp3" id="32_k86o3"]
+[ext_resource type="PackedScene" uid="uid://bu6ph4gb45k08" path="res://ui/Hud2.tscn" id="32_vn0re"]
 [ext_resource type="Script" uid="uid://ce5l2ten3nf74" path="res://scrips/music_player.gd" id="34_icwjv"]
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="34_jwldu"]
 [ext_resource type="Texture2D" uid="uid://cj145umfrsvoe" path="res://sprites/itens/mate-crystals/subtracao.png" id="36_dsfhj"]
@@ -535,6 +536,8 @@ script = ExtResource("1_34lcg")
 proxima_fase = ExtResource("2_dsfhj")
 
 [node name="Hud" parent="." unique_id=1357757668 instance=ExtResource("2_k86o3")]
+
+[node name="Hud2" parent="." unique_id=895589568 instance=ExtResource("32_vn0re")]
 
 [node name="Parallax" type="Node2D" parent="." unique_id=1100865641]
 position = Vector2(49, -57)
