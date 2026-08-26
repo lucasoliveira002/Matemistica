@@ -2005,10 +2005,15 @@ position = Vector2(34.37628, -50.13022)
 shape = SubResource("RectangleShape2D_0jy4g")
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("29_yk3to")]
-position = Vector2(2791, -449)
+position = Vector2(2920, -455)
 
 [node name="barreira" parent="." unique_id=614293495 instance=ExtResource("32_kv4hp")]
 position = Vector2(550, 55)
+
+[node name="barreiralava" parent="." unique_id=301452799 instance=ExtResource("32_kv4hp")]
+position = Vector2(1637, 77)
+rotation = 1.5694251
+scale = Vector2(1, 2.0802734)
 
 [connection signal="body_entered" from="AnimatableBody2D/ActivationArea" to="AnimatableBody2D" method="_on_activation_area_body_entered"]
 [connection signal="body_exited" from="AnimatableBody2D/ActivationArea" to="AnimatableBody2D" method="_on_activation_area_body_exited"]
