@@ -1,18 +1,125 @@
 [gd_scene format=3 uid="uid://d2gpcd3crp6l7"]
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_p70bg"]
-particle_flag_disable_z = true
-spread = 180.0
-initial_velocity_min = 275.72
-initial_velocity_max = 275.72
-gravity = Vector3(0, 100, 0)
+[ext_resource type="Script" uid="uid://c51yavsh230gi" path="res://scrips/recursos/explosion.gd" id="1_2j6en"]
+[ext_resource type="Texture2D" uid="uid://mehlqsj2iqr0" path="res://sprites/recursos/Free Smoke Fx  Pixel 06.png" id="1_dlvt0"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="2_qdxnn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlvt0"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(0, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdxnn"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(64, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2j6en"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(128, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1grf6"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(192, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3b73"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(256, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tu23d"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(320, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ro723"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(384, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1kjbj"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(448, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkdw6"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(512, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7i008"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(576, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxee7"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(640, 960, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4v27"]
+atlas = ExtResource("1_dlvt0")
+region = Rect2(704, 960, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_scy6d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlvt0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdxnn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2j6en")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1grf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3b73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tu23d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ro723")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1kjbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkdw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7i008")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxee7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4v27")
+}],
+"loop": false,
+"name": &"default",
+"speed": 20.0
+}]
 
 [node name="Explosion" type="Node2D" unique_id=1825078300]
+script = ExtResource("1_2j6en")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1817439483]
-emitting = false
-amount = 40
-lifetime = 0.4
-one_shot = true
-explosiveness = 1.0
-process_material = SubResource("ParticleProcessMaterial_p70bg")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1381281727]
+sprite_frames = SubResource("SpriteFrames_scy6d")
+autoplay = "default"
+frame = 7
+frame_progress = 0.9035244
+
+[node name="Label" type="Label" parent="." unique_id=218298821]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -10.0
+offset_right = 19.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9, 0.9)
+pivot_offset = Vector2(15.555556, 11.111112)
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_qdxnn")
+text = "100"

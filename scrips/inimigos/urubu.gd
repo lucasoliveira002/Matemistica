@@ -36,7 +36,7 @@ func go_to_dead_state():
 		return
 	
 	is_dead = true
-
+	Globals.score += 100
 	if hitbox:
 		hitbox.set_deferred("monitoring", false)
 		hitbox.set_deferred("monitorable", false)
@@ -49,7 +49,12 @@ func go_to_dead_state():
 
 	# efeito mola
 	apply_spring_effect()
-
+	
+	# efeito de morte
+	var explosion = preload("res://entities/recursos/explosion.tscn").instantiate()
+	get_tree().current_scene.add_child(explosion)
+	explosion.global_position = global_position
+	
 	queue_free()
 
 func apply_spring_effect():

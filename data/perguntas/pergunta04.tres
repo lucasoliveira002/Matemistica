@@ -4,4 +4,7 @@
 
 [resource]
 script = ExtResource("1_w5s3w")
+pergunta = "Em romano o número VV
+equivale a 10?"
+alternativas = Array[String](["Não", "Sim"])
 metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

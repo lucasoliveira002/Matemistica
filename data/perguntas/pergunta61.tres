@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://2kgs7yid6cls"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_5r7r1"]
+
+[resource]
+script = ExtResource("1_5r7r1")
+pergunta = "Qual polígono possue SOMENTE
+3 lados"
+alternativas = Array[String](["Quadrado", "Retângulo", "Triângulo", "Circulo"])
+correta = 2
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

@@ -4,4 +4,9 @@
 
 [resource]
 script = ExtResource("1_s1xmd")
+pergunta = "Qual seria o resultado
+dessa minha conta?
+4 + 6 + 5"
+alternativas = Array[String](["10", "14", "15", "18"])
+correta = 2
 metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

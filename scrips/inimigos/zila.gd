@@ -120,19 +120,15 @@ func go_to_dead_state():
 	if is_dead:
 		return
 
-
 	is_dead = true
-
+	Globals.score += 100
 
 	if hitbox:
-
 		hitbox.set_deferred("monitoring", false)
 		hitbox.set_deferred("monitorable", false)
 
-
 	set_collision_layer(0)
 	set_collision_mask(0)
-
 
 	if label_power:
 		label_power.visible = false

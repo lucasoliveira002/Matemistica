@@ -71,7 +71,9 @@ func go_to_dead_state():
 		return
 	
 	is_dead = true
-
+	
+	Globals.score += 100
+	
 	if hitbox:
 		hitbox.set_deferred("monitoring", false)
 		hitbox.set_deferred("monitorable", false)

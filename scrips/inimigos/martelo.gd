@@ -133,12 +133,13 @@ func go_to_dead_state():
 	if status == SharkState.DEAD:
 		return
 
-
 	status = SharkState.DEAD
 
-
 	Globals.score += 100
-
+	# efeito de morte
+	var explosion = preload("res://entities/recursos/explosion.tscn").instantiate()
+	get_tree().current_scene.add_child(explosion)
+	explosion.global_position = global_position
 
 	var player = get_tree().get_first_node_in_group("player")
 

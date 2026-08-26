@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://bx4mmc6n3moy3" path="res://ui/hud.tscn" id="30_0halo"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="30_yk3to"]
 [ext_resource type="PackedScene" uid="uid://cc5y2clwtmfax" path="res://entities/recursos/ShieldBox.tscn" id="31_0halo"]
+[ext_resource type="Resource" uid="uid://dmqpctm4q3bpd" path="res://data/perguntas/pergunta11.tres" id="31_kv4hp"]
 [ext_resource type="PackedScene" uid="uid://cokfio3votsbl" path="res://entities/npc/macaco.tscn" id="32_8p2gu"]
 [ext_resource type="PackedScene" uid="uid://copecwxo83iqb" path="res://entities/plataformas/barreira.tscn" id="32_kv4hp"]
 
@@ -1993,6 +1994,7 @@ position = Vector2(152, -26)
 
 [node name="Macaco" parent="." unique_id=1099744148 node_paths=PackedStringArray("barreira") instance=ExtResource("32_8p2gu")]
 position = Vector2(503, 20)
+pergunta_data = ExtResource("31_kv4hp")
 barreira = NodePath("../barreira")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2073441949]

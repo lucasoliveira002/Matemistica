@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_0coyo")
-pergunta = "Eu sou muito ruim em contas, estava 
+pergunta = "Eu estava 
 andando e peguei 3 pedras e depois 
 mais 2. Com  quantas eu estou?"
 alternativas = Array[String](["2", "6", "5", "3"])

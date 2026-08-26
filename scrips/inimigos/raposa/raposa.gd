@@ -103,7 +103,9 @@ func go_to_dead_state():
 		return
 	
 	is_dead = true
-
+	
+	Globals.score += 100
+	
 	# para o timer
 	shoot_timer.stop()
 

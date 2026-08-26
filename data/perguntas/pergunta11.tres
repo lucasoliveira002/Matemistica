@@ -4,4 +4,9 @@
 
 [resource]
 script = ExtResource("1_ddnjx")
+pergunta = "Se eu tenho 10 maçãs
+e compro mais 2, com 
+quantas maçãs eu fico?"
+alternativas = Array[String](["10", "11", "12", "13"])
+correta = 2
 metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

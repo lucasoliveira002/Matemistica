@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://bgfyp1xdu8pk0"]
+
+[ext_resource type="Script" uid="uid://sdoxl12a2ukn" path="res://scrips/inimigos/zila.gd" id="1_r8sjm"]
+[ext_resource type="Texture2D" uid="uid://cv845sq3orm7x" path="res://sprites/Dinos/Proceratosaurus/Attack_000.png" id="2_o2lue"]
+[ext_resource type="Texture2D" uid="uid://bi1utossi1ur7" path="res://sprites/Dinos/Proceratosaurus/Attack_001.png" id="3_yisbw"]
+[ext_resource type="Texture2D" uid="uid://c5t3q5yop6adq" path="res://sprites/Dinos/Proceratosaurus/Attack_002.png" id="4_dqfu3"]
+[ext_resource type="Texture2D" uid="uid://bmy6xxn7x62u6" path="res://sprites/Dinos/Proceratosaurus/Attack_003.png" id="5_xe00m"]
+[ext_resource type="Texture2D" uid="uid://cl000qaabv30h" path="res://sprites/Dinos/Proceratosaurus/Attack_004.png" id="6_0wloy"]
+[ext_resource type="Texture2D" uid="uid://dgrwmqvjq4l78" path="res://sprites/Dinos/Proceratosaurus/Attack_005.png" id="7_mpfhp"]
+[ext_resource type="Texture2D" uid="uid://c2y4kd5nh2lq8" path="res://sprites/Dinos/Proceratosaurus/Walk_000.png" id="7_oglp0"]
+[ext_resource type="Texture2D" uid="uid://c356qypskb744" path="res://sprites/Dinos/Proceratosaurus/Walk_001.png" id="8_2xc3l"]
+[ext_resource type="Texture2D" uid="uid://ch1n8let3s7nh" path="res://sprites/Dinos/Proceratosaurus/Attack_006.png" id="8_kylg1"]
+[ext_resource type="Texture2D" uid="uid://gdx08kmnlctf" path="res://sprites/Dinos/Proceratosaurus/Walk_002.png" id="9_o2lue"]
+[ext_resource type="Texture2D" uid="uid://draeos4jgf8su" path="res://sprites/Dinos/Proceratosaurus/Walk_003.png" id="10_yisbw"]
+[ext_resource type="Texture2D" uid="uid://dxs1pr3e7bh6y" path="res://sprites/Dinos/Proceratosaurus/Walk_004.png" id="11_dqfu3"]
+[ext_resource type="Texture2D" uid="uid://j27yfn207u0w" path="res://sprites/Dinos/Proceratosaurus/Walk_005.png" id="12_xe00m"]
+[ext_resource type="Texture2D" uid="uid://b05j8lf8888u7" path="res://sprites/Dinos/Proceratosaurus/Walk_006.png" id="13_0wloy"]
+[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="13_kylg1"]
+[ext_resource type="Texture2D" uid="uid://ccs6jl6uriber" path="res://sprites/Dinos/Proceratosaurus/Walk_007.png" id="14_mpfhp"]
+[ext_resource type="Texture2D" uid="uid://dyxu4lxqocuv3" path="res://sprites/Dinos/Proceratosaurus/Walk_008.png" id="15_kylg1"]
+[ext_resource type="Texture2D" uid="uid://cjxfpg1ptdfiv" path="res://sprites/Dinos/Proceratosaurus/Walk_009.png" id="16_susih"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bgcnx"]
+radius = 11.222894
+height = 23.766127
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cacvo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o2lue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_yisbw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dqfu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xe00m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0wloy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mpfhp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kylg1")
+}],
+"loop": false,
+"name": &"lingua",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_oglp0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2xc3l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_o2lue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_yisbw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dqfu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_xe00m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_0wloy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_mpfhp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_kylg1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_susih")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yutfc"]
+size = Vector2(37.62424, 16.000143)
+
+[node name="Dinossauro1" type="CharacterBody2D" unique_id=1184219790]
+script = ExtResource("1_r8sjm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1822976940]
+scale = Vector2(1.5051019, 1.514761)
+shape = SubResource("CapsuleShape2D_bgcnx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=819635644]
+position = Vector2(0, -1)
+scale = Vector2(0.07, 0.07)
+sprite_frames = SubResource("SpriteFrames_cacvo")
+animation = &"walk"
+
+[node name="GroundDetector" type="RayCast2D" parent="." unique_id=1019842436]
+position = Vector2(1, -3)
+scale = Vector2(1.5051019, 1.514761)
+target_position = Vector2(-26.576275, 21.785616)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=572851130]
+scale = Vector2(1.5051019, 1.514761)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1190613880]
+position = Vector2(0.66440684, 0)
+scale = Vector2(1.2008127, 1.56789)
+shape = SubResource("RectangleShape2D_yutfc")
+debug_color = Color(0.9675476, 0, 0.47658724, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=981158050]
+offset_left = -20.0
+offset_top = -37.0
+offset_right = 20.0
+offset_bottom = -14.0
+theme_override_fonts/font = ExtResource("13_kylg1")
+horizontal_alignment = 1
+vertical_alignment = 1

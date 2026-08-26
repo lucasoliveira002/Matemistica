@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://db4mkxq1rcfgd"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_26bfu"]
+
+[resource]
+script = ExtResource("1_26bfu")
+pergunta = "O Pentagono é um polígolo
+de 5 lados, já o Hexagono é
+um polígolo de...?"
+alternativas = Array[String](["4 lados", "5 lados", "6 lados", "7 lados"])
+correta = 2
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

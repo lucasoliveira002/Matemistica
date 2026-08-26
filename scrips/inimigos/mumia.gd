@@ -156,7 +156,9 @@ func go_to_dead_state():
 
 
 	is_dead = true
-
+	
+	Globals.score += 100
+	
 	state = EnemyState.DEAD
 
 	label_power.visible = false

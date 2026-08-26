@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://ct67v555gkkih"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_wvr7i"]
+
+[resource]
+script = ExtResource("1_wvr7i")
+pergunta = "Todo polígono terá o mesmo
+número de lados e de vertíces,
+dessa forma quantos vértices 
+tem um quadrado?"
+alternativas = Array[String](["4", "2", "3", "5"])
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

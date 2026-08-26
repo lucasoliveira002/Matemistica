@@ -81,7 +81,7 @@ func go_to_dead_state():
 		return
 	
 	is_dead = true
-
+	Globals.score += 100
 	# desliga interação com player
 	if hitbox:
 		hitbox.set_deferred("monitoring", false)
