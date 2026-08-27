@@ -1,0 +1,308 @@
+[gd_scene format=3 uid="uid://byoswmrngevd3"]
+
+[ext_resource type="Texture2D" uid="uid://mbmiq5dr6gd0" path="res://sprites/main/fundo.png" id="1_u0ggg"]
+[ext_resource type="Script" uid="uid://c7vrdureyaa1m" path="res://scrips/main/nova_main.gd" id="1_y051d"]
+[ext_resource type="Texture2D" uid="uid://dn3sgojduw317" path="res://sprites/main/oceano0000.png" id="2_uf13j"]
+[ext_resource type="Texture2D" uid="uid://dmrvj5ah010pr" path="res://sprites/main/nuvens.png" id="3_rhqul"]
+[ext_resource type="Texture2D" uid="uid://ccb6nb8sbe44w" path="res://sprites/main/oceano0001.png" id="3_ybc61"]
+[ext_resource type="Texture2D" uid="uid://dxqbhcjdpc8dp" path="res://sprites/main/oceano0002.png" id="4_y051d"]
+[ext_resource type="Texture2D" uid="uid://b7llxke8kvfly" path="res://sprites/main/farol.png" id="5_rhqul"]
+[ext_resource type="Texture2D" uid="uid://bv0jimx0jn4" path="res://sprites/main/ondas0000.png" id="6_m8x8r"]
+[ext_resource type="Texture2D" uid="uid://yxcxwbtxxtbo" path="res://sprites/main/ondas0001.png" id="7_3rewv"]
+[ext_resource type="Texture2D" uid="uid://d34ekxquofmbx" path="res://sprites/main/ondas0002.png" id="8_bljpr"]
+[ext_resource type="Texture2D" uid="uid://dd82hl3md2yab" path="res://sprites/main/ondas0003.png" id="9_p08dw"]
+[ext_resource type="Texture2D" uid="uid://cdx2dutk6bhiy" path="res://sprites/main/ondas0004.png" id="10_jwv41"]
+[ext_resource type="Texture2D" uid="uid://drdekxejj2tgu" path="res://sprites/main/titulo2.png" id="11_q841v"]
+[ext_resource type="AudioStream" uid="uid://cyxmkdh3dkqqq" path="res://sounds/musics/awesomeness.wav" id="12_uf13j"]
+[ext_resource type="Texture2D" uid="uid://piq62m31dkoi" path="res://imagens/black.png" id="15_3rewv"]
+[ext_resource type="Texture2D" uid="uid://curp6evg0faaa" path="res://sprites/main/ifsplogo.png" id="15_m8x8r"]
+[ext_resource type="FontFile" uid="uid://jpvifbte7fgk" path="res://fonts/Alegreya-VariableFont_wght.ttf" id="15_p08dw"]
+[ext_resource type="Texture2D" uid="uid://drffw71kkox2v" path="res://imagens/Indo ali estudar matemática.png" id="16_3rewv"]
+[ext_resource type="AudioStream" uid="uid://0fljbtmmu1v2" path="res://sounds/efx/kenta.mp3" id="18_bljpr"]
+[ext_resource type="Texture2D" uid="uid://cy1cp2llyrmgr" path="res://sprites/Gaivota/walk/walk1.png" id="20_2ex05"]
+[ext_resource type="Texture2D" uid="uid://brmacvxu6rxx1" path="res://sprites/Gaivota/walk/walk2.png" id="21_62vlc"]
+[ext_resource type="Texture2D" uid="uid://diif2yr4vi1ve" path="res://sprites/Gaivota/walk/walk3.png" id="22_biiu4"]
+[ext_resource type="Texture2D" uid="uid://8y5i15q2vr00" path="res://sprites/Gaivota/walk/walk4.png" id="23_ih5ik"]
+[ext_resource type="Texture2D" uid="uid://bcw157utjvfs1" path="res://sprites/Gaivota/walk/walk5.png" id="24_pgxdw"]
+[ext_resource type="Texture2D" uid="uid://cwpn3twvgm176" path="res://sprites/Gaivota/walk/walk6.png" id="25_l4js5"]
+[ext_resource type="Texture2D" uid="uid://biewxjk6ey48t" path="res://sprites/Gaivota/walk/walk7.png" id="26_hhblq"]
+[ext_resource type="Texture2D" uid="uid://bxp5jomd7o1h1" path="res://sprites/Gaivota/walk/walk8.png" id="27_i6th1"]
+[ext_resource type="Texture2D" uid="uid://b6bn6usax21bl" path="res://sprites/inimigos/caracol/walk/walk0000.png" id="28_6ori2"]
+[ext_resource type="Texture2D" uid="uid://bu2lk5yfeivqf" path="res://sprites/inimigos/caracol/walk/walk0001.png" id="29_ewr43"]
+[ext_resource type="Texture2D" uid="uid://dxuamrlb41xbq" path="res://sprites/inimigos/caracol/walk/walk0002.png" id="30_fcb8w"]
+[ext_resource type="Texture2D" uid="uid://c7hx7pj2b644v" path="res://sprites/inimigos/caracol/walk/walk0003.png" id="31_se64b"]
+[ext_resource type="Texture2D" uid="uid://cr2877h000abi" path="res://sprites/inimigos/caracol/walk/walk0004.png" id="32_qu3fa"]
+[ext_resource type="Texture2D" uid="uid://ctmbdwg4u4lxo" path="res://sprites/npcs/giravalo/quadro0000.png" id="33_ifryu"]
+[ext_resource type="Texture2D" uid="uid://cfb4h2dxly3r0" path="res://sprites/npcs/giravalo/quadro0001.png" id="34_mf4sp"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="35_62vlc"]
+[ext_resource type="Texture2D" uid="uid://duuos3mcsobds" path="res://sprites/npcs/giravalo/quadro0002.png" id="35_nje7f"]
+[ext_resource type="Texture2D" uid="uid://buf753liyyq84" path="res://sprites/npcs/giravalo/quadro0003.png" id="36_l4dd7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e4unf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_uf13j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ybc61")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_y051d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_agmiq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_m8x8r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3rewv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bljpr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_p08dw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jwv41")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vudu4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_2ex05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_62vlc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_biiu4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_ih5ik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_pgxdw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_l4js5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_hhblq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_i6th1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 16.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1pypa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_6ori2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_ewr43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_fcb8w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_se64b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_qu3fa")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r4w22"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33_ifryu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_mf4sp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_nje7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_l4dd7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="NovaMain" type="CanvasLayer" unique_id=1770428496]
+script = ExtResource("1_y051d")
+limite_esquerda = 0.0
+respawn_direita = 550.0
+velocidade_entrada = 400.0
+posicao_final_titulo_x = 310.0
+amplitude_flutuacao = 5.0
+
+[node name="Fundo" type="Sprite2D" parent="." unique_id=56467654]
+position = Vector2(239, 140)
+scale = Vector2(0.069, 0.069)
+texture = ExtResource("1_u0ggg")
+
+[node name="Nuvens" type="Sprite2D" parent="." unique_id=258736422]
+position = Vector2(238, 131)
+scale = Vector2(0.069, 0.069)
+texture = ExtResource("3_rhqul")
+
+[node name="oceano" type="AnimatedSprite2D" parent="." unique_id=1471046452]
+position = Vector2(238, 140)
+scale = Vector2(0.069, 0.069)
+sprite_frames = SubResource("SpriteFrames_e4unf")
+autoplay = "default"
+frame_progress = 0.86336213
+
+[node name="Farol" type="Sprite2D" parent="." unique_id=2143742782]
+position = Vector2(237.99998, 146)
+scale = Vector2(0.069, 0.069)
+texture = ExtResource("5_rhqul")
+
+[node name="ondas" type="AnimatedSprite2D" parent="." unique_id=160734719]
+position = Vector2(233, 145)
+scale = Vector2(0.069, 0.069)
+sprite_frames = SubResource("SpriteFrames_agmiq")
+autoplay = "default"
+frame = 4
+frame_progress = 0.3439932
+
+[node name="Titulo" type="Sprite2D" parent="." unique_id=317426389]
+position = Vector2(-189, 78)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_q841v")
+
+[node name="bg_music" type="AudioStreamPlayer" parent="." unique_id=2135278851]
+stream = ExtResource("12_uf13j")
+
+[node name="Label" type="Label" parent="." unique_id=1978964218]
+offset_left = 387.0
+offset_top = 243.0
+offset_right = 468.0
+offset_bottom = 266.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("15_p08dw")
+theme_override_font_sizes/font_size = 13
+text = "Kentá 2026®"
+
+[node name="Animados" type="Node2D" parent="." unique_id=1743960437]
+
+[node name="animacao1" type="AnimatedSprite2D" parent="Animados" unique_id=521006338]
+position = Vector2(312, 134)
+scale = Vector2(0.057999983, 0.054500006)
+sprite_frames = SubResource("SpriteFrames_vudu4")
+autoplay = "default"
+frame = 4
+frame_progress = 0.5515349
+
+[node name="animacao2" type="AnimatedSprite2D" parent="Animados" unique_id=37074518]
+position = Vector2(302, 210.00002)
+scale = Vector2(0.03950001, 0.039999995)
+sprite_frames = SubResource("SpriteFrames_1pypa")
+autoplay = "default"
+frame = 1
+frame_progress = 0.6213952
+
+[node name="animacao3" type="AnimatedSprite2D" parent="Animados" unique_id=997777128]
+position = Vector2(311, 168.99997)
+scale = Vector2(0.05600004, 0.047999993)
+sprite_frames = SubResource("SpriteFrames_r4w22")
+autoplay = "default"
+frame = 1
+frame_progress = 0.4020191
+
+[node name="Splash" type="Sprite2D" parent="." unique_id=403938646]
+position = Vector2(240, 135)
+texture = ExtResource("15_3rewv")
+
+[node name="Ifsplogo" type="Sprite2D" parent="Splash" unique_id=849440628]
+position = Vector2(-9, 18.999992)
+scale = Vector2(0.49170125, 0.43719804)
+texture = ExtResource("15_m8x8r")
+
+[node name="Label" type="Label" parent="Splash" unique_id=751919548]
+offset_left = -158.0
+offset_top = -101.0
+offset_right = -32.0
+offset_bottom = -78.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.99607843, 1, 1, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("35_62vlc")
+text = "Um projeto do"
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=2105602390]
+position = Vector2(240, 135)
+texture = ExtResource("15_3rewv")
+
+[node name="IndoAliEstudarMatemática" type="Sprite2D" parent="Logo" unique_id=640110054]
+position = Vector2(-16, -11)
+scale = Vector2(0.504, 0.282)
+texture = ExtResource("16_3rewv")
+
+[node name="Label" type="Label" parent="Logo" unique_id=1592911692]
+offset_left = 64.0
+offset_top = 61.0
+offset_right = 159.0
+offset_bottom = 84.0
+theme_override_fonts/font = ExtResource("35_62vlc")
+text = "Apresenta"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2025962134]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LogoSound" type="AudioStreamPlayer" parent="." unique_id=878835898]
+stream = ExtResource("18_bljpr")
+volume_db = 20.0
+
+[node name="BotaoJogar" type="Button" parent="." unique_id=798561754]
+offset_left = 330.0
+offset_top = 116.0
+offset_right = 378.0
+offset_bottom = 147.0
+text = "Jogar"
+
+[node name="BotaoSair" type="Button" parent="." unique_id=1787456278]
+offset_left = 332.0
+offset_top = 156.0
+offset_right = 370.0
+offset_bottom = 187.0
+text = "Sair"
+
+[node name="BotaoCreditos" type="Button" parent="." unique_id=9499020]
+offset_left = 322.0
+offset_top = 193.0
+offset_right = 395.0
+offset_bottom = 224.0
+text = "Créditos"
+
+[connection signal="pressed" from="BotaoJogar" to="." method="_on_botao_jogar_pressed"]
