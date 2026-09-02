@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://kegulwkgxu2o"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_ye80b"]
+
+[resource]
+script = ExtResource("1_ye80b")
+pergunta = "Se eu tenho 10 bananas e quero 
+comer só metade delas agora
+quantas eu devo de comer?"
+alternativas = Array[String](["10", "4", "5", "2"])
+correta = 2
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

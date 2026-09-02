@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://bm3cos2lqs5l6"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_pscjc"]
+
+[resource]
+script = ExtResource("1_pscjc")
+pergunta = "Apenas números terminados com 0
+ou 5 podem ser divididos perfeitamente
+por 5. Dessa forma qual desses
+números é divisivel por 5?"
+alternativas = Array[String](["25", "78", "252", "13"])
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

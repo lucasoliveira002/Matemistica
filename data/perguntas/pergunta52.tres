@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://b1e5ayn3eod85"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_l1bnu"]
+
+[resource]
+script = ExtResource("1_l1bnu")
+pergunta = "O meu time Palbanana ganhou 4
+bolas, e quer dividir com os
+4 jogadores, quantas bolas
+cada jogador vai receber?"
+alternativas = Array[String](["4", "3", "2", "1"])
+correta = 3
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"
