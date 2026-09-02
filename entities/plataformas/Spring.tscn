@@ -20,7 +20,8 @@ modulate = Color(0.9411765, 0, 0.15294118, 1)
 scale = Vector2(-0.038484268, 0.03962775)
 
 [node name="Polygon2D" type="Polygon2D" parent="Sprite2D" unique_id=1715336606]
-position = Vector2(129.92322, -25.234842)
+position = Vector2(-129.92323, -25.234842)
+rotation = 3.1404815
 polygon = PackedVector2Array(77.95393, 151.40906, -129.92322, -201.87874, -337.80038, 151.40906)
 
 [node name="BounceArea" type="Area2D" parent="." unique_id=282164812]
