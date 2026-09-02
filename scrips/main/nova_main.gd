@@ -197,3 +197,7 @@ func _ativar_botoes():
 
 func _on_botao_jogar_pressed() -> void:
 	get_tree().change_scene_to_file("res://scene/cutsceneInicial.tscn")
+
+
+func _on_botao_sair_pressed() -> void:
+	get_tree().quit()

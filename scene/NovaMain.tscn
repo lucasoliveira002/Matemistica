@@ -37,6 +37,7 @@
 [ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="35_62vlc"]
 [ext_resource type="Texture2D" uid="uid://duuos3mcsobds" path="res://sprites/npcs/giravalo/quadro0002.png" id="35_nje7f"]
 [ext_resource type="Texture2D" uid="uid://buf753liyyq84" path="res://sprites/npcs/giravalo/quadro0003.png" id="36_l4dd7"]
+[ext_resource type="Theme" uid="uid://s2fn32bri88a" path="res://scene/defaultbottons.tres" id="38_biiu4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_e4unf"]
 animations = [{
@@ -287,22 +288,26 @@ volume_db = 20.0
 [node name="BotaoJogar" type="Button" parent="." unique_id=798561754]
 offset_left = 330.0
 offset_top = 116.0
-offset_right = 378.0
+offset_right = 384.0
 offset_bottom = 147.0
+theme = ExtResource("38_biiu4")
 text = "Jogar"
 
 [node name="BotaoSair" type="Button" parent="." unique_id=1787456278]
 offset_left = 332.0
 offset_top = 156.0
-offset_right = 370.0
+offset_right = 373.0
 offset_bottom = 187.0
+theme = ExtResource("38_biiu4")
 text = "Sair"
 
 [node name="BotaoCreditos" type="Button" parent="." unique_id=9499020]
 offset_left = 322.0
 offset_top = 193.0
-offset_right = 395.0
+offset_right = 403.0
 offset_bottom = 224.0
+theme = ExtResource("38_biiu4")
 text = "Créditos"
 
 [connection signal="pressed" from="BotaoJogar" to="." method="_on_botao_jogar_pressed"]
+[connection signal="pressed" from="BotaoSair" to="." method="_on_botao_sair_pressed"]
