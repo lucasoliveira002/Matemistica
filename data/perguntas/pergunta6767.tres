@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://b3vbtjtw3dp0t"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_pnm5m"]
+
+[resource]
+script = ExtResource("1_pnm5m")
+pergunta = "Agora vamos ver se consegue resolver mais uma!
+
+🍪 Você tinha 14 biscoitos e decidiu 
+dar 6 para seu amigo. 
+Quantos biscoitos sobraram?
+para seu amigo. Quantos sobraram?"
+alternativas = Array[String](["7", "8", "9", "6"])
+correta = 1
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

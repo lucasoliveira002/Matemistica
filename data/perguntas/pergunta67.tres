@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://cc42f10phkm6j"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_d8m66"]
+
+[resource]
+script = ExtResource("1_d8m66")
+pergunta = "Para passar pela barreira, resolva!
+
+🧸 Você tem 10 brinquedos e dá 3 
+para seu amigo. Quantos sobraram?"
+alternativas = Array[String](["6", "7", "9", "13"])
+correta = 1
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"
