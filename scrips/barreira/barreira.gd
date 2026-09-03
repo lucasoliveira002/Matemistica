@@ -1,3 +1,4 @@
+
 extends StaticBody2D
 
 var liberada = false
@@ -7,6 +8,7 @@ var liberada = false
 
 
 func liberar():
+	
 	if liberada:
 		return
 

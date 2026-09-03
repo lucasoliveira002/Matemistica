@@ -43,7 +43,9 @@
 [ext_resource type="PackedScene" uid="uid://cerv2ljokqfpt" path="res://entities/cristais/cristal_numeros.tscn" id="39_kap46"]
 [ext_resource type="PackedScene" uid="uid://bdt7l24wodfw7" path="res://entities/npc/giravalo.tscn" id="41_mnmh3"]
 [ext_resource type="PackedScene" uid="uid://d3nhem10y48w8" path="res://popup/curiosidade.tscn" id="42_gp2ey"]
+[ext_resource type="PackedScene" uid="uid://copecwxo83iqb" path="res://entities/plataformas/barreira.tscn" id="42_rs8oi"]
 [ext_resource type="PackedScene" uid="uid://bgfyp1xdu8pk0" path="res://entities/inimigos/dinossauro1.tscn" id="43_gp2ey"]
+[ext_resource type="PackedScene" uid="uid://sawy8mrpptk2" path="res://entities/itens_coletaveis/osso.tscn" id="43_vqkgg"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mikvl"]
 animations = [{
@@ -155,23 +157,6 @@ sources/0 = SubResource("TileSetAtlasSource_b50yn")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqlwu"]
 size = Vector2(29, 395)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kap46"]
-size = Vector2(20, 187)
-
-[sub_resource type="GDScript" id="GDScript_cijmq"]
-script/source = "extends CollisionShape2D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [node name="Numeros" type="Node2D" unique_id=1508923534]
 script = ExtResource("1_fihei")
 proxima_fase = ExtResource("30_41wuw")
@@ -221,7 +206,20 @@ repeat_size = Vector2(576, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D4" unique_id=1044348351]
 texture_repeat = 2
-position = Vector2(239, 11)
+position = Vector2(239, 17)
+scale = Vector2(1, 1.0576923)
+texture = ExtResource("4_1m2ah")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Parallax2D7" type="Parallax2D" parent="Parallax" unique_id=365547339]
+scroll_scale = Vector2(0.35, 1)
+repeat_size = Vector2(576, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D7" unique_id=496124164]
+texture_repeat = 2
+position = Vector2(239, 246)
+scale = Vector2(1, 2.201923)
 texture = ExtResource("4_1m2ah")
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
@@ -243,7 +241,56 @@ repeat_size = Vector2(576, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D6" unique_id=1998710570]
 texture_repeat = 2
-position = Vector2(239, 11)
+position = Vector2(238, 11)
+scale = Vector2(1.0034722, 1)
+texture = ExtResource("6_kfgky")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Parallax/Parallax2D6" unique_id=165834655]
+texture_repeat = 2
+position = Vector2(238, 56)
+scale = Vector2(1.0034722, 1)
+texture = ExtResource("6_kfgky")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Sprite2D3" type="Sprite2D" parent="Parallax/Parallax2D6" unique_id=1728419881]
+texture_repeat = 2
+position = Vector2(238, 88)
+scale = Vector2(1.0034722, 1)
+texture = ExtResource("6_kfgky")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Sprite2D4" type="Sprite2D" parent="Parallax/Parallax2D6" unique_id=2096505777]
+texture_repeat = 2
+position = Vector2(238, 119)
+scale = Vector2(1.0034722, 1)
+texture = ExtResource("6_kfgky")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Sprite2D5" type="Sprite2D" parent="Parallax/Parallax2D6" unique_id=1900850668]
+texture_repeat = 2
+position = Vector2(238, 147)
+scale = Vector2(1.0034722, 1)
+texture = ExtResource("6_kfgky")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Sprite2D6" type="Sprite2D" parent="Parallax/Parallax2D6" unique_id=2031909538]
+texture_repeat = 2
+position = Vector2(238, 176)
+scale = Vector2(1.0034722, 1)
+texture = ExtResource("6_kfgky")
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="Sprite2D7" type="Sprite2D" parent="Parallax/Parallax2D6" unique_id=1598658169]
+texture_repeat = 2
+position = Vector2(238, 197)
+scale = Vector2(1.0034722, 1)
 texture = ExtResource("6_kfgky")
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
@@ -480,19 +527,25 @@ position = Vector2(2455, 25)
 [node name="Dinossauro3" parent="Inimigos" unique_id=459037681 instance=ExtResource("43_gp2ey")]
 position = Vector2(3238, -14)
 
+[node name="Dinossauro4" parent="Inimigos" unique_id=2069324892 instance=ExtResource("43_gp2ey")]
+position = Vector2(3661, 263)
+
 [node name="npcs" type="Node2D" parent="." unique_id=575616116]
 
-[node name="Macaco" parent="npcs" unique_id=1099744148 instance=ExtResource("15_lr1ut")]
+[node name="Macaco" parent="npcs" unique_id=1099744148 node_paths=PackedStringArray("barreira") instance=ExtResource("15_lr1ut")]
 position = Vector2(977, 70)
 pergunta_data = ExtResource("16_jl635")
+barreira = NodePath("../../StaticBody2D/barreira")
 
-[node name="Macaco2" parent="npcs" unique_id=1985648840 instance=ExtResource("15_lr1ut")]
+[node name="Macaco2" parent="npcs" unique_id=1985648840 node_paths=PackedStringArray("barreira") instance=ExtResource("15_lr1ut")]
 position = Vector2(1827, 70)
 pergunta_data = ExtResource("17_fihei")
+barreira = NodePath("../../StaticBody2D2/barreira")
 
-[node name="Macaco3" parent="npcs" unique_id=506466250 instance=ExtResource("15_lr1ut")]
-position = Vector2(3155, 230)
+[node name="Macaco3" parent="npcs" unique_id=506466250 node_paths=PackedStringArray("barreira") instance=ExtResource("15_lr1ut")]
+position = Vector2(3127, 228)
 pergunta_data = ExtResource("18_kqyfr")
+barreira = NodePath("../../StaticBody2D3/barreira")
 
 [node name="SegaGenesisSonicTheHedgehog2StagesEmeraldHillZoneAct1" type="Sprite2D" parent="." unique_id=1353147789]
 visible = false
@@ -527,10 +580,24 @@ position = Vector2(2208, 52)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=247345442]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2009537387]
-position = Vector2(3, 82)
-shape = SubResource("RectangleShape2D_kap46")
-script = SubResource("GDScript_cijmq")
+[node name="barreira" parent="StaticBody2D" unique_id=614293495 instance=ExtResource("42_rs8oi")]
+position = Vector2(1193, 98)
+
+[node name="barreira2" parent="StaticBody2D" unique_id=542373055 instance=ExtResource("42_rs8oi")]
+position = Vector2(-16, 118)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1788842509]
+
+[node name="barreira" parent="StaticBody2D2" unique_id=2067960512 instance=ExtResource("42_rs8oi")]
+position = Vector2(1903, 29)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1553391351]
+
+[node name="barreira" parent="StaticBody2D3" unique_id=97430297 instance=ExtResource("42_rs8oi")]
+position = Vector2(3237, 312)
+
+[node name="Esfera" parent="StaticBody2D3" unique_id=1755206022 instance=ExtResource("43_vqkgg")]
+position = Vector2(3757, 84)
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("39_kap46")]
 position = Vector2(4785, 129)
@@ -543,5 +610,152 @@ curiosidades = NodePath("../Curiosidade")
 
 [node name="Curiosidade" parent="Curiosidade" unique_id=959101341 instance=ExtResource("42_gp2ey")]
 falas = Array[String](["O último número a ser criado foi o ZERO, acho que meus professores vão zerar esse trabalho"])
+
+[node name="coin5" parent="." unique_id=593039515 instance=ExtResource("10_kfgky")]
+position = Vector2(1490, 113)
+
+[node name="coin6" parent="." unique_id=557914020 instance=ExtResource("10_kfgky")]
+position = Vector2(1514, 112)
+
+[node name="coin7" parent="." unique_id=807054179 instance=ExtResource("10_kfgky")]
+position = Vector2(1539, 112)
+
+[node name="coin10" parent="." unique_id=1756748667 instance=ExtResource("10_kfgky")]
+position = Vector2(1564, 113)
+
+[node name="coin5" parent="coin10" unique_id=1948408750 instance=ExtResource("10_kfgky")]
+position = Vector2(401, 114)
+
+[node name="coin6" parent="coin10" unique_id=270407266 instance=ExtResource("10_kfgky")]
+position = Vector2(425, 113)
+
+[node name="coin7" parent="coin10" unique_id=1852085817 instance=ExtResource("10_kfgky")]
+position = Vector2(450, 113)
+
+[node name="coin10" parent="coin10" unique_id=1154072251 instance=ExtResource("10_kfgky")]
+position = Vector2(475, 114)
+
+[node name="coin5" parent="coin10/coin10" unique_id=182577936 instance=ExtResource("10_kfgky")]
+position = Vector2(161, -17)
+
+[node name="coin6" parent="coin10/coin10" unique_id=1465970859 instance=ExtResource("10_kfgky")]
+position = Vector2(185, -18)
+
+[node name="coin7" parent="coin10/coin10" unique_id=1510425885 instance=ExtResource("10_kfgky")]
+position = Vector2(210, -18)
+
+[node name="coin10" parent="coin10/coin10" unique_id=176919757 instance=ExtResource("10_kfgky")]
+position = Vector2(235, -17)
+
+[node name="coin13" parent="coin10/coin10" unique_id=2130077530 instance=ExtResource("10_kfgky")]
+position = Vector2(456, 36)
+
+[node name="coin23" parent="coin10/coin10" unique_id=2015339370 instance=ExtResource("10_kfgky")]
+position = Vector2(480, 35)
+
+[node name="coin24" parent="coin10/coin10" unique_id=1581793100 instance=ExtResource("10_kfgky")]
+position = Vector2(505, 35)
+
+[node name="coin25" parent="coin10/coin10" unique_id=223081181 instance=ExtResource("10_kfgky")]
+position = Vector2(530, 36)
+
+[node name="coin26" parent="coin10/coin10" unique_id=1506083816 instance=ExtResource("10_kfgky")]
+position = Vector2(578, -7)
+
+[node name="coin27" parent="coin10/coin10" unique_id=50442604 instance=ExtResource("10_kfgky")]
+position = Vector2(602, -8)
+
+[node name="coin28" parent="coin10/coin10" unique_id=191482174 instance=ExtResource("10_kfgky")]
+position = Vector2(627, -8)
+
+[node name="coin29" parent="coin10/coin10" unique_id=1881038559 instance=ExtResource("10_kfgky")]
+position = Vector2(652, -7)
+
+[node name="coin30" parent="coin10/coin10" unique_id=21090288 instance=ExtResource("10_kfgky")]
+position = Vector2(689, 32)
+
+[node name="coin31" parent="coin10/coin10" unique_id=1731119468 instance=ExtResource("10_kfgky")]
+position = Vector2(713, 31)
+
+[node name="coin32" parent="coin10/coin10" unique_id=2140811612 instance=ExtResource("10_kfgky")]
+position = Vector2(738, 31)
+
+[node name="coin33" parent="coin10/coin10" unique_id=396314492 instance=ExtResource("10_kfgky")]
+position = Vector2(763, 32)
+
+[node name="coin8" parent="coin10/coin10" unique_id=2097720855 instance=ExtResource("10_kfgky")]
+position = Vector2(1743, 80)
+
+[node name="coin9" parent="coin10/coin10" unique_id=658623628 instance=ExtResource("10_kfgky")]
+position = Vector2(1767, 79)
+
+[node name="coin11" parent="coin10/coin10" unique_id=1941342838 instance=ExtResource("10_kfgky")]
+position = Vector2(1792, 79)
+
+[node name="coin12" parent="coin10/coin10" unique_id=1998447369 instance=ExtResource("10_kfgky")]
+position = Vector2(1817, 80)
+
+[node name="coin14" parent="coin10/coin10" unique_id=721609845 instance=ExtResource("10_kfgky")]
+position = Vector2(1928, 52)
+
+[node name="coin15" parent="coin10/coin10" unique_id=1765598430 instance=ExtResource("10_kfgky")]
+position = Vector2(1953, 52)
+
+[node name="coin16" parent="coin10/coin10" unique_id=201221596 instance=ExtResource("10_kfgky")]
+position = Vector2(1978, 53)
+
+[node name="coin17" parent="coin10/coin10" unique_id=58111849 instance=ExtResource("10_kfgky")]
+position = Vector2(2094, 19)
+
+[node name="coin18" parent="coin10/coin10" unique_id=985968397 instance=ExtResource("10_kfgky")]
+position = Vector2(2119, 19)
+
+[node name="coin19" parent="coin10/coin10" unique_id=534580781 instance=ExtResource("10_kfgky")]
+position = Vector2(2144, 20)
+
+[node name="coin20" parent="coin10/coin10" unique_id=259394937 instance=ExtResource("10_kfgky")]
+position = Vector2(2238, -15)
+
+[node name="coin21" parent="coin10/coin10" unique_id=631126642 instance=ExtResource("10_kfgky")]
+position = Vector2(2263, -15)
+
+[node name="coin22" parent="coin10/coin10" unique_id=609520123 instance=ExtResource("10_kfgky")]
+position = Vector2(2288, -14)
+
+[node name="coin8" parent="." unique_id=349337905 instance=ExtResource("10_kfgky")]
+position = Vector2(1761, 213)
+
+[node name="coin9" parent="." unique_id=1473750966 instance=ExtResource("10_kfgky")]
+position = Vector2(1785, 212)
+
+[node name="coin11" parent="." unique_id=1846929326 instance=ExtResource("10_kfgky")]
+position = Vector2(1810, 212)
+
+[node name="coin12" parent="." unique_id=843083140 instance=ExtResource("10_kfgky")]
+position = Vector2(1835, 213)
+
+[node name="coin13" parent="." unique_id=925193357 instance=ExtResource("10_kfgky")]
+position = Vector2(1761, 195)
+
+[node name="coin14" parent="." unique_id=589011483 instance=ExtResource("10_kfgky")]
+position = Vector2(1785, 194)
+
+[node name="coin15" parent="." unique_id=1901889439 instance=ExtResource("10_kfgky")]
+position = Vector2(1810, 194)
+
+[node name="coin16" parent="." unique_id=832742645 instance=ExtResource("10_kfgky")]
+position = Vector2(1835, 195)
+
+[node name="coin17" parent="." unique_id=647853561 instance=ExtResource("10_kfgky")]
+position = Vector2(1760, 175)
+
+[node name="coin18" parent="." unique_id=1197591580 instance=ExtResource("10_kfgky")]
+position = Vector2(1784, 174)
+
+[node name="coin19" parent="." unique_id=2026666733 instance=ExtResource("10_kfgky")]
+position = Vector2(1809, 174)
+
+[node name="coin20" parent="." unique_id=696586665 instance=ExtResource("10_kfgky")]
+position = Vector2(1834, 175)
 
 [editable path="LevelEnd"]
