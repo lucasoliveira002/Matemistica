@@ -17,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://piq62m31dkoi" path="res://imagens/black.png" id="15_3rewv"]
 [ext_resource type="Texture2D" uid="uid://curp6evg0faaa" path="res://sprites/main/ifsplogo.png" id="15_m8x8r"]
 [ext_resource type="FontFile" uid="uid://jpvifbte7fgk" path="res://fonts/Alegreya-VariableFont_wght.ttf" id="15_p08dw"]
-[ext_resource type="Texture2D" uid="uid://drffw71kkox2v" path="res://imagens/Indo ali estudar matemática.png" id="16_3rewv"]
 [ext_resource type="AudioStream" uid="uid://0fljbtmmu1v2" path="res://sounds/efx/kenta.mp3" id="18_bljpr"]
 [ext_resource type="Texture2D" uid="uid://cy1cp2llyrmgr" path="res://sprites/Gaivota/walk/walk1.png" id="20_2ex05"]
 [ext_resource type="Texture2D" uid="uid://brmacvxu6rxx1" path="res://sprites/Gaivota/walk/walk2.png" id="21_62vlc"]
@@ -37,6 +36,8 @@
 [ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="35_62vlc"]
 [ext_resource type="Texture2D" uid="uid://duuos3mcsobds" path="res://sprites/npcs/giravalo/quadro0002.png" id="35_nje7f"]
 [ext_resource type="Texture2D" uid="uid://buf753liyyq84" path="res://sprites/npcs/giravalo/quadro0003.png" id="36_l4dd7"]
+[ext_resource type="Texture2D" uid="uid://ecv0qvfphe1p" path="res://imagens/logo.png" id="37_ih5ik"]
+[ext_resource type="Theme" uid="uid://s2fn32bri88a" path="res://scene/defaultbottons.tres" id="38_biiu4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_e4unf"]
 animations = [{
@@ -259,18 +260,18 @@ text = "Um projeto do"
 position = Vector2(240, 135)
 texture = ExtResource("15_3rewv")
 
-[node name="IndoAliEstudarMatemática" type="Sprite2D" parent="Logo" unique_id=640110054]
-position = Vector2(-16, -11)
-scale = Vector2(0.504, 0.282)
-texture = ExtResource("16_3rewv")
-
 [node name="Label" type="Label" parent="Logo" unique_id=1592911692]
 offset_left = 64.0
-offset_top = 61.0
+offset_top = 60.0
 offset_right = 159.0
-offset_bottom = 84.0
+offset_bottom = 83.0
 theme_override_fonts/font = ExtResource("35_62vlc")
 text = "Apresenta"
+
+[node name="Logo" type="Sprite2D" parent="Logo" unique_id=1814387937]
+position = Vector2(-17.000008, -10.000004)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("37_ih5ik")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2025962134]
 anchors_preset = 15
@@ -285,24 +286,28 @@ stream = ExtResource("18_bljpr")
 volume_db = 20.0
 
 [node name="BotaoJogar" type="Button" parent="." unique_id=798561754]
-offset_left = 330.0
+offset_left = 332.0
 offset_top = 116.0
-offset_right = 378.0
+offset_right = 386.0
 offset_bottom = 147.0
+theme = ExtResource("38_biiu4")
 text = "Jogar"
 
 [node name="BotaoSair" type="Button" parent="." unique_id=1787456278]
 offset_left = 332.0
-offset_top = 156.0
-offset_right = 370.0
-offset_bottom = 187.0
+offset_top = 155.0
+offset_right = 373.0
+offset_bottom = 186.0
+theme = ExtResource("38_biiu4")
 text = "Sair"
 
 [node name="BotaoCreditos" type="Button" parent="." unique_id=9499020]
-offset_left = 322.0
+offset_left = 332.0
 offset_top = 193.0
-offset_right = 395.0
+offset_right = 413.0
 offset_bottom = 224.0
+theme = ExtResource("38_biiu4")
 text = "Créditos"
 
 [connection signal="pressed" from="BotaoJogar" to="." method="_on_botao_jogar_pressed"]
+[connection signal="pressed" from="BotaoSair" to="." method="_on_botao_sair_pressed"]

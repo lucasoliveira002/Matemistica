@@ -1,14 +1,14 @@
 [gd_resource type="Theme" format=3 uid="uid://s2fn32bri88a"]
 
-[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="1_qfu7a"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="1_qfu7a"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lx1mx"]
-bg_color = Color(0.80784315, 0.5294118, 0.2627451, 1)
+bg_color = Color(0.8496034, 0, 0.009572918, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.8265576, 0, 0.05816371, 1)
+border_color = Color(0, 0, 0.05882353, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bp03b"]
 bg_color = Color(0, 0, 0, 1)
@@ -19,7 +19,7 @@ border_width_bottom = 1
 border_color = Color(0.8265576, 0, 0.05816371, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_muhtd"]
-bg_color = Color(0.80784315, 0.5294118, 0.2627451, 1)
+bg_color = Color(0.8184458, 0, 0.10149748, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
