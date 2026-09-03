@@ -642,7 +642,6 @@ position = Vector2(0, 1)
 
 [node name="Raposa" parent="Inimigos" unique_id=992142693 instance=ExtResource("16_1bnah")]
 position = Vector2(643, -189)
-projectile_scene = null
 
 [node name="Porco" parent="Inimigos" unique_id=214846289 instance=ExtResource("25_iafos")]
 position = Vector2(687, -188)
