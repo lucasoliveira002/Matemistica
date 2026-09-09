@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dud2qjw5frh16" path="res://scrips/popup_info.gd" id="1_eo2c3"]
 [ext_resource type="Texture2D" uid="uid://by0nahu2n8yli" path="res://sprites/itens/esfera.png" id="2_eo2c3"]
+[ext_resource type="FontFile" uid="uid://jpvifbte7fgk" path="res://fonts/Alegreya-VariableFont_wght.ttf" id="3_qr3xl"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="4_lqgch"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_y4h1e"]
 
@@ -9,19 +11,26 @@
 process_mode = 3
 script = ExtResource("1_eo2c3")
 
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=42247466]
+offset_left = 38.0
+offset_top = 15.0
+offset_right = 436.0
+offset_bottom = 252.0
+color = Color(0, 0, 0, 1)
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1106476974]
 offset_left = 51.0
 offset_top = 27.0
 offset_right = 421.0
 offset_bottom = 240.0
-color = Color(0.14, 0.14, 0.14, 0.7607843)
+color = Color(0.14117648, 0.68235296, 1, 1)
 
 [node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=1886622168]
 layout_mode = 0
-offset_left = 48.0
-offset_top = 77.0
-offset_right = 151.0
-offset_bottom = 195.0
+offset_left = 56.0
+offset_top = 92.0
+offset_right = 159.0
+offset_bottom = 210.0
 texture = ExtResource("2_eo2c3")
 expand_mode = 1
 
@@ -29,20 +38,24 @@ expand_mode = 1
 layout_mode = 0
 offset_left = 6.0
 offset_top = 16.0
-offset_right = 729.0
+offset_right = 475.99997
 offset_bottom = 117.0
-scale = Vector2(0.5, 0.5)
-text = "Criada para representar o céu e estudar os movimentos dos astros, a esfera armilar era 
-formada por vários círculos que ajudavam matemáticos e astrônomos a compreender 
-formas, medidas e posições no espaço."
+scale = Vector2(0.7, 0.7)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_qr3xl")
+text = "Criada para representar o céu e estudar os movimentos dos astros,
+a esfera armilar era  formada por vários círculos que ajudavam 
+matemáticos e astrônomos a compreender  formas, medidas e
+posições no espaço."
 label_settings = SubResource("LabelSettings_y4h1e")
 
 [node name="Entendido" type="Button" parent="ColorRect" unique_id=2033929387]
 layout_mode = 0
-offset_left = 203.0
-offset_top = 124.0
-offset_right = 290.0
-offset_bottom = 155.0
+offset_left = 224.0
+offset_top = 127.0
+offset_right = 327.0
+offset_bottom = 158.0
+theme_override_fonts/font = ExtResource("4_lqgch")
 text = "Entendido"
 
 [connection signal="pressed" from="ColorRect/Entendido" to="." method="_on_entendido_pressed"]

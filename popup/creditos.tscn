@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bsitlmtkio6hl"]
+
+[ext_resource type="Script" uid="uid://btar1kwsq32p1" path="res://scrips/creditos.gd" id="1_xqdkm"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="2_g6q0p"]
+[ext_resource type="FontFile" uid="uid://jpvifbte7fgk" path="res://fonts/Alegreya-VariableFont_wght.ttf" id="3_lf73w"]
+[ext_resource type="Texture2D" uid="uid://b1cdu3tdd5jut" path="res://imagens/perfil1.png" id="4_g7khy"]
+
+[node name="Creditos" type="CanvasLayer" unique_id=1229451402]
+script = ExtResource("1_xqdkm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1929848695]
+offset_right = 482.0
+offset_bottom = 273.0
+color = Color(0.58431375, 1, 1, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1854771468]
+offset_left = 162.0
+offset_top = 9.0
+offset_right = 304.0
+offset_bottom = 48.0
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("2_g6q0p")
+theme_override_font_sizes/font_size = 29
+text = "Créditos"
+
+[node name="Label" type="Label" parent="." unique_id=406469052]
+offset_left = 178.0
+offset_top = 59.0
+offset_right = 290.0
+offset_bottom = 186.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_lf73w")
+text = "Lucas
+Rafael
+Marcos
+Gustavo Vieira
+Levi"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=61630008]
+offset_left = 104.0
+offset_top = 210.0
+offset_right = 367.0
+offset_bottom = 259.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_lf73w")
+text = "Professores Motta, Daniela e Igor, o goat
+IFSP"
+horizontal_alignment = 1
+
+[node name="Perfil1" type="Sprite2D" parent="." unique_id=744228653]
+position = Vector2(415, 46)
+scale = Vector2(0.1890625, 0.1796876)
+texture = ExtResource("4_g7khy")
+
+[node name="Button" type="Button" parent="." unique_id=1431989064]
+offset_left = 387.0
+offset_top = 80.0
+offset_right = 444.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("2_g6q0p")
+text = "SAIR"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

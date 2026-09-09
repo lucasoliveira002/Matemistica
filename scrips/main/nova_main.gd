@@ -14,31 +14,19 @@ extends CanvasLayer
 @onready var creditos = $BotaoCreditos
 @onready var sair = $BotaoSair
 
-# =========================
-# 🎬 CONFIG TEMPOS
-# =========================
 @export var tempo_logo := 2.0
 @export var tempo_splash := 2.0
 @export var velocidade_fade := 1.5
 
-# =========================
-# ☁️ NUVENS
-# =========================
 @export var velocidade_nuvens := 50.0
 @export var limite_esquerda := -200.0
 @export var respawn_direita := 1200.0
 
-# =========================
-# 🏷️ TÍTULO
-# =========================
 @export var velocidade_entrada := 300.0
 @export var posicao_final_titulo_x := 400.0
 @export var amplitude_flutuacao := 10.0
 @export var velocidade_flutuacao := 2.0
 
-# =========================
-# 🧠 CONTROLE
-# =========================
 var estado := "fade_in_logo"
 var timer := 0.0
 
@@ -48,6 +36,8 @@ var titulo_base_y := 0.0
 
 var logo_tocou := false
 var atual_anim := ""
+
+const CREDITOS := preload("res://popup/creditos.tscn")
 
 func _ready():
 	# =========================
@@ -201,3 +191,8 @@ func _on_botao_jogar_pressed() -> void:
 
 func _on_botao_sair_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_botao_creditos_pressed() -> void:
+	var tela = CREDITOS.instantiate()
+	get_tree().current_scene.add_child(tela)

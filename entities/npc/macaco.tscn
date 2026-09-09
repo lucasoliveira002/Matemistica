@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cu36lpbos6aut" path="res://sprites/npcs/macacos/normal/idle0001.png" id="3_favm5"]
 [ext_resource type="Texture2D" uid="uid://bqh7swookhbfk" path="res://sprites/npcs/macacos/normal/idle0002.png" id="4_i5wcf"]
 [ext_resource type="Texture2D" uid="uid://cbx5tnyq7cp0s" path="res://sprites/npcs/macacos/normal/idle0003.png" id="5_0ni2e"]
+[ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="7_favm5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ubc8y"]
 animations = [{
@@ -63,9 +64,12 @@ debug_color = Color(0.94276637, 0.12679413, 0.5129868, 0.41960785)
 
 [node name="Label" type="Label" parent="." unique_id=1182720396]
 visible = false
-offset_left = -19.000002
+offset_left = -21.0
 offset_top = -17.0
-offset_right = 78.0
+offset_right = 95.0
 offset_bottom = 6.0
 scale = Vector2(0.4, 0.4)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_favm5")
 text = "Pressione 'E'"

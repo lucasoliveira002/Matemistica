@@ -13,7 +13,7 @@ sampling_rate = 44100.0
 [sub_resource type="AudioStreamOggVorbis" id="AudioStreamOggVorbis_7x4wx"]
 packet_sequence = SubResource("OggPacketSequence_v62g3")
 
-[node name="Esfera" type="Area2D" unique_id=1755206022]
+[node name="Osso" type="Area2D" unique_id=1755206022]
 collision_layer = 33
 collision_mask = 2
 script = ExtResource("1_lu5a5")
