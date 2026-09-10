@@ -17,6 +17,8 @@
 [ext_resource type="AudioStream" uid="uid://br3061wl4ajht" path="res://sounds/efx/magical_3.ogg" id="13_k2qo2"]
 [ext_resource type="Texture2D" uid="uid://dwl2lwvyyc83s" path="res://imagens/ui_sound.png" id="13_vrr60"]
 [ext_resource type="Texture2D" uid="uid://drffw71kkox2v" path="res://imagens/Indo ali estudar matemática.png" id="14_74dho"]
+[ext_resource type="Texture2D" uid="uid://dwghek6uogvvn" path="res://imagens/Paysandu da Matemática.png" id="15_dt3n0"]
+[ext_resource type="AudioStream" uid="uid://cxke55knm66y7" path="res://sounds/efx/paysandu.mp3" id="18_pqukg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkblr"]
 bg_color = Color(0.08627451, 0.54509807, 1, 1)
@@ -29,7 +31,9 @@ script = ExtResource("1_pfehf")
 sons = Array[AudioStream]([ExtResource("2_vrr60"), ExtResource("3_k2qo2"), ExtResource("4_4hn7j"), ExtResource("7_aaugh"), ExtResource("3_aaugh"), ExtResource("4_og0rg"), ExtResource("5_wbysv"), ExtResource("6_a3x2p"), ExtResource("7_qkblr"), ExtResource("11_74dho"), ExtResource("12_pqukg")])
 imagem_codigo_1 = ExtResource("13_4hn7j")
 imagem_codigo_2 = ExtResource("14_74dho")
+imagem_codigo_3 = ExtResource("15_dt3n0")
 som_codigo_secreto = ExtResource("13_k2qo2")
+som_paysandu = ExtResource("18_pqukg")
 
 [node name="UiSound" type="Sprite2D" parent="." unique_id=1828560105]
 position = Vector2(241, 134)
@@ -116,6 +120,9 @@ scale = Vector2(0.15, 0.15)
 texture = ExtResource("13_4hn7j")
 
 [node name="AudioCodigoSecreto" type="AudioStreamPlayer" parent="." unique_id=2113455668]
+
+[node name="Paysandu" type="AudioStreamPlayer" parent="." unique_id=582533721]
+stream = ExtResource("18_pqukg")
 
 [connection signal="pressed" from="ButtonAvancar" to="." method="_on_button_avancar_pressed"]
 [connection signal="pressed" from="ButtonVoltar" to="." method="_on_button_voltar_pressed"]
