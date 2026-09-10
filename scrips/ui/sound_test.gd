@@ -181,11 +181,6 @@ func verificar_codigo():
 		codigo_digitado.clear()
 
 
-	# ==========================================
-	# CÓDIGO 4 — LIBERAR TODAS AS FASES
-	# 9 → 9 → 9
-	# ==========================================
-
 	elif codigo_digitado == [9, 9, 9]:
 
 		tocar_som_codigo()
