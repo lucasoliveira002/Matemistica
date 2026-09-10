@@ -24,17 +24,18 @@ theme_override_font_sizes/font_size = 29
 text = "Créditos"
 
 [node name="Label" type="Label" parent="." unique_id=406469052]
-offset_left = 178.0
-offset_top = 59.0
-offset_right = 290.0
-offset_bottom = 186.0
+offset_left = 101.0
+offset_top = 45.0
+offset_right = 365.0
+offset_bottom = 198.0
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("3_lf73w")
-text = "Lucas
-Rafael
-Marcos
+text = "Lucas Shimoda
+Levi Olimpio
+Rafael Cardoso
+Marcos Emerick
 Gustavo Vieira
-Levi"
+Lucca O primeiro seguidor do instagram"
 horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="." unique_id=61630008]
