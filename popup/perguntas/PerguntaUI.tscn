@@ -4,14 +4,28 @@
 [ext_resource type="FontFile" uid="uid://jpvifbte7fgk" path="res://fonts/Alegreya-VariableFont_wght.ttf" id="2_35uf4"]
 [ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="3_7kkv7"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2noq8"]
+bg_color = Color(0.6666667, 0.3254902, 0.07450981, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ikose"]
+bg_color = Color(0.8318124, 0.7533869, 0.49307007, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7kkv7"]
-content_margin_right = 80.0
 bg_color = Color(0.41305882, 0.20437661, 0.050843902, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.42, 0.33194003, 0.10919999, 1)
+border_color = Color(0.8355274, 0.62909096, 3.85046e-07, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -20,9 +34,27 @@ corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ux700"]
 bg_color = Color(0.32, 0.15573333, 0.0384, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8352941, 0.627451, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3kji1"]
 bg_color = Color(0.49, 0.23846668, 0.058800004, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8352941, 0.627451, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="PerguntaUI" type="CanvasLayer" unique_id=1498866055]
 process_mode = 2
@@ -39,18 +71,27 @@ offset_bottom = -36.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="Panel" unique_id=786862995]
+[node name="ColorRect" type="Panel" parent="Panel" unique_id=971956276]
 layout_mode = 0
 offset_right = 421.0
 offset_bottom = 193.0
-color = Color(0.6509804, 0.30588236, 0.050980393, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2noq8")
+
+[node name="ColorRect2" type="Panel" parent="Panel" unique_id=795807318]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 11.0
+offset_right = 266.0
+offset_bottom = 184.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ikose")
 
 [node name="Label" type="Label" parent="Panel" unique_id=1226823237]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 14.0
-offset_right = 298.0
-offset_bottom = 182.0
+offset_left = 15.0
+offset_top = 18.0
+offset_right = 301.0
+offset_bottom = 186.0
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("2_35uf4")
 text = "TESTE TESTE TESTE TESTE TESTE TESTE
 TESTE TESTE TESTE TESTE TESTE TESTE
@@ -61,10 +102,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.08800001
 anchor_right = 0.08800001
-offset_left = 272.864
-offset_top = 49.0
-offset_right = 368.864
-offset_bottom = 157.0
+offset_left = 246.864
+offset_top = 38.0
+offset_right = 342.864
+offset_bottom = 146.0
 
 [node name="ButtonA" type="Button" parent="Panel/GridContainer" unique_id=1314416052]
 layout_mode = 2
