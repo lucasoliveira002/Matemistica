@@ -168,9 +168,10 @@ scale = Vector2(0.069, 0.069)
 texture = ExtResource("1_u0ggg")
 
 [node name="Nuvens" type="Sprite2D" parent="." unique_id=258736422]
-position = Vector2(238, 131)
+position = Vector2(462, 94)
 scale = Vector2(0.069, 0.069)
 texture = ExtResource("3_rhqul")
+offset = Vector2(-3246.377, 536.23193)
 
 [node name="oceano" type="AnimatedSprite2D" parent="." unique_id=1471046452]
 position = Vector2(238, 140)
