@@ -522,6 +522,7 @@ position = Vector2(4776, 80)
 
 [node name="Crocodilo2" parent="Inimigos" unique_id=825132591 instance=ExtResource("22_t1g7y")]
 position = Vector2(3984, 81)
+crocodile_scene = ExtResource("22_t1g7y")
 
 [node name="Crocodilo3" parent="Inimigos" unique_id=501234130 instance=ExtResource("22_t1g7y")]
 position = Vector2(5288, 275)
@@ -529,6 +530,7 @@ crocodile_scene = ExtResource("22_t1g7y")
 
 [node name="Crocodilo4" parent="Inimigos" unique_id=1491954428 instance=ExtResource("22_t1g7y")]
 position = Vector2(5615, -29)
+crocodile_scene = ExtResource("22_t1g7y")
 
 [node name="Mumia3" parent="Inimigos" unique_id=1599560631 instance=ExtResource("11_58tde")]
 position = Vector2(6478, 142)

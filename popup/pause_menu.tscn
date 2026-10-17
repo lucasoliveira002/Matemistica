@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dku3rs2w4no0t" path="res://scrips/pause_menu.gd" id="1_pwku5"]
 [ext_resource type="FontFile" uid="uid://bg868enyyjjv3" path="res://fonts/Peralta-Regular.ttf" id="2_0qu1y"]
+[ext_resource type="FontFile" uid="uid://bd6dkvef0xpyp" path="res://fonts/Marley Antique.ttf" id="3_iwte0"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=339607794]
 process_mode = 3
@@ -82,6 +83,16 @@ offset_bottom = 126.0
 theme_override_fonts/font = ExtResource("2_0qu1y")
 text = "Reiniciar"
 metadata/_edit_use_anchors_ = true
+
+[node name="Aviso" type="Label" parent="." unique_id=302410226]
+offset_left = 24.0
+offset_top = 67.0
+offset_right = 279.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 1, 0.13333334, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_iwte0")
+text = "Você não pode usar isso aqui"
 
 [connection signal="pressed" from="Menu/Voltar" to="." method="_on_voltar_pressed"]
 [connection signal="pressed" from="Menu/Lobby" to="." method="_on_lobby_pressed"]

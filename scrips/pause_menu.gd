@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var linha = $Linha
 @onready var box = $Box
 @onready var menu = $Menu
+@onready var aviso = $Aviso
 
 var linha_pos_final: Vector2
 var box_pos_final: Vector2
@@ -10,10 +11,13 @@ var menu_pos_final: Vector2
 
 var distancia = 1000
 
+var tween_aviso: Tween
 
 func _ready() -> void:
 	visible = false
 	get_tree().paused = false
+	
+	aviso.modulate.a = 0.0
 	
 	# Guarda posições finais
 	linha_pos_final = linha.position
@@ -111,6 +115,12 @@ func _on_sair_pressed() -> void:
 
 
 func _on_lobby_pressed() -> void:
+	var cena_atual = get_tree().current_scene.scene_file_path
+	
+	if cena_atual == "res://scene/tutorial.tscn":
+		mostrar_aviso()
+		return
+	
 	get_tree().paused = false
 	
 	await get_tree().process_frame
@@ -137,3 +147,32 @@ func _on_reininciar_pressed() -> void:
 		hud.reset_time()
 
 	get_tree().reload_current_scene()
+
+func mostrar_aviso() -> void:
+	if tween_aviso:
+		tween_aviso.kill()
+	
+	aviso.visible = true
+	aviso.modulate.a = 0.0
+	
+	tween_aviso = create_tween()
+	tween_aviso.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	
+	tween_aviso.tween_property(
+		aviso,
+		"modulate:a",
+		1.0,
+		0.3
+	)
+	
+	tween_aviso.tween_interval(2.0)
+	
+	tween_aviso.tween_property(
+		aviso,
+		"modulate:a",
+		0.0,
+		0.4
+	)
+	
+	await tween_aviso.finished
+	aviso.visible = false

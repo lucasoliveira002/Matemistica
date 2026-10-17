@@ -182,7 +182,7 @@ repeat_size = Vector2(576, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D2" unique_id=1194096437]
 texture_repeat = 2
-position = Vector2(239, 11)
+position = Vector2(239, 15)
 texture = ExtResource("2_1ilvr")
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
@@ -193,7 +193,7 @@ repeat_size = Vector2(576, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D3" unique_id=2070430348]
 texture_repeat = 2
-position = Vector2(239, 11)
+position = Vector2(239, 13)
 texture = ExtResource("3_xcgkm")
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
@@ -204,7 +204,7 @@ repeat_size = Vector2(576, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D4" unique_id=1044348351]
 texture_repeat = 2
-position = Vector2(239, 17)
+position = Vector2(235, 12)
 scale = Vector2(1, 1.0576923)
 texture = ExtResource("4_1m2ah")
 region_enabled = true
@@ -216,7 +216,7 @@ repeat_size = Vector2(576, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D7" unique_id=496124164]
 texture_repeat = 2
-position = Vector2(239, 246)
+position = Vector2(231, 239)
 scale = Vector2(1, 2.201923)
 texture = ExtResource("4_1m2ah")
 region_enabled = true
@@ -228,7 +228,7 @@ repeat_size = Vector2(576, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D5" unique_id=709734698]
 texture_repeat = 2
-position = Vector2(239, 11)
+position = Vector2(232, 12)
 texture = ExtResource("5_0y220")
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
@@ -239,7 +239,7 @@ repeat_size = Vector2(576, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D6" unique_id=1998710570]
 texture_repeat = 2
-position = Vector2(238, 11)
+position = Vector2(232, 22)
 scale = Vector2(1.0034722, 1)
 texture = ExtResource("6_kfgky")
 region_enabled = true
