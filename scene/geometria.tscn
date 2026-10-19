@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://dtv0ye8lut4b0" path="res://scrips/levels/geometria.gd" id="1_kv32l"]
 [ext_resource type="Texture2D" uid="uid://d0u871s6b53sq" path="res://sprites/parallax/grecia/1.png" id="1_pdnhg"]
 [ext_resource type="Texture2D" uid="uid://baqhrecsp0005" path="res://sprites/parallax/grecia/2.png" id="2_f13sa"]
-[ext_resource type="PackedScene" uid="uid://4djmvb6erbdm" path="res://scene/lobby.tscn" id="2_fufm6"]
 [ext_resource type="PackedScene" uid="uid://bx4mmc6n3moy3" path="res://ui/hud.tscn" id="2_kyu5v"]
 [ext_resource type="Texture2D" uid="uid://buuqvcims8w6g" path="res://sprites/fases/grecia/classical_ruin_tiles.png" id="2_n18p2"]
+[ext_resource type="PackedScene" uid="uid://cfrw5prjmt1cp" path="res://scene/cutsceneFinal.tscn" id="2_pprf1"]
 [ext_resource type="PackedScene" uid="uid://i2h0vgwc5xlo" path="res://entities/player.tscn" id="3_0v0a0"]
 [ext_resource type="Texture2D" uid="uid://k8fyfuicjkh0" path="res://sprites/parallax/grecia/3.png" id="3_2bthu"]
 [ext_resource type="Script" uid="uid://dxsljyijskm0y" path="res://debug/DebugInput.gd" id="4_n18p2"]
@@ -1758,7 +1758,7 @@ sources/0 = SubResource("TileSetAtlasSource_33sqy")
 
 [node name="geometria" type="Node2D" unique_id=1188121630]
 script = ExtResource("1_kv32l")
-proxima_fase = ExtResource("2_fufm6")
+proxima_fase = ExtResource("2_pprf1")
 
 [node name="Hud" parent="." unique_id=1357757668 instance=ExtResource("2_kyu5v")]
 

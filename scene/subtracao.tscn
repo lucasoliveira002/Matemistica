@@ -769,7 +769,7 @@ autoplay = true
 script = ExtResource("34_icwjv")
 
 [node name="CristalNumeros" parent="." unique_id=649260216 instance=ExtResource("34_jwldu")]
-position = Vector2(4005, 47)
+position = Vector2(4093, 25)
 textura_custom = ExtResource("36_dsfhj")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1464280501]

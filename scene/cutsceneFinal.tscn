@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cfrw5prjmt1cp"]
+
+[ext_resource type="Script" uid="uid://qup4mfbr4kfg" path="res://scrips/cutscene_final.gd" id="1_l7w8a"]
+[ext_resource type="VideoStream" uid="uid://dbbwsu7qmyosq" path="res://cutscenes/matemistica_final.ogv" id="2_by6bi"]
+
+[node name="Control" type="Control" unique_id=2000773211]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l7w8a")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1257384000]
+layout_mode = 0
+offset_right = 488.0
+offset_bottom = 273.0
+color = Color(0, 0, 0, 1)
+
+[node name="video" type="VideoStreamPlayer" parent="." unique_id=686906869]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = 6.0000005
+offset_right = 72.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+stream = ExtResource("2_by6bi")
+autoplay = true
+expand = true
+
+[connection signal="finished" from="video" to="." method="_on_video_finished"]
