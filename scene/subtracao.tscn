@@ -39,7 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://bdt7l24wodfw7" path="res://entities/npc/giravalo.tscn" id="37_vn0re"]
 [ext_resource type="PackedScene" uid="uid://cokfio3votsbl" path="res://entities/npc/macaco.tscn" id="38_wc5fd"]
 [ext_resource type="PackedScene" uid="uid://copecwxo83iqb" path="res://entities/plataformas/barreira.tscn" id="39_n0ihd"]
-[ext_resource type="PackedScene" uid="uid://b8yjfriq2i570" path="res://entities/itens_coletaveis/esfera.tscn" id="40_wc5fd"]
+[ext_resource type="PackedScene" uid="uid://mhwdtoy8bgr0" path="res://entities/itens_coletaveis/balanca.tscn" id="40_wc5fd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0tcsy"]
 texture = ExtResource("1_t8s7i")
@@ -1225,7 +1225,7 @@ position = Vector2(2193, 8)
 position = Vector2(2214, 8)
 
 [node name="Player" parent="." unique_id=1178900941 instance=ExtResource("2_hpnsy")]
-position = Vector2(1250, -43)
+position = Vector2(125, 26)
 
 [node name="Debug" type="Node2D" parent="." unique_id=267442758]
 script = ExtResource("3_hpnsy")
@@ -1321,4 +1321,4 @@ barreira = NodePath("../barreira")
 position = Vector2(2237, -125)
 
 [node name="Esfera" parent="." unique_id=1755206022 instance=ExtResource("40_wc5fd")]
-position = Vector2(2343, -30)
+position = Vector2(2312, -34)
