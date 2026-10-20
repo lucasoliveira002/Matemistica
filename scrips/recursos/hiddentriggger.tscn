@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dsumo7qm4imiv"]
+
+[ext_resource type="Script" uid="uid://dvfk2lfyksa06" path="res://hiddentriggger.gd" id="1_d3y7h"]
+
+[node name="hiddentriggger" type="Area2D" unique_id=1796196125]
+script = ExtResource("1_d3y7h")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

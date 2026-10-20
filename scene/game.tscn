@@ -1984,7 +1984,7 @@ visible = false
 script = ExtResource("30_yk3to")
 
 [node name="ShieldBox" parent="." unique_id=1321303466 instance=ExtResource("31_0halo")]
-position = Vector2(152, -26)
+position = Vector2(1057, -113)
 
 [node name="Macaco" parent="." unique_id=1099744148 node_paths=PackedStringArray("barreira") instance=ExtResource("32_8p2gu")]
 position = Vector2(503, 20)
