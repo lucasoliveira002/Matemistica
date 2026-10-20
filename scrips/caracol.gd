@@ -30,7 +30,11 @@ func update_label():
 		label_power.text = str(enemy_power)
 		label_power.visible = true
 		label_power.z_index = 10
-		label_power.position = Vector2(0, -30)
+		
+		# Centraliza o texto e ajusta a posição X para ficar perfeitamente no meio da cabeça
+		label_power.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label_power.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label_power.position = Vector2(-18, -35)
 
 
 func _physics_process(delta: float) -> void:
@@ -82,6 +86,7 @@ func go_to_dead_state():
 	
 	is_dead = true
 	Globals.score += 100
+	
 	# desliga interação com player
 	if hitbox:
 		hitbox.set_deferred("monitoring", false)

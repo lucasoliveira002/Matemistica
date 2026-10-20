@@ -1782,6 +1782,9 @@ z_index = 1
 tile_map_data = PackedByteArray("AAAfAA8AAQADABsAAAAXAAwAAQAAABsAAAAcAAsAAQAAABsAAAA=")
 tile_set = SubResource("TileSet_abp7u")
 
+[node name="Caracol" parent="Tiles" unique_id=1769072046 instance=ExtResource("12_kv4hp")]
+position = Vector2(157, 59)
+
 [node name="ParallaxBackground" type="Node2D" parent="." unique_id=302033798]
 
 [node name="ParallaxLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=1382801687]
@@ -1816,7 +1819,7 @@ position = Vector2(175, -88)
 texture = ExtResource("7_yq8tf")
 centered = false
 
-[node name="Caracol" parent="ParallaxBackground" unique_id=1769072046 instance=ExtResource("12_kv4hp")]
+[node name="Caracol" parent="ParallaxBackground" unique_id=2137476513 instance=ExtResource("12_kv4hp")]
 z_index = 19
 position = Vector2(351, 51)
 enemy_power = 1
@@ -1843,7 +1846,7 @@ enemy_power = 8
 [node name="Caracol6" parent="ParallaxBackground" unique_id=1488050969 instance=ExtResource("12_kv4hp")]
 z_index = 19
 position = Vector2(2253, 0)
-enemy_power = 8
+enemy_power = 24
 
 [node name="LevelIntro" parent="ParallaxBackground" unique_id=1471852049 instance=ExtResource("13_0jy4g")]
 visible = false
