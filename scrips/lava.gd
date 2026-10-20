@@ -9,6 +9,6 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 
-	# Usa o sistema atual do Player
-	if body.has_method("take_damage"):
-		body.take_damage()
+	# Chama diretamente o estado de morte instantânea do player
+	if body.has_method("go_to_dead_state"):
+		body.go_to_dead_state()
