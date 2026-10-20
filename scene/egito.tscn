@@ -568,8 +568,12 @@ curiosidades = NodePath("../Curiosidade")
 [node name="Curiosidade" parent="Curiosidade" unique_id=959101341 instance=ExtResource("24_xujeq")]
 falas = Array[String](["A divisão nem sempre dá um resultado exato e vígulas são necessárias."])
 
-[node name="Giravalo2" parent="Curiosidade" unique_id=1214976706 instance=ExtResource("23_k6pqw")]
+[node name="Curiosidade2" parent="Curiosidade" unique_id=945986463 instance=ExtResource("24_xujeq")]
+falas = Array[String](["Tentar dividir por zero é como repartir balas com quem não existe: a matemática toda fica confusa, não sabe o que fazer e proíbe essa brincadeira!"])
+
+[node name="Giravalo2" parent="Curiosidade" unique_id=1214976706 node_paths=PackedStringArray("curiosidades") instance=ExtResource("23_k6pqw")]
 position = Vector2(3433, -154)
+curiosidades = NodePath("../Curiosidade2")
 
 [node name="Macacos" type="Node2D" parent="." unique_id=853208501]
 
