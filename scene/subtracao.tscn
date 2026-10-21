@@ -1235,7 +1235,7 @@ visible = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1481342658 groups=["music"]]
 stream = ExtResource("32_k86o3")
-volume_db = -80.0
+volume_db = 7.0
 autoplay = true
 script = ExtResource("34_icwjv")
 

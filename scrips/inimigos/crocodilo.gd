@@ -58,8 +58,8 @@ func _physics_process(delta: float) -> void:
 func turn() -> void:
 	direction *= -1
 	anim.flip_h = direction > 0
-	ground.target_position.x *= -1
-	wall.target_position.x *= -1
+	ground.target_position.x = abs(ground.target_position.x) * direction
+	wall.target_position.x = abs(wall.target_position.x) * direction
 
 
 # =========================
@@ -125,7 +125,14 @@ func split() -> void:
 		child.global_position = global_position + Vector2(-20 if i == 0 else 20, 0)
 
 		child.enemy_power = new_power
+		
+		# 🔥 Define a direção oposta para cada filho (Esquerda = -1, Direita = 1)
 		child.direction = -1 if i == 0 else 1
+		
+		# 🔥 Ajusta o sprite e os raycasts para olharem na direção correta desde o nascimento
+		child.anim.flip_h = child.direction > 0
+		child.ground.target_position.x = abs(child.ground.target_position.x) * child.direction
+		child.wall.target_position.x = abs(child.wall.target_position.x) * child.direction
 
 		child.scale = Vector2(0.75, 0.75)
 
