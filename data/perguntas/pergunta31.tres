@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PerguntaData" format=3 uid="uid://d1ta0ycdenyn5"]
+
+[ext_resource type="Script" uid="uid://dv4u5huu4j1gt" path="res://data/PerguntaData.gd" id="1_orvs8"]
+
+[resource]
+script = ExtResource("1_orvs8")
+pergunta = "Qual seria o resultado
+dessa minha conta?
+10 - 6 = ?"
+alternativas = Array[String](["3", "2", "4", "0"])
+correta = 2
+metadata/_custom_type_script = "uid://dv4u5huu4j1gt"

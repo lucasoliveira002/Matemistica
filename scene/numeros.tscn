@@ -754,6 +754,6 @@ curiosidades = NodePath("../Curiosidade")
 
 [node name="Curiosidade" parent="Curiosidade" unique_id=959101341 instance=ExtResource("42_gp2ey")]
 visible = false
-falas = Array[String](["O último número a ser criado foi o ZERO, acho que meus professores vão zerar esse trabalho"])
+falas = Array[String](["O último número a ser criado foi o ZERO, acho que meus professores vão amar esse trabalho"])
 
 [editable path="LevelEnd"]

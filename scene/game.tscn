@@ -1987,7 +1987,7 @@ script = ExtResource("30_yk3to")
 position = Vector2(1057, -113)
 
 [node name="Macaco" parent="." unique_id=1099744148 node_paths=PackedStringArray("barreira") instance=ExtResource("32_8p2gu")]
-position = Vector2(503, 20)
+position = Vector2(502, 23)
 pergunta_data = ExtResource("31_kv4hp")
 barreira = NodePath("../barreira")
 

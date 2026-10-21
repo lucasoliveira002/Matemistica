@@ -51,6 +51,7 @@
 [ext_resource type="PackedScene" uid="uid://dsejdp4pns817" path="res://entities/inimigos/tubarao.tscn" id="48_i5as5"]
 [ext_resource type="Script" uid="uid://2gyiam6i3jlt" path="res://scrips/ajuda/ajuda.gd" id="50_6cvk7"]
 [ext_resource type="PackedScene" uid="uid://cgyif8ho7bwat" path="res://popup/ajuda1.tscn" id="51_10hn3"]
+[ext_resource type="PackedScene" uid="uid://c3vnvgrc0bf5e" path="res://entities/itens_coletaveis/bussola.tscn" id="52_10hn3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6frpf"]
 texture = ExtResource("10_8sotp")
@@ -1672,6 +1673,9 @@ textura_custom = ExtResource("28_6cvk7")
 
 [node name="Player" parent="." unique_id=1178900941 instance=ExtResource("2_a645p")]
 position = Vector2(60, -66)
+
+[node name="Bussola" parent="." unique_id=1755206022 instance=ExtResource("52_10hn3")]
+position = Vector2(4153, 392)
 
 [node name="AmbientEntities" type="Node2D" parent="." unique_id=1033673589]
 position = Vector2(0, 35)
