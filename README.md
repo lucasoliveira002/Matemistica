@@ -1,0 +1,51 @@
+# Matemística
+
+Um TCC radical 🔥🔥🔥
+
+Matemística é um jogo de plataforma 2D direcionado para o ensino da matemática para crianças dos anos iniciais.
+
+![Tela de Menu](./imagens/readme/main_menu.png)
+![tutorial](./imagens/readme/tutorial1.png)
+![game](./imagens/readme/game.png)
+
+## 📋 Sobre o Jogo e Funcionalidades
+
+Cada fase irá abordar algum conceito matemático e estará ambientada no período histórico ou cultural em que este foi criado, popularizado ou culturalmente conectado:
+* Números — Pré-história
+* Adição — Jardins Suspensos da Babilônia
+* Subtração — Outono (As folhas das árvores diminuem)
+* Multiplicação — Fase da água (É legal)
+* Divisão — Egito Antigo
+* Geometria — Grécia Antiga
+
+![fase_agua](./imagens/readme/agua.png)
+
+Para facilitar a depuração/testes foi implementado um sistema de Debug que é ativado/desativado ao apertar a tecla '1'. Após ativado, as teclas 'J', 'K' e 'L' servem para trocar e spawnar as entidades. (Foi baseado no Debugmode dos jogos do Sonic)
+
+### Sound Test
+
+![soundtest](./imagens/readme/soundtest.png)
+
+Matemística contém uma parte de Sound Test, contendo alguns códigos secretos como easter eggs, sendo eles: 
+* 9-9-9 → Libera todas as fases
+* 3-1-4 → Imagem
+* 2-7-9 → Imagem
+* 1-11-4 → Imagem (Paysandu)
+## 🕹️ Controles
+
+| Ação | Teclado |
+| :--- | :---: |
+| **Mover** | `A D` ou `Setas` | 
+| **Pular** | `Espaço` ou `W` ou `Seta cima` | 
+| **Interagir** | `E` | 
+| **Pausar** | `ESC` |
+
+## 🛠️ Tecnologias e Ferramentas
+
+* **Engine:** [Godot Engine 4.6](https://godotengine.org/)
+* **Linguagem:** GDScript
+* **Arte e Sprites:** Foi utilizado o Krita para criação das sprites do player e dos inimigos principais, alguns foram pegos em sites para Tiles. (Opengameart)
+
+## Nossas Redes Sociais:
+* Instagram:
+* Youtube:
