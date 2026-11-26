@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bk4jxexhmh5vg"]
+
+[ext_resource type="Texture2D" uid="uid://bafgx0s7be8oo" path="res://sprites/ui_buttons/ui_buttons_arrow_left_NORMAL.png" id="1_uqi31"]
+[ext_resource type="Texture2D" uid="uid://cn2b3157k7sfg" path="res://sprites/ui_buttons/ui_buttons_arrow_left_PRESSED.png" id="2_5hf7g"]
+[ext_resource type="Texture2D" uid="uid://cx7qci4gx7v24" path="res://sprites/ui_buttons/ui_buttons_arrow_right_NORMAL.png" id="3_682sg"]
+[ext_resource type="Texture2D" uid="uid://rti76e80q4ee" path="res://sprites/ui_buttons/ui_buttons_arrow_right_PRESSED.png" id="4_vrh7w"]
+[ext_resource type="Texture2D" uid="uid://tviob36ivvc2" path="res://sprites/ui_buttons/ui_buttons_arrow_up_NORMAL.png" id="5_btg54"]
+[ext_resource type="Texture2D" uid="uid://b42jj3yr40ssm" path="res://sprites/ui_buttons/ui_buttons_arrow_up_PRESSED.png" id="6_61yep"]
+[ext_resource type="Texture2D" uid="uid://7rito7kusbi" path="res://sprites/ui_buttons/E.png" id="7_5hf7g"]
+[ext_resource type="Texture2D" uid="uid://co8y4pdodsqxo" path="res://sprites/ui_buttons/pause.png" id="8_682sg"]
+
+[node name="Controle" type="CanvasLayer" unique_id=1694576864]
+
+[node name="ui_left" type="TouchScreenButton" parent="." unique_id=847454014]
+position = Vector2(25, 199)
+scale = Vector2(1.4, 1.4)
+texture_normal = ExtResource("1_uqi31")
+texture_pressed = ExtResource("2_5hf7g")
+action = "left"
+
+[node name="ui_right" type="TouchScreenButton" parent="." unique_id=861446682]
+position = Vector2(87.00001, 199.00002)
+scale = Vector2(1.4, 1.4)
+texture_normal = ExtResource("3_682sg")
+texture_pressed = ExtResource("4_vrh7w")
+action = "right"
+
+[node name="ui_up" type="TouchScreenButton" parent="." unique_id=1078664842]
+position = Vector2(404.00003, 199.00002)
+scale = Vector2(1.4, 1.4)
+texture_normal = ExtResource("5_btg54")
+texture_pressed = ExtResource("6_61yep")
+action = "jump"
+visibility_mode = 1
+
+[node name="ui_interact" type="TouchScreenButton" parent="." unique_id=766043511]
+position = Vector2(440, 54)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("7_5hf7g")
+texture_pressed = ExtResource("7_5hf7g")
+action = "interact"
+visibility_mode = 1
+
+[node name="ui_pause" type="TouchScreenButton" parent="." unique_id=1255795549]
+position = Vector2(231.99998, 2)
+scale = Vector2(2.2, 2.2)
+texture_normal = ExtResource("8_682sg")
+texture_pressed = ExtResource("8_682sg")
+action = "pause"
+visibility_mode = 1
