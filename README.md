@@ -47,5 +47,5 @@ Matemística contém uma parte de Sound Test, contendo alguns códigos secretos 
 * **Arte e Sprites:** Foi utilizado o Krita para criação das sprites do player e dos inimigos principais, alguns foram pegos em sites para Tiles. (Opengameart)
 
 ## Nossas Redes Sociais:
-* Instagram:
-* Youtube:
+* Instagram: https://www.instagram.com/matemistica_oficial/
+* Youtube: https://www.youtube.com/@Matemistica
