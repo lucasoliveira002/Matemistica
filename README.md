@@ -64,8 +64,8 @@ Matemística contém uma parte de Sound Test, contendo alguns códigos secretos 
 * Youtube: https://www.youtube.com/@Matemistica
 
 ## Desenvolvido pelos alunos do IFSP.
-* Gustavo
+* Gustavo Vieira da Silva
 * Levi
 * Lucas Oliveira
-* Marcos
+* Marcos Gabriel Emerick
 * Rafael Cardoso de Lucca
