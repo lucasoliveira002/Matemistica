@@ -2,7 +2,7 @@
 
 Um TCC radical 🔥🔥🔥
 
-Matemística é um jogo de plataforma 2D direcionado para o ensino da matemática para crianças dos anos iniciais.
+Matemística é um jogo open-source de plataforma 2D direcionado para o ensino da matemática para crianças dos anos iniciais.
 
 ![Tela de Menu](./imagens/readme/main_menu.png)
 ![tutorial](./imagens/readme/tutorial1.png)
