@@ -65,7 +65,7 @@ Matemística contém uma parte de Sound Test, contendo alguns códigos secretos 
 
 ## Desenvolvido pelos alunos do IFSP.
 * Gustavo Vieira da Silva
-* Levi
+* Levi Olimpio Cruz
 * Lucas Oliveira
 * Marcos Gabriel Emerick
 * Rafael Cardoso de Lucca
